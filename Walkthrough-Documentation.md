@@ -183,3 +183,6 @@ Die Lesbarkeit der Texte wurde automatisiert nach der deutschen Anpassung des **
 | **[Unser Sekretariat](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=314&action=edit)** (ID 314) | 64 | 8 | 8.0 | 94.3 (Sehr leicht) | ✅ Gut lesbar |
 
 *Insgesamt wurden 41 Seiten mit ausreichend Textinhalt analysiert. Bei 27 Seiten wird eine sprachliche Vereinfachung empfohlen.*
+
+### 6. Designaufgaben
+* [ ] **FachbereisTemplate** bei den aggregationsseiten Lehrkräfte und AGs sind die Excerpts der Unterseiten unformatiert. Das ist schlecht lesbar
