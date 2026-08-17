@@ -86,9 +86,9 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
   * ℹ️ *Ähnliche alte Seite gefunden (Impressum), hatte aber auch kein Beitragsbild.*
 * [x] **Informatik** (ID 790) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=790&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/informatik/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2021/01/image-2.png)
-* [ ] **Klausurplan Q1/Q2** (ID 297) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=297&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/organisatorisches/abitur/klausurplan-q1-q2/)
+* [x] **Klausurplan Q1/Q2** (ID 297) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=297&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/organisatorisches/abitur/klausurplan-q1-q2/)
   * ℹ️ *Ähnliche alte Seite gefunden (Klausur- und Abiturplanung), hatte aber auch kein Beitragsbild.*
-* [ ] **Kooperationen** (ID 269) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=269&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulprofil/kooperationen/)
+* [x] **Kooperationen** (ID 269) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=269&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulprofil/kooperationen/)
   * ℹ️ *Ähnliche alte Seite gefunden (Kooperationen), hatte aber auch kein Beitragsbild.*
 * [ ] **Latein** (ID 138) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=138&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/latein/)
   * ℹ️ *Ähnliche alte Seite gefunden (Latein), hatte aber auch kein Beitragsbild.*
