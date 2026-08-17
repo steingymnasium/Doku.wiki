@@ -106,7 +106,7 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
   * ℹ️ *Ähnliche alte Seite gefunden (Geschichte &amp; Politik), hatte aber auch kein Beitragsbild.*
 * [x] **Projekttageübersicht** (ID 1003) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=1003&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/projekttageuebersicht/)
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
-* [ ] **Religion** (ID 604) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=604&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/religion/)
+* [x] **Religion** (ID 604) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=604&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/religion/)
   * ℹ️ *Ähnliche alte Seite gefunden (Religion), hatte aber auch kein Beitragsbild.*
 * [ ] **Schulfest** (ID 703) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=703&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulfest/)
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
@@ -120,9 +120,9 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
   * ℹ️ *Ähnliche alte Seite gefunden (Schulprogramm), hatte aber auch kein Beitragsbild.*
 * [ ] **Schulseelsorge** (ID 278) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=278&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulprofil/schulseelsorge/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2022/05/export_schulseelsorge.jpg)
-* [ ] **Spanisch** (ID 150) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=150&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/spanisch/)
+* [x] **Spanisch** (ID 150) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=150&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/spanisch/)
   * ℹ️ *Ähnliche alte Seite gefunden (Spanisch), hatte aber auch kein Beitragsbild.*
-* [ ] **Sport** (ID 114) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=114&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/sport/)
+* [x] **Sport** (ID 114) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=114&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/sport/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2020/12/7M6A6172-1.jpeg)
 * [ ] **Termine** (ID 252) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=252&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/aktuelles/termine/)
   * ℹ️ *Ähnliche alte Seite gefunden (Termine), hatte aber auch kein Beitragsbild.*
