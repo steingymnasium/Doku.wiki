@@ -96,11 +96,11 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2020/12/Kollegium-gesamt-2.jpg)
 * [x] **Musik** (ID 74) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=74&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/musik/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2026/06/Plakat-Sommerkonzert-2026-1-1.jpg)
-* [ ] **Naturwissenschaftlich-mathematisches Profil** (ID 347) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=347&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/naturwissenschaftlich-mathematisches-profil/)
+* [x] **Naturwissenschaftlich-mathematisches Profil** (ID 347) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=347&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/naturwissenschaftlich-mathematisches-profil/)
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
-* [ ] **Neuigkeiten** (ID 85) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=85&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/neuigkeiten/)
+* [x] **Neuigkeiten** (ID 85) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=85&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/neuigkeiten/)
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
-* [ ] **Organisatorisches** (ID 106) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=106&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/organisatorisches/)
+* [x] **Organisatorisches** (ID 106) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=106&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/organisatorisches/)
   * ℹ️ *Ähnliche alte Seite gefunden (Organisatorisches), hatte aber auch kein Beitragsbild.*
 * [ ] **Politik** (ID 157) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=157&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/politik/)
   * ℹ️ *Ähnliche alte Seite gefunden (Geschichte &amp; Politik), hatte aber auch kein Beitragsbild.*
