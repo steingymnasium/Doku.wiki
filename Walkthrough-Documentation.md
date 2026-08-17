@@ -62,13 +62,13 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
 * [x] **Aktuelles** (ID 33) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=33&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/aktuelles/)
   * ℹ️ *Ähnliche alte Seite gefunden (Aktuelles), hatte aber auch kein Beitragsbild.*
-* [ ] **Bildende Kunst** (ID 96) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=96&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/fachbereich/)
+* [x] **Bildende Kunst** (ID 96) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=96&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/fachbereich/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2023/01/Briefmarke_03.jpg)
-* [ ] **Biologie** (ID 267) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=267&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/biologie/)
+* [x] **Biologie** (ID 267) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=267&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/biologie/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2021/01/Biologie.jpg)
-* [ ] **Bücherliste** (ID 178) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=178&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/organisatorisches/buecherliste/)
+* [x] **Bücherliste** (ID 178) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=178&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/organisatorisches/buecherliste/)
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
-* [ ] **Datenschutzerklärung** (ID 3) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=3&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/datenschutz/)
+* [x] **Datenschutzerklärung** (ID 3) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=3&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/datenschutz/)
   * ℹ️ *Ähnliche alte Seite gefunden (Datenschutzerklärung MS Forms), hatte aber auch kein Beitragsbild.*
 * [ ] **Diversity & Gender** (ID 149) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=149&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/diversity-gender/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2024/09/VivecaLaaser.png)
