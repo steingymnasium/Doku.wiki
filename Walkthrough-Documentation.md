@@ -54,13 +54,13 @@ Diese Seiten enthalten weniger als 150 Zeichen (oft nur Platzhalter oder Shortco
 ### 5. Fehlende Seitenbilder (Beitragsbilder/Header)
 Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern auf der alten Website ein passendes Bild existierte, ist dieses verlinkt, damit die Bearbeiter es herunterladen und in der neuen Seite einpflegen können.
 
-* [ ] **AGs & Projekte** (ID 153) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=153&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/ags/)
+* [x] **AGs & Projekte** (ID 153) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=153&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/ags/)
   * ℹ️ *Ähnliche alte Seite gefunden (Arbeitsgemeinschaften & Projekte), hatte aber auch kein Beitragsbild.*
-* [ ] **Abitur** (ID 174) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=174&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/organisatorisches/abitur/)
+* [x] **Abitur** (ID 174) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=174&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/organisatorisches/abitur/)
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
-* [ ] **Abiturplan** (ID 301) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=301&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/organisatorisches/abitur/abiturplan/)
+* [x] **Abiturplan** (ID 301) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=301&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/organisatorisches/abitur/abiturplan/)
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
-* [ ] **Aktuelles** (ID 33) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=33&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/aktuelles/)
+* [x] **Aktuelles** (ID 33) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=33&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/aktuelles/)
   * ℹ️ *Ähnliche alte Seite gefunden (Aktuelles), hatte aber auch kein Beitragsbild.*
 * [ ] **Bildende Kunst** (ID 96) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=96&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/fachbereich/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2023/01/Briefmarke_03.jpg)
