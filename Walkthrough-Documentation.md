@@ -80,9 +80,9 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
   * ℹ️ *Ähnliche alte Seite gefunden (Förderverein), hatte aber auch kein Beitragsbild.*
 * [x] **Gesellschaftswissenschaften** (ID 121) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=121&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/gesellschaftswissenschaften/)
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
-* [ ] **Hausordnung** (ID 147) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=147&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/hausordnung/)
+* [x] **Hausordnung** (ID 147) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=147&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/hausordnung/)
   * ℹ️ *Ähnliche alte Seite gefunden (Hausordnung), hatte aber auch kein Beitragsbild.*
-* [ ] **Impressum** (ID 1034) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=1034&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/impressum/)
+* [x] **Impressum** (ID 1034) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=1034&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/impressum/)
   * ℹ️ *Ähnliche alte Seite gefunden (Impressum), hatte aber auch kein Beitragsbild.*
 * [ ] **Informatik** (ID 790) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=790&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/informatik/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2021/01/image-2.png)
