@@ -74,11 +74,11 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2024/09/VivecaLaaser.png)
 * [x] **Ethik** (ID 95) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=95&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/ethik/)
   * ℹ️ *Ähnliche alte Seite gefunden (Ethik), hatte aber auch kein Beitragsbild.*
-* [ ] **FAQ‘s** (ID 670) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=670&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/faqs/)
+* [x] **FAQ‘s** (ID 670) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=670&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/faqs/)
   * ℹ️ *Ähnliche alte Seite gefunden (FAQs), hatte aber auch kein Beitragsbild.*
-* [ ] **Förderverein** (ID 514) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=514&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/foerderverein/)
+* [x] **Förderverein** (ID 514) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=514&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/foerderverein/)
   * ℹ️ *Ähnliche alte Seite gefunden (Förderverein), hatte aber auch kein Beitragsbild.*
-* [ ] **Gesellschaftswissenschaften** (ID 121) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=121&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/gesellschaftswissenschaften/)
+* [x] **Gesellschaftswissenschaften** (ID 121) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=121&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/gesellschaftswissenschaften/)
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
 * [ ] **Hausordnung** (ID 147) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=147&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/hausordnung/)
   * ℹ️ *Ähnliche alte Seite gefunden (Hausordnung), hatte aber auch kein Beitragsbild.*
