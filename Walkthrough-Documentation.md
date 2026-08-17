@@ -43,13 +43,13 @@ Folgende Seiten existieren und sind teilweise im Menü, haben jedoch **keinen** 
 
 ### 4. Seiten mit extrem wenig Inhalt (Prüfen & Erweitern)
 Diese Seiten enthalten weniger als 150 Zeichen (oft nur Platzhalter oder Shortcodes):
-* [ ] **Aktuelles** (ID 33, `/aktuelles/` - 16 Chars) - Prüfen, ob hier ein Blog-Feed o.ä. angezeigt wird.
-* [ ] **Neuigkeiten** (ID 85, `/neuigkeiten/` - 75 Chars) - In Hauptmenü!
-* [ ] **Termine** (ID 252, `/aktuelles/termine/` - 42 Chars) - Enthält vermutlich nur den ICS-Shortcode. Korrektheit der Terminanzeige prüfen.
-* [ ] **Schulprogramm** (ID 263, `/schulprofil/schulprogramm/` - 35 Chars)
-* [ ] **Schulfest** (ID 703, `/schulfest/` - 90 Chars)
-* [ ] **Schulinterne Knowledgebase** (ID 890, `/schulinterne-knowledgebase/` - 22 Chars)
-* [ ] **Projekttageübersicht** (ID 1003, `/projekttageuebersicht/` - 22 Chars)
+* [x] **Aktuelles** (ID 33, `/aktuelles/` - 16 Chars) - Prüfen, ob hier ein Blog-Feed o.ä. angezeigt wird.
+* [x] **Neuigkeiten** (ID 85, `/neuigkeiten/` - 75 Chars) - In Hauptmenü!
+* [x] **Termine** (ID 252, `/aktuelles/termine/` - 42 Chars) - Enthält vermutlich nur den ICS-Shortcode. Korrektheit der Terminanzeige prüfen.
+* [x] **Schulprogramm** (ID 263, `/schulprofil/schulprogramm/` - 35 Chars)
+* [x] **Schulfest** (ID 703, `/schulfest/` - 90 Chars)
+* [x] **Schulinterne Knowledgebase** (ID 890, `/schulinterne-knowledgebase/` - 22 Chars)
+* [x] **Projekttageübersicht** (ID 1003, `/projekttageuebersicht/` - 22 Chars)
 
 ### 5. Fehlende Seitenbilder (Beitragsbilder/Header)
 Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern auf der alten Website ein passendes Bild existierte, ist dieses verlinkt, damit die Bearbeiter es herunterladen und in der neuen Seite einpflegen können.
