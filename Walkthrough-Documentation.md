@@ -102,9 +102,9 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
 * [x] **Organisatorisches** (ID 106) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=106&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/organisatorisches/)
   * ℹ️ *Ähnliche alte Seite gefunden (Organisatorisches), hatte aber auch kein Beitragsbild.*
-* [ ] **Politik** (ID 157) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=157&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/politik/)
+* [x] **Politik** (ID 157) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=157&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/politik/)
   * ℹ️ *Ähnliche alte Seite gefunden (Geschichte &amp; Politik), hatte aber auch kein Beitragsbild.*
-* [ ] **Projekttageübersicht** (ID 1003) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=1003&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/projekttageuebersicht/)
+* [x] **Projekttageübersicht** (ID 1003) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=1003&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/projekttageuebersicht/)
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
 * [ ] **Religion** (ID 604) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=604&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/religion/)
   * ℹ️ *Ähnliche alte Seite gefunden (Religion), hatte aber auch kein Beitragsbild.*
