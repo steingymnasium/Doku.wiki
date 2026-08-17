@@ -108,15 +108,15 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
 * [x] **Religion** (ID 604) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=604&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/religion/)
   * ℹ️ *Ähnliche alte Seite gefunden (Religion), hatte aber auch kein Beitragsbild.*
-* [ ] **Schulfest** (ID 703) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=703&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulfest/)
+* [x] **Schulfest** (ID 703) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=703&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulfest/)
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
-* [ ] **Schulinspektion** (ID 274) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=274&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulprofil/schulinspektion/)
+* [x] **Schulinspektion** (ID 274) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=274&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulprofil/schulinspektion/)
   * ℹ️ *Ähnliche alte Seite gefunden (Schulinspektion), hatte aber auch kein Beitragsbild.*
-* [ ] **Schulinterne Knowledgebase** (ID 890) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=890&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulinterne-knowledgebase/)
+* [x] **Schulinterne Knowledgebase** (ID 890) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=890&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulinterne-knowledgebase/)
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
-* [ ] **Schulprofil** (ID 235) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=235&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulprofil/)
+* [x] **Schulprofil** (ID 235) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=235&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulprofil/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2020/12/schule-im-sommer.jpg)
-* [ ] **Schulprogramm** (ID 263) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=263&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulprofil/schulprogramm/)
+* [x] **Schulprogramm** (ID 263) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=263&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulprofil/schulprogramm/)
   * ℹ️ *Ähnliche alte Seite gefunden (Schulprogramm), hatte aber auch kein Beitragsbild.*
 * [ ] **Schulseelsorge** (ID 278) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=278&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulprofil/schulseelsorge/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2022/05/export_schulseelsorge.jpg)
