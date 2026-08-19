@@ -124,13 +124,13 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
   * ℹ️ *Ähnliche alte Seite gefunden (Spanisch), hatte aber auch kein Beitragsbild.*
 * [x] **Sport** (ID 114) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=114&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/sport/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2020/12/7M6A6172-1.jpeg)
-* [ ] **Termine** (ID 252) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=252&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/aktuelles/termine/)
+* [-] **Termine** (ID 252) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=252&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/aktuelles/termine/)
   * ℹ️ *Ähnliche alte Seite gefunden (Termine), hatte aber auch kein Beitragsbild.*
-* [ ] **Umweltschule** (ID 265) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=265&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulprofil/umweltschule/)
+* [-] **Umweltschule** (ID 265) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=265&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulprofil/umweltschule/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2021/01/Umweltschule.png)
-* [ ] **Unser Sekretariat** (ID 314) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=314&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/unser-sekretariat/)
+* [x] **Unser Sekretariat** (ID 314) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=314&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/unser-sekretariat/)
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
-* [ ] **Wissensdatenbank** (ID 866) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=866&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/knowledge-base/)
+* [-] **Wissensdatenbank** (ID 866) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=866&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/knowledge-base/)
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
 * [ ] **Über die Schule** (ID 97) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=97&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2020/12/aufkleber.png)
