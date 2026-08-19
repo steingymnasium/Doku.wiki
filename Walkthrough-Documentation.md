@@ -118,7 +118,7 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2020/12/schule-im-sommer.jpg)
 * [x] **Schulprogramm** (ID 263) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=263&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulprofil/schulprogramm/)
   * ℹ️ *Ähnliche alte Seite gefunden (Schulprogramm), hatte aber auch kein Beitragsbild.*
-* [ ] **Schulseelsorge** (ID 278) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=278&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulprofil/schulseelsorge/)
+* [-] **Schulseelsorge** (ID 278) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=278&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/schulprofil/schulseelsorge/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2022/05/export_schulseelsorge.jpg)
 * [x] **Spanisch** (ID 150) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=150&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/kollegium/spanisch/)
   * ℹ️ *Ähnliche alte Seite gefunden (Spanisch), hatte aber auch kein Beitragsbild.*
@@ -132,7 +132,7 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
 * [-] **Wissensdatenbank** (ID 866) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=866&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/knowledge-base/)
   * ❌ *Keine passende Seite auf der alten Website gefunden.*
-* [ ] **Über die Schule** (ID 97) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=97&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/)
+* [-] **Über die Schule** (ID 97) — [Edit-Link](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=97&action=edit) | [Vorschau](https://freiherr-vom-stein-spandau.de/ueber-die-schule/)
   * 🖼️ **Altes Bild vorhanden:** [Bild-Link (steingymnasium.de)](https://steingymnasium.de/wp-content/uploads/2020/12/aufkleber.png)
 
 ### 6. Lesbarkeits-Analyse & Textoptimierung
