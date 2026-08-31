@@ -12,7 +12,7 @@ Dieses Wiki enthält alle Dokumentationen, Anleitungen und To-Do-Listen für den
 * [[Handbuch für Fachbereiche & Editoren|Anleitungen-Fachbereiche]] — Anleitung zur Bearbeitung der Fachbereichsseiten und Nutzung des Wikis.
 
 ### ✍️ Redaktion
-* [[Beitrag: „Neue Website ist online"|News-Neue-Website-ist-online]] — fertiger Aktuelles-Beitrag zum Go-Live (Gutenberg-Code + Vorschau).
+
 
 ### 🔌 Custom WordPress Plugins
 Wir haben für das Stein-Gymnasium spezialisierte Plugins entwickelt bzw. angepasst. Hier findest du die Dokumentation zu jedem Plugin:
