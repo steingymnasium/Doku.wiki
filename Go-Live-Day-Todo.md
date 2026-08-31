@@ -23,7 +23,7 @@ Diese Liste beschreibt die genauen technischen Schritte, die am Tag des Livegang
     ```
 
 ### 4. Microsoft 365 SSO (Entra ID) Anpassung
-* [ ] **Redirect URI im Azure Portal anpassen:**
+* [x] **Redirect URI im Azure Portal anpassen:**
   * Melde dich im Azure/Entra ID Portal als Administrator an.
   * Gehe zur App-Registrierung für das M365-SSO-Plugin.
   * Ändere die erlaubte Redirect-URI (Umleitungs-URI) auf:
