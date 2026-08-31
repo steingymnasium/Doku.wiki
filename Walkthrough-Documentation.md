@@ -138,6 +138,8 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
 ### 6. Lesbarkeits-Analyse & Textoptimierung
 Die Lesbarkeit der Texte wurde automatisiert nach der deutschen Anpassung des **Flesch-Reading-Ease-Index (FRE)** bewertet. Ein niedriger Wert (< 50) oder eine durchschnittliche Satzlänge von über 20 Wörtern weist auf schwer verständliche, verschachtelte Sätze hin. Diese sollten für eine Schulwebsite vereinfacht werden.
 
+> 🛠️ **Für zukünftige Autorinnen und Autoren:** Das eigens entwickelte Plugin **[[Klartext|Plugin-Klartext]]** zeigt genau diese Kennzahlen jetzt live im Editor an, markiert schwer lesbare Sätze farbig und macht Verbesserungsvorschläge – ohne externen Dienst. Die untenstehende Liste ist die einmalige Bestandsaufnahme vor dem Go-Live; künftig prüft man direkt beim Schreiben mit Klartext.
+
 Alle nachfolgenden Seiten wurden optimiert. Es gibt zudem ein neues Plugin, welches im Editor bereits optimiere waren Text markiert und Gründe darlegt.
 
 | Seite (ID) | Wörter | Sätze | Ø Satzlänge | FRE-Score | Status / Handlungsbedarf |
