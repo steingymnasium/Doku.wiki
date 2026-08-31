@@ -12,14 +12,24 @@ Launch-Moment mit Countdown auf dem Sommerfest.
 
 ## Was der Knopf macht
 
-1. **Strato-Routing tauschen** – zwei Symlinks im Webspace umbiegen (`ln -sfn`, atomar).
+1. **App-Verzeichnisse tauschen** – die Inhalte von `wordpress_01/app` und
+   `wordpress_02/app` werden per 3-fach-`mv` vertauscht (atomarer Rename im
+   selben Dateisystem, Größe egal, Fenster < 1 s). Die Strato-Domains bleiben
+   unverändert auf `STRATO-apps/wordpress_0X/app` gemappt – **keine
+   Panel-Änderung nötig.**
 2. **DB-URLs umschreiben** – auf beiden WordPress-Installationen serialisierungssicher
    (`freiherr-vom-stein-spandau.de` ↔ `steingymnasium.de`), `tables=core`, inkl. `siteurl`/`home`.
 3. **Permalinks neu schreiben** (`flush_rewrite_rules`).
 4. **Caches leeren** (WP-Optimize, Object-Cache, Transients, OPcache).
 5. **Verifizieren** und den Browser nach 10 s auf die neue Seite weiterleiten.
 
-Backup entfällt bewusst – der Weg zurück ist `POST /rollback`.
+Backup entfällt bewusst – der Weg zurück ist `POST /rollback` (tauscht die
+Verzeichnisse und URLs wieder zurück).
+
+> **Warum kein Symlink-Weg?** Die Strato-Domainverwaltung lässt beim
+> Zielverzeichnis nur *echte* Verzeichnisse auswählen, keine Symlinks. Deshalb
+> `routingMode: "rename"` (Verzeichnis-Inhalte tauschen). `symlink` und `manual`
+> bleiben als Alternativen in der Config.
 
 ## Bausteine
 
@@ -38,15 +48,15 @@ Backup entfällt bewusst – der Weg zurück ist `POST /rollback`.
 | --- | --- |
 | `SGC_GOLIVE_TOKEN` in beide `wp-config.php` (mit Backup, `php -l` geprüft) | ✅ erledigt |
 | URL-Changer ≥ 1.1.2 mit Go-Live-Endpoint auf beiden Installationen | ✅ erledigt |
-| Symlinke `domain-steingymnasium` / `domain-spandau` im Webspace-Root angelegt | ✅ erledigt (Ausgangszustand = aktuelle Zuordnung) |
+| Verzeichnis-Swap (`routingMode: rename`) – auf Strato mit Scratch-Dirs getestet | ✅ ok (3-fach-mv instant) |
 | Webhook-Dienst `golive-webhook.service` auf `vscode` (Port 18901) | ✅ läuft |
 | `config.json` mit Tokens + Secret befüllt | ✅ erledigt |
 | `golive.kapeplus.de` (NPM + DNS) | ✅ erreichbar (`/health` → 200) |
 | Endpoint-Dry-Run beide Seiten (alt 4 Tab./10,7k Zeilen/0,7 s · neu 3/648/0,1 s) | ✅ ok |
 | Voll-Dry-Run über `golive.kapeplus.de` (SSH + beide Endpoints) | ✅ ok |
-| **Strato-Panel: Domains auf die Symlink-Verzeichnisse umstellen** | ⏳ **du** |
+| **Strato-Panel** | ✅ **nichts zu tun** (Domains bleiben auf `wordpress_0X/app`) |
 | **Button auf der alten Seite einbinden** | ⏳ **du** (Anleitung unten) |
-| **Generalprobe** (Dry-Run-Button + echter Test auf Wegwerf-Subdomain) | ⏳ **du** |
+| **Generalprobe** (Dry-Run-Button + echter Swap+Rollback) | ⏳ **du / Claude** |
 
 Die Secrets (Webhook-Code + die zwei Tokens) stehen **nicht** hier, sondern in
 `golive/webhook/config.json` auf `vscode` (Modus 600, `.gitignore`).
@@ -55,22 +65,14 @@ Die Secrets (Webhook-Code + die zwei Tokens) stehen **nicht** hier, sondern in
 
 ## Was du noch machen musst
 
-### A. Strato-Panel: Domains auf die Symlinks umstellen  ⚠️ mit Abbruchkriterium
+### A. Strato-Panel – nichts
 
-Im **Strato-Kundenbereich → Domainverwaltung** die Zielverzeichnisse ändern:
-
-- `steingymnasium.de` → `…/htdocs/domain-steingymnasium`
-- `freiherr-vom-stein-spandau.de` → `…/htdocs/domain-spandau`
-
-Die Symlinke zeigen aktuell schon auf die **jetzigen** Verzeichnisse – es ändert
-sich also zunächst **nichts sichtbar**.
-
-**Sofort danach beide Seiten im Browser aufrufen:**
-- Beide laden normal → Symlink-Routing funktioniert. Fertig, `swapRouting` bleibt `"1"`.
-- Eine Seite ist kaputt (403/500) → **Panel-Änderung zurücknehmen**. Dann in
-  `config.json` `strato.swapRouting` auf `"0"` setzen
-  (`sudo systemctl restart golive-webhook`) und am Launch-Tag die zwei Domains
-  **von Hand** im Panel tauschen, bevor du den Button klickst.
+Die Domains bleiben auf `STRATO-apps/wordpress_01/app` bzw.
+`STRATO-apps/wordpress_02/app` gemappt. Der Automat tauscht die *Inhalte* dieser
+Verzeichnisse (`routingMode: rename`). Die freie Testdomain
+`freiherrvomstein-gymnasium.de` brauchst du dafür **nicht** – optional kannst du
+sie im Panel auf `STRATO-apps/wordpress_02/app` legen, um die neue Seite vorab
+unter einer echten Domain (SSL, Rendering) zu prüfen.
 
 ### B. Button auf der alten Seite
 
@@ -110,12 +112,14 @@ später unter `freiherr-vom-stein-spandau.de` läuft.
 
 ### C. Generalprobe (Pflicht)
 
-1. `https://golive.kapeplus.de/` öffnen, Code eingeben, **„Testlauf"** → muss
-   „alle Vorprüfungen bestanden" melden, **nichts** ändern.
-2. **Echter Test auf einer Wegwerf-Subdomain:** eine Subdomain kurz auf
-   `domain-steingymnasium` mappen, „JETZT LIVE SCHALTEN", prüfen, dann
-   `curl -X POST https://golive.kapeplus.de/rollback -H "X-Webhook-Secret: <code>"`
-   und Subdomain wieder entfernen.
+1. **Dry-Run:** `https://golive.kapeplus.de/` öffnen, Code eingeben, **„Testlauf"**
+   → muss „alle Vorprüfungen bestanden" melden, **nichts** ändern.
+2. **Echter Swap + sofortiger Rollback** zu einer ruhigen Uhrzeit (nachts).
+   `routingMode: rename` betrifft dabei kurz beide Live-Domains:
+   * Swap: „JETZT LIVE SCHALTEN" – `mv` (< 1 s) + 2× URL-Umschreibung (~15 s je Seite).
+   * Prüfen: `steingymnasium.de` zeigt die neue Seite, `freiherr-vom-stein-spandau.de` die alte.
+   * `curl -sS -X POST https://golive.kapeplus.de/rollback -H "X-Webhook-Secret: <code>"`
+   * Gesamt-Beeinträchtigung ~1–2 min. Am besten von Claude terminiert/begleitet.
 3. Nach dem echten Test: M365-Login im Inkognito testen.
 
 ---
@@ -123,9 +127,8 @@ später unter `freiherr-vom-stein-spandau.de` läuft.
 ## Am Sommerfest
 
 1. Countdown läuft.
-2. `swapRouting: "0"`? → jetzt die zwei Domains im Strato-Panel tauschen.
-3. `https://golive.kapeplus.de/` öffnen, Sicherheitscode eingeben.
-4. **„JETZT LIVE SCHALTEN"** klicken → Status abwarten → automatische Weiterleitung.
+2. `https://golive.kapeplus.de/` öffnen, Sicherheitscode eingeben.
+3. **„JETZT LIVE SCHALTEN"** klicken → Status abwarten → automatische Weiterleitung.
 
 ## Rollback
 

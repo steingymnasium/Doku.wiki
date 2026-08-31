@@ -21,14 +21,9 @@ Ziel: Die **neue** Website läuft künftig unter der Hauptdomain **`steingymnasi
 
 * [x] **Anmeldung bei Strato:** https://strato.de/apps/CustomerService (User 76227053)
 * [x] **M365-Redirect-URI** im Entra-Portal auf `https://steingymnasium.de/wp-login.php` gesetzt.
-* [ ] **Einmalige Vorbereitung für den Automaten** (siehe [[Go-Live-Automat]], „Einmalige Vorbereitung → 3"):
-  * Symlinke `domain-steingymnasium` / `domain-spandau` sind bereits im Webspace-Root angelegt.
-  * Im **Strato-Kundenbereich → Domainverwaltung** die Zielverzeichnisse ändern:
-    * `steingymnasium.de` → `…/htdocs/domain-steingymnasium`
-    * `freiherr-vom-stein-spandau.de` → `…/htdocs/domain-spandau`
-  * **Sofort beide Seiten im Browser testen** – laden sie normal, funktioniert das
-    Symlink-Routing. Wenn nicht: Panel-Änderung zurücknehmen und den Automaten auf
-    `swapRouting: "0"` stellen (dann die zwei Domains am Launch-Tag von Hand tauschen).
+* [x] **Keine Panel-Änderung nötig.** Der [[Go-Live-Automat]] tauscht die *Inhalte*
+  von `wordpress_01/app` und `wordpress_02/app` (`routingMode: rename`) – die
+  Domain-Zuordnungen bleiben, wie sie sind.
 
 ## 3. URL-Umschreibung in der Datenbank
 
