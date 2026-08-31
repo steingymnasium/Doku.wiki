@@ -138,6 +138,8 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
 ### 6. Lesbarkeits-Analyse & Textoptimierung
 Die Lesbarkeit der Texte wurde automatisiert nach der deutschen Anpassung des **Flesch-Reading-Ease-Index (FRE)** bewertet. Ein niedriger Wert (< 50) oder eine durchschnittliche Satzlänge von über 20 Wörtern weist auf schwer verständliche, verschachtelte Sätze hin. Diese sollten für eine Schulwebsite vereinfacht werden.
 
+Alle nachfolgenden Seiten wurden optimiert. Es gibt zudem ein neues Plugin, welches im Editor bereits optimiere waren Text markiert und Gründe darlegt.
+
 | Seite (ID) | Wörter | Sätze | Ø Satzlänge | FRE-Score | Status / Handlungsbedarf |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **[Wir sind eine MINT Schule!](https://freiherr-vom-stein-spandau.de/wp-admin/post.php?post=251&action=edit)** (ID 251) | 370 | 24 | 15.4 | **27.7** (Sehr schwer) | ⚠️ Geringer Lesbarkeitswert (Flesch: 27.7 - Sehr schwer). <br>👉 **[Text-Vorschlag](Lesbarkeit-Optimierung-wir-sind-eine-mint-schule-2)** |
