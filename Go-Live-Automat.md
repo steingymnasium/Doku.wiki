@@ -112,15 +112,31 @@ später unter `freiherr-vom-stein-spandau.de` läuft.
 
 ### C. Generalprobe (Pflicht)
 
-1. **Dry-Run:** `https://golive.kapeplus.de/` öffnen, Code eingeben, **„Testlauf"**
-   → muss „alle Vorprüfungen bestanden" melden, **nichts** ändern.
-2. **Echter Swap + sofortiger Rollback** zu einer ruhigen Uhrzeit (nachts).
-   `routingMode: rename` betrifft dabei kurz beide Live-Domains:
-   * Swap: „JETZT LIVE SCHALTEN" – `mv` (< 1 s) + 2× URL-Umschreibung (~15 s je Seite).
-   * Prüfen: `steingymnasium.de` zeigt die neue Seite, `freiherr-vom-stein-spandau.de` die alte.
+**Priorität:** die produktive alte Seite bleibt stabil. Die Generalprobe läuft
+deshalb im **Schon-Modus** (`rewriteOldSite: false`): die DB der alten Seite
+wird **überhaupt nicht** angefasst, getestet wird nur, ob `wordpress_02` sauber
+auf `steingymnasium.de` hochkommt.
+
+1. **Dry-Run:** `https://golive.kapeplus.de/` → Code → **„Testlauf"**. Muss
+   „alle Vorprüfungen bestanden" melden, nichts ändern.
+2. **Echter Swap + sofortiger Rollback** zu einer ruhigen Uhrzeit (nachts),
+   von Claude terminiert/begleitet:
+   * In `config.json` `rewriteOldSite: false` setzen, `sudo systemctl restart golive-webhook`.
+   * „JETZT LIVE SCHALTEN": `mv` (< 1 s) tauscht die Verzeichnisse, dann wird
+     **nur** `wordpress_02` von `spandau.de` auf `steingymnasium.de` umgeschrieben (~15 s).
+   * Prüfen: `steingymnasium.de` zeigt die neue Seite fehlerfrei (Startseite,
+     Menüs, Bilder, ein paar Unterseiten, M365-Login im Inkognito).
+     `freiherr-vom-stein-spandau.de` leitet in dieser Zeit per WP-Redirect auf
+     `steingymnasium.de` – das ist ok, die alte Seite ist unverändert.
    * `curl -sS -X POST https://golive.kapeplus.de/rollback -H "X-Webhook-Secret: <code>"`
-   * Gesamt-Beeinträchtigung ~1–2 min. Am besten von Claude terminiert/begleitet.
-3. Nach dem echten Test: M365-Login im Inkognito testen.
+     → Verzeichnisse zurück, `wordpress_02`-DB zurück auf `spandau.de`.
+   * Prüfen: alte Seite wieder normal unter `steingymnasium.de`, neue Seite unter `spandau.de`.
+   * Danach `rewriteOldSite: true` **zurücksetzen** + Dienst-Neustart.
+   * Gesamt-Beeinträchtigung: die alte Seite ist ~2–4 min nicht unter ihrer
+     Domain erreichbar (leitet auf die neue), ihre Daten bleiben unangetastet.
+
+Am echten Go-Live-Tag läuft dann `rewriteOldSite: true`, damit auch die alte
+Seite danach sauber unter `freiherr-vom-stein-spandau.de` steht.
 
 ---
 
