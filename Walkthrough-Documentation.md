@@ -142,4 +142,4 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
 > 🛠️ **Für zukünftige Autorinnen und Autoren:** Das eigens entwickelte Plugin **[[Klartext|Plugin-Klartext]]** zeigt den deutschen Flesch-Wert und die Wiener Sachtextformel jetzt live im Editor an, markiert schwer lesbare Sätze farbig und macht Verbesserungsvorschläge – ohne externen Dienst. Damit prüft man Lesbarkeit künftig direkt beim Schreiben.
 
 ### 7. Designaufgaben
-* [ ] **FachbereisTemplate** bei den aggregationsseiten Lehrkräfte und AGs sind die Excerpts der Unterseiten unformatiert. Das ist schlecht lesbar
+* [x] **FachbereisTemplate** bei den aggregationsseiten Lehrkräfte und AGs sind die Excerpts der Unterseiten unformatiert. Das ist schlecht lesbar
