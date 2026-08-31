@@ -2,118 +2,121 @@
 
 > Quelle & Code: [`golive/` im Website-Repo](https://github.com/steingymnasium/webiste/tree/main/golive)
 
-Domain-Wechsel der Schulwebsite auf **einen Knopfdruck** – gebaut für einen
+Domain-Wechsel der Schulwebsite auf **einen Knopfdruck** – gebaut für den
 Launch-Moment mit Countdown auf dem Sommerfest.
 
 **Endzustand nach dem Klick:**
 `steingymnasium.de` zeigt die **neue** Seite (heute `wordpress_02/app`),
-`freiherr-vom-stein-spandau.de` wird die Archiv-URL der **alten** Seite
+`freiherr-vom-stein-spandau.de` wird die Adresse der **alten** Seite
 (heute `wordpress_01/app`).
 
 ## Was der Knopf macht
 
 1. **Strato-Routing tauschen** – zwei Symlinks im Webspace umbiegen (`ln -sfn`, atomar).
 2. **DB-URLs umschreiben** – auf beiden WordPress-Installationen serialisierungssicher
-   (`freiherr-vom-stein-spandau.de` ↔ `steingymnasium.de`), inkl. `siteurl`/`home`.
+   (`freiherr-vom-stein-spandau.de` ↔ `steingymnasium.de`), `tables=core`, inkl. `siteurl`/`home`.
 3. **Permalinks neu schreiben** (`flush_rewrite_rules`).
 4. **Caches leeren** (WP-Optimize, Object-Cache, Transients, OPcache).
 5. **Verifizieren** und den Browser nach 10 s auf die neue Seite weiterleiten.
 
-Backup entfällt bewusst – alle Daten bleiben im Webspace liegen, der Weg zurück
-ist `POST /rollback` (siehe unten).
+Backup entfällt bewusst – der Weg zurück ist `POST /rollback`.
 
 ## Bausteine
 
 | Teil | Ort | Zweck |
 | --- | --- | --- |
-| Go-Live-Endpoint | `steingymnasium-url-changer` Plugin (`includes/golive-rest.php`) | `POST /wp-json/sgc/v1/golive`, token-geschützt: Schritt 2–4 |
-| Webhook-Dienst | `golive/webhook/server.js` (Node, systemd auf `vscode`) | nimmt den Klick entgegen, ruft `golive.sh` |
-| Ablauf-Skript | `golive/webhook/golive.sh` / `rollback.sh` | SSH-Symlink-Swap + curl der Endpoints + Verifikation |
-| Button | `golive/button/button.html` | die Launch-Seite (unter `golive.kapeplus.de/`) |
+| Go-Live-Endpoint | `steingymnasium-url-changer` ≥ 1.1.2 (`includes/golive-rest.php`) | `POST /wp-json/sgc/v1/golive`, token-geschützt: Schritt 2–4 |
+| Webhook-Dienst | `golive/webhook/server.js` – Node, `systemd` auf `vscode`, öffentlich über `golive.kapeplus.de` | nimmt den Klick entgegen, ruft `golive.sh` |
+| Ablauf-Skript | `golive/webhook/golive.sh` / `rollback.sh` | Preflight → SSH-Symlink-Swap → beide Endpoints → Verifikation |
+| Button | `golive/button/button.html`, ausgeliefert unter `https://golive.kapeplus.de/` | die Launch-Seite |
 
 ---
 
-## Einmalige Vorbereitung
+## Stand der Einrichtung
 
-### 1. Token in beide `wp-config.php`
+| Schritt | Status |
+| --- | --- |
+| `SGC_GOLIVE_TOKEN` in beide `wp-config.php` (mit Backup, `php -l` geprüft) | ✅ erledigt |
+| URL-Changer ≥ 1.1.2 mit Go-Live-Endpoint auf beiden Installationen | ✅ erledigt |
+| Symlinke `domain-steingymnasium` / `domain-spandau` im Webspace-Root angelegt | ✅ erledigt (Ausgangszustand = aktuelle Zuordnung) |
+| Webhook-Dienst `golive-webhook.service` auf `vscode` (Port 18901) | ✅ läuft |
+| `config.json` mit Tokens + Secret befüllt | ✅ erledigt |
+| `golive.kapeplus.de` (NPM + DNS) | ✅ erreichbar (`/health` → 200) |
+| Endpoint-Dry-Run beide Seiten (alt 4 Tab./10,7k Zeilen/0,7 s · neu 3/648/0,1 s) | ✅ ok |
+| Voll-Dry-Run über `golive.kapeplus.de` (SSH + beide Endpoints) | ✅ ok |
+| **Strato-Panel: Domains auf die Symlink-Verzeichnisse umstellen** | ⏳ **du** |
+| **Button auf der alten Seite einbinden** | ⏳ **du** (Anleitung unten) |
+| **Generalprobe** (Dry-Run-Button + echter Test auf Wegwerf-Subdomain) | ⏳ **du** |
 
-Auf **beiden** Installationen je eine lange Zufallszeile ergänzen (verschiedene Werte!):
+Die Secrets (Webhook-Code + die zwei Tokens) stehen **nicht** hier, sondern in
+`golive/webhook/config.json` auf `vscode` (Modus 600, `.gitignore`).
 
-```php
-define( 'SGC_GOLIVE_TOKEN', '<64 Hex-Zeichen, z.B. aus: openssl rand -hex 32>' );
-```
+---
 
-- `…/STRATO-apps/wordpress_02/app/wp-config.php` → Token **T_NEW**
-- `…/STRATO-apps/wordpress_01/app/wp-config.php` → Token **T_OLD**
+## Was du noch machen musst
 
-### 2. URL-Changer-Plugin auf **beide** Installationen
+### A. Strato-Panel: Domains auf die Symlinks umstellen  ⚠️ mit Abbruchkriterium
 
-`wordpress_02` hat es schon (nur auf ≥ 1.1.0 aktualisieren). `wordpress_01`
-hat es **noch nicht** – ZIP aus der Pipeline (`steingymnasium-url-changer_vX.Y.Z.zip`)
-per *Plugins → Hochladen* installieren **und aktivieren**.
-
-Test je Installation (liefert JSON, nichts wird geändert):
-
-```bash
-curl -sS -X POST 'https://freiherr-vom-stein-spandau.de/wp-json/sgc/v1/golive' \
-  -H 'X-SGC-Token: T_NEW' \
-  -d 'from=https://freiherr-vom-stein-spandau.de&to=https://steingymnasium.de&dry_run=1'
-```
-
-### 3. Strato: Symlinks + Panel-Umstellung  ⚠️ **mit Abbruchkriterium**
-
-Per SSH im Webspace-Root (`/mnt/web224/b0/78/511016978/htdocs`):
-
-```bash
-ln -sfn STRATO-apps/wordpress_01/app domain-steingymnasium   # steingymnasium.de = heute alt
-ln -sfn STRATO-apps/wordpress_02/app domain-spandau          # spandau.de      = heute neu
-```
-
-Dann im **Strato-Kundenbereich → Domainverwaltung** die Zielverzeichnisse ändern:
+Im **Strato-Kundenbereich → Domainverwaltung** die Zielverzeichnisse ändern:
 
 - `steingymnasium.de` → `…/htdocs/domain-steingymnasium`
 - `freiherr-vom-stein-spandau.de` → `…/htdocs/domain-spandau`
 
-**Sofort danach beide Seiten im Browser aufrufen.**
-- Beide laden normal → Symlink-Routing funktioniert, weiter mit Schritt 4.
-- Eine Seite ist kaputt (403/500/Strato-Fehlerseite) → **Panel-Änderung zurücknehmen**,
-  Symlinke löschen. Dann statt des Symlink-Wegs die **manuelle Variante** nutzen:
-  `swapRouting: "0"` in der Config, und am Launch-Tag die zwei Domains von Hand im
-  Panel tauschen, bevor der Button geklickt wird.
+Die Symlinke zeigen aktuell schon auf die **jetzigen** Verzeichnisse – es ändert
+sich also zunächst **nichts sichtbar**.
 
-### 4. Webhook-Dienst auf `vscode`
+**Sofort danach beide Seiten im Browser aufrufen:**
+- Beide laden normal → Symlink-Routing funktioniert. Fertig, `swapRouting` bleibt `"1"`.
+- Eine Seite ist kaputt (403/500) → **Panel-Änderung zurücknehmen**. Dann in
+  `config.json` `strato.swapRouting` auf `"0"` setzen
+  (`sudo systemctl restart golive-webhook`) und am Launch-Tag die zwei Domains
+  **von Hand** im Panel tauschen, bevor du den Button klickst.
 
-```bash
-cd ~/workspaces/webiste/golive/webhook
-cp config.example.json config.json
-# config.json ausfüllen: webhookSecret (openssl rand -hex 24), T_NEW, T_OLD,
-#   strato.swapRouting ("1" wenn Schritt 3 geklappt hat, sonst "0")
-ssh 511016978.swh.strato-hosting.eu@ssh.strato.de 'echo ok'   # SSH-Key muss ohne Passwort gehen (tut er bereits)
+### B. Button auf der alten Seite
 
-sudo cp golive-webhook.service /etc/systemd/system/
-sudo systemctl daemon-reload && sudo systemctl enable --now golive-webhook
-curl -s localhost:18901/health
+Die Launch-Seite gibt es fertig unter **`https://golive.kapeplus.de/`** – du
+kannst sie am Sommerfest einfach am Handy öffnen. Wer den Knopf lieber *in* der
+alten WordPress-Seite haben will:
+
+**Variante 1 – „Individuelles HTML"-Block auf einer (nicht verlinkten) Seite:**
+
+Neue Seite anlegen (z. B. Titel „Launch", Sichtbarkeit *privat*), einen Block
+**Individuelles HTML** einfügen und das hier hineinkopieren:
+
+```html
+<iframe src="https://golive.kapeplus.de/"
+        style="width:100%;max-width:520px;height:640px;border:0;border-radius:16px"
+        title="Website Go-Live"></iframe>
 ```
 
-### 5. NPM + DNS
+Das iFrame lädt immer die aktuelle Button-Seite – nichts zu pflegen.
+Aufrufen unter `https://steingymnasium.de/launch/` (nur du kennst die URL).
 
-- DNS (deSEC): `golive.kapeplus.de` → WAN-IP (wie die anderen `*.kapeplus.de`).
-- Nginx Proxy Manager: neuer Proxy Host `golive.kapeplus.de` → `192.168.178.135:18901`,
-  Let's-Encrypt-Zertifikat, „Block Common Exploits" an. **Websockets nicht nötig.**
-- Danach: `https://golive.kapeplus.de/health` muss von außen antworten.
+**Variante 2 – Popup mit Popup Maker** (Plugin ist auf der alten Seite aktiv):
 
----
+*Popup Maker → Popups → Add Popup*, Inhalt = derselbe `<iframe>`-Code wie oben,
+Trigger z. B. „Click Open" auf einen Menüpunkt oder einen Shortcode-Button
+`[popup_trigger id="…"]Launch[/popup_trigger]`, den du dir für den Moment auf eine
+Seite legst.
 
-## Generalprobe (Pflicht, vor dem Sommerfest)
+**Variante 3 – der Button direkt eingebettet** (ohne iFrame): den Inhalt von
+`golive/button/button.html` (den `<style>`- + `<div class="card">`- + `<script>`-Teil)
+in einen „Individuelles HTML"-Block kopieren. Im Script `var API` fest auf
+`'https://golive.kapeplus.de'` setzen. Funktioniert auch, wenn die alte Seite
+später unter `freiherr-vom-stein-spandau.de` läuft.
 
-1. **Dry-Run über den Button:** `https://golive.kapeplus.de/`, Sicherheitscode eingeben,
-   „Testlauf" klicken → muss „alle Vorprüfungen bestanden" melden, **nichts** ändern.
-2. **Echter Test auf einer Wegwerf-Subdomain** (empfohlen): eine dritte Domain/Subdomain
-   kurz auf `domain-steingymnasium` mappen, Button „live schalten", prüfen, danach
-   `POST /rollback` und Subdomain wieder entfernen.
-3. Prüfen: neue Seite lädt unter der Zieldomain, Menüs/Bilder ok, M365-Login ok
-   (Redirect-URI im Azure-Portal muss `https://steingymnasium.de/wp-login.php` enthalten –
-   siehe [[Go-Live Day To-Do-Liste|Go-Live-Day-Todo]]).
+> Der Sicherheitscode wird **im Browser abgefragt** (nicht im Seitenquelltext) –
+> die Button-Seite ist damit unkritisch, selbst wenn jemand die URL kennt.
+
+### C. Generalprobe (Pflicht)
+
+1. `https://golive.kapeplus.de/` öffnen, Code eingeben, **„Testlauf"** → muss
+   „alle Vorprüfungen bestanden" melden, **nichts** ändern.
+2. **Echter Test auf einer Wegwerf-Subdomain:** eine Subdomain kurz auf
+   `domain-steingymnasium` mappen, „JETZT LIVE SCHALTEN", prüfen, dann
+   `curl -X POST https://golive.kapeplus.de/rollback -H "X-Webhook-Secret: <code>"`
+   und Subdomain wieder entfernen.
+3. Nach dem echten Test: M365-Login im Inkognito testen.
 
 ---
 
@@ -122,22 +125,29 @@ curl -s localhost:18901/health
 1. Countdown läuft.
 2. `swapRouting: "0"`? → jetzt die zwei Domains im Strato-Panel tauschen.
 3. `https://golive.kapeplus.de/` öffnen, Sicherheitscode eingeben.
-4. **„JETZT LIVE SCHALTEN"** klicken → Status abwarten (wenige Sekunden) → automatische Weiterleitung.
+4. **„JETZT LIVE SCHALTEN"** klicken → Status abwarten → automatische Weiterleitung.
 
 ## Rollback
 
-`https://golive.kapeplus.de/` gibt es dafür keinen Button (Absicht). Auf `vscode`:
-
 ```bash
-curl -sS -X POST localhost:18901/rollback -H "X-Webhook-Secret: <secret>"
+curl -sS -X POST https://golive.kapeplus.de/rollback -H "X-Webhook-Secret: <code>"
 ```
 
-Setzt Symlinks zurück und schreibt die URLs auf beiden Seiten zurück.
+Setzt die Symlinks zurück und schreibt die URLs auf beiden Seiten zurück.
+
+## Dienst-Betrieb (auf `vscode`)
+
+```bash
+sudo systemctl status golive-webhook
+journalctl -u golive-webhook -f
+curl -s localhost:18901/last      # Ergebnis des letzten Laufs
+sudo systemctl restart golive-webhook   # nach Änderung an config.json
+```
 
 ## Sicherheits-Hinweise
 
-- `config.json` enthält Secrets → per `.gitignore` ausgeschlossen, **nie committen**.
-- Der Endpoint ist ohne gültigen `SGC_GOLIVE_TOKEN` (≥ 20 Zeichen) inaktiv (HTTP 503).
-- **`sftp_config.json` im Repo enthält aktuell das Strato-Passwort im Klartext** –
-  gehört da nicht rein (auch wenn das Repo „internal" ist). Bei Gelegenheit entfernen
-  und Passwort rotieren. Der Go-Live-Automat nutzt es nicht (nur SSH-Key).
+- `config.json` + `known_hosts` sind `.gitignore` – nie committen.
+- `sftp_config.json` im Website-Repo enthält aktuell das Strato-Passwort im
+  Klartext – gehört da nicht rein (Repo ist „internal", aber trotzdem). Bei
+  Gelegenheit entfernen + Passwort rotieren. Der Automat nutzt es nicht (SSH-Key).
+- wp-config-Backups liegen auf dem Server als `wp-config.php.golive-bak-<zeit>`.

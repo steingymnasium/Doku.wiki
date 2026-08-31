@@ -14,7 +14,26 @@ Der **Steingymnasium URL Changer** löst dies, indem er:
 
 ## 🚀 Nutzung am Go-Live Tag
 
-Das Plugin kann direkt im WordPress-Backend unter **Einstellungen → URL Changer** aufgerufen oder über WP-CLI angesprochen werden.
+Das Plugin kann direkt im WordPress-Backend unter **Einstellungen → URL Changer** aufgerufen werden.
 * **Quelle:** `https://freiherr-vom-stein-spandau.de`
-* **Ziel:** `https://freiherr-vom-stein-gymnasium.de`
+* **Ziel:** `https://steingymnasium.de`
 * **Aktion:** Durchlauf starten. Das Plugin meldet die Anzahl der korrigierten Tabellenzeilen.
+
+## 🔌 Headless Go-Live-Endpoint (ab v1.1.2)
+
+Für den [[Go-Live-Automat]] gibt es eine token-geschützte REST-Route, die den
+Domain-Wechsel ohne Backend-Login ausführt:
+
+```
+POST /wp-json/sgc/v1/golive
+Header: X-SGC-Token: <SGC_GOLIVE_TOKEN>
+Body:   from=<alte URL>&to=<neue URL>&tables=core&dry_run=0
+```
+
+* **Token:** `define( 'SGC_GOLIVE_TOKEN', '…' );` in `wp-config.php` (ohne den Wert ist der Endpoint inaktiv, HTTP 503).
+* **`tables`:** `core` (nur WP-Standardtabellen – schnell, empfohlen) · `prefix` (alle Tabellen der Installation) · `all` (wirklich alle, inkl. Backup-Kopien).
+* **`dry_run=1`:** nur zählen, nichts ändern.
+* Führt aus: serialisierungssicheres Suchen-Ersetzen über die gewählten Tabellen,
+  `siteurl`/`home` (nur wenn sie die alte URL enthalten), `flush_rewrite_rules()`,
+  Cache-Flush (WP-Optimize, Object-Cache, Transients, OPcache).
+* Antwort: JSON mit `rows_changed`, `replacements`, `per_table`, `duration_sec`.

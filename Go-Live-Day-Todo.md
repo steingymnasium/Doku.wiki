@@ -1,41 +1,59 @@
 # 🚀 Go-Live Day To-Do-Liste
 
-Diese Liste beschreibt die genauen technischen Schritte, die am Tag des Livegangs in der vorgegebenen Reihenfolge durchgeführt werden müssen, um die neue Website unter der Hauptdomain `freiherr-vom-stein-gymnasium.de` live zu schalten.
+Ziel: Die **neue** Website läuft künftig unter der Hauptdomain **`steingymnasium.de`**.
+`freiherr-vom-stein-spandau.de` wird danach die (nicht mehr gepflegte) Adresse der
+**alten** Seite.
 
-## 🛠 Ablaufplan für den Go-Live Tag
+| | vor dem Go-Live | nach dem Go-Live |
+| --- | --- | --- |
+| `steingymnasium.de` | alte Seite (`wordpress_01/app`) | **neue Seite (`wordpress_02/app`)** |
+| `freiherr-vom-stein-spandau.de` | neue Seite (`wordpress_02/app`) | alte Seite (`wordpress_01/app`) |
 
-### 1. Backups erstellen (Sicherheitsnetz)
-* [ ] **Backup der alten Seite (@old):** Backup von Datenbank und `wp-content/uploads` erstellen.
-* [ ] **Backup der neuen Seite (@new):** Komplettes Backup der neuen WordPress-Installation (`wordpress_02`) erstellen.
+> ⚙️ **Schritte 2, 3 und 5 macht der [[Go-Live-Automat]] auf einen Knopfdruck.**
+> Diese Liste ist die Vorbereitung + der manuelle Fallback.
 
-### 2. Domain & Routing bei Strato einrichten
-* [X] **Anmeldung bei Strato** Auf dieser Seite in der Stratoverwaltung anmelden: https://strato.de/apps/CustomerService User: 76227053
-* [x] **Hauptdomain umleiten:** Im Strato-Kundenbereich die Domain `freiherr-vom-stein-gymnasium.de` auf den Pfad `/mnt/web224/b0/78/511016978/htdocs/STRATO-apps/wordpress_02/app` (die neue Seite) umleiten.
-* [x] **SSL-Zertifikat aktivieren:** Ein SSL-Zertifikat (Let's Encrypt) für `freiherr-vom-stein-gymnasium.de` über das Strato-Backend anfordern und der Domain zuweisen. (Derzeit zeigt HTTPS einen SSL-Fehler).
-* [ ] **Weiterleitung der alten Domain:** Die Domain `steingymnasium.de` ebenfalls auf das Verzeichnis `wordpress_02/app` umleiten und sicherstellen, dass 301-Weiterleitungen auf die neue Domain aktiv sind.
+## 1. Backups
 
-### 3. URL-Umschreibung in der WordPress-Datenbank
-* [ ] **URL-Changer Plugin nutzen:** Da die Website von `https://freiherr-vom-stein-spandau.de` auf `https://steingymnasium.de` umzieht, müssen die URLs in der Datenbank angepasst werden.
-  * Verwende dazu das installierte Plugin **Steingymnasium URL Changer**, um die URLs sicher unter Berücksichtigung von serialisierten Daten in `options` und `postmeta` zu ersetzen.
-  * *Alternativ via WP-CLI:*
-    ```bash
-    wp @new search-replace "https://freiherr-vom-stein-spandau.de" "https://steingymnasium.de" --all-tables
-    ```
+* [ ] Entfällt bewusst – die Website-Daten bleiben zunächst online im Webspace liegen,
+  der Weg zurück ist der Rollback des Automaten (`POST /rollback`).
 
-### 4. Microsoft 365 SSO (Entra ID) Anpassung
-* [x] **Redirect URI im Azure Portal anpassen:**
-  * Melde dich im Azure/Entra ID Portal als Administrator an.
-  * Gehe zur App-Registrierung für das M365-SSO-Plugin.
-  * Ändere die erlaubte Redirect-URI (Umleitungs-URI) auf:
-    `https://steingymnasium.de/wp-login.php`
-  * Teste den Login im Inkognito-Modus.
+## 2. Domain & Routing bei Strato
 
-### 5. DNS & Caching
-* [ ] **Permalinks neu generieren:** Im WordPress-Backend unter *Einstellungen -> Permalinks* auf "Änderungen speichern" klicken, um die `.htaccess` neu zu schreiben.
-* [ ] **Cache leeren:** Falls Caching-Plugins aktiv sind, den gesamten Cache leeren.
-* [ ] **DNS-Auflösung prüfen:** Prüfen, ob die neue Domain von extern sowie intern über die Fritzbox/AdGuard (Hairpin DNS) korrekt auflöst.
+* [x] **Anmeldung bei Strato:** https://strato.de/apps/CustomerService (User 76227053)
+* [x] **M365-Redirect-URI** im Entra-Portal auf `https://steingymnasium.de/wp-login.php` gesetzt.
+* [ ] **Einmalige Vorbereitung für den Automaten** (siehe [[Go-Live-Automat]], „Einmalige Vorbereitung → 3"):
+  * Symlinke `domain-steingymnasium` / `domain-spandau` sind bereits im Webspace-Root angelegt.
+  * Im **Strato-Kundenbereich → Domainverwaltung** die Zielverzeichnisse ändern:
+    * `steingymnasium.de` → `…/htdocs/domain-steingymnasium`
+    * `freiherr-vom-stein-spandau.de` → `…/htdocs/domain-spandau`
+  * **Sofort beide Seiten im Browser testen** – laden sie normal, funktioniert das
+    Symlink-Routing. Wenn nicht: Panel-Änderung zurücknehmen und den Automaten auf
+    `swapRouting: "0"` stellen (dann die zwei Domains am Launch-Tag von Hand tauschen).
 
-### 6. Funktionstest (Go-Live Smoke Tests)
-* [ ] Hauptseite über HTTPS aufrufen und prüfen, ob alle CSS/JS-Ressourcen ohne Mixed-Content-Warnungen laden.
-* [ ] Den Microsoft-Login für Lehrkräfte und Schüler testen.
-* [ ] Testen der Links im Footer (Impressum, Datenschutzerklärung).
+## 3. URL-Umschreibung in der Datenbank
+
+* [ ] **Erledigt der Automat** über den token-geschützten Endpoint des
+  **[[URL Changer|Plugin-UrlChanger]]** (`POST /wp-json/sgc/v1/golive`,
+  `tables=core`, serialisierungssicher, inkl. `siteurl`/`home`).
+  * Neue Seite: `https://freiherr-vom-stein-spandau.de` → `https://steingymnasium.de`
+  * Alte Seite: `https://steingymnasium.de` → `https://freiherr-vom-stein-spandau.de`
+* Manueller Fallback: im WP-Backend unter *Einstellungen → URL Changer*.
+
+## 4. Microsoft 365 SSO (Entra ID)
+
+* [x] **Redirect-URI** in der App-Registrierung auf `https://steingymnasium.de/wp-login.php`.
+* [ ] Nach dem Go-Live Login im Inkognito-Modus testen (Lehrkraft + Schüler).
+
+## 5. Permalinks & Caching
+
+* [ ] **Erledigt der Automat**: `flush_rewrite_rules()` + Cache-Flush (WP-Optimize,
+  Object-Cache, Transients, OPcache) auf beiden Installationen.
+* [ ] **DNS-Auflösung prüfen:** löst `steingymnasium.de` extern **und** intern
+  (Fritzbox/AdGuard, Hairpin-DNS) korrekt auf?
+
+## 6. Funktionstest (Smoke Tests) direkt nach dem Klick
+
+* [ ] `https://steingymnasium.de` über HTTPS – lädt alles ohne Mixed-Content-Warnung?
+* [ ] Microsoft-Login für Lehrkräfte und Schüler.
+* [ ] Footer-Links (Impressum, Datenschutzerklärung).
+* [ ] `https://freiherr-vom-stein-spandau.de` zeigt jetzt die alte Seite (kein Redirect-Loop).
