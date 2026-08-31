@@ -11,6 +11,7 @@ Dieses Wiki enthält alle Dokumentationen, Anleitungen und To-Do-Listen für den
 
 ### 📚 Anleitungen & Handbücher
 * [[Handbuch für Fachbereiche & Editoren|Anleitungen-Fachbereiche]] — Anleitung zur Bearbeitung der Fachbereichsseiten und Nutzung des Wikis.
+* [[Plugin- & Theme-Updates|Plugin-Updates]] — wie neue Versionen der eigenen Plugins/des Themes in WordPress ankommen (ein Klick) + Entwickler-Workflow.
 
 ### ✍️ Redaktion
 
