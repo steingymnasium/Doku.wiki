@@ -6,6 +6,7 @@ Dieses Wiki enthält alle Dokumentationen, Anleitungen und To-Do-Listen für den
 
 ### 🚀 Vorbereitung & Livegang
 * [[Go-Live Day To-Do-Liste|Go-Live-Day-Todo]] — Die Schritt-für-Schritt-Anleitung für den Tag des Livegangs.
+* [[Go-Live-Automat|Go-Live-Automat]] — Domain-Wechsel auf einen Knopfdruck (Webhook + URL-Changer-Endpoint), inkl. Runbook.
 * [[Go-Live Walkthrough & Checkliste|Walkthrough-Documentation]] — Liste aller Aufgaben und inhaltlichen Korrekturen bis zum Livegang.
 
 ### 📚 Anleitungen & Handbücher
