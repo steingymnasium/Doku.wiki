@@ -14,7 +14,7 @@ Der **Steingymnasium URL Changer** löst dies, indem er:
 
 ## 🚀 Nutzung am Go-Live Tag
 
-Das Plugin kann direkt im WordPress-Backend unter **Werkzeuge -> URL Changer** aufgerufen oder über WP-CLI angesprochen werden.
+Das Plugin kann direkt im WordPress-Backend unter **Einstellungen → URL Changer** aufgerufen oder über WP-CLI angesprochen werden.
 * **Quelle:** `https://freiherr-vom-stein-spandau.de`
 * **Ziel:** `https://freiherr-vom-stein-gymnasium.de`
 * **Aktion:** Durchlauf starten. Das Plugin meldet die Anzahl der korrigierten Tabellenzeilen.
