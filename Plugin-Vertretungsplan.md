@@ -40,8 +40,14 @@ mit sichtbar veraltetem Plan, ohne dass irgendetwas Alarm schlug.
 
 * **Serverseitiger Abruf** der vier Exporte (Schüler/Lehrer × heute/morgen) über
   die WP-HTTP-API – kein CORS, kein Zeichensatz-Gefrickel im Browser.
-* ISO-8859-1 → UTF-8, dann nur die relevanten Untis-Elemente (`.mon_title`,
-  `.info`, `.mon_list`) herausgeschnitten und mit `wp_kses` gesäubert.
+* ISO-8859-1 → UTF-8, dann wird die Datei **in Daten zerlegt** (Tag, „Nachrichten
+  zum Tag“, Tabellenzeilen mit `entfällt`/`geändert`-Status).
+* **Darstellung im Seiten-Design:** Aus den Daten wird eine schlichte semantische
+  `<table>` **ohne Untis-Klassen und ohne feste Farben** gebaut. Rahmen, Kopfzeile
+  und Farben kommen vom **Theme der jeweiligen Seite** – alte Website (*metro*) und
+  neue Website (*MetroStyle*) zeigen den Plan je im dortigen Design. Entfällt =
+  durchgestrichen, geändert = halbfett. Einstellung *„Darstellung“*: *Im Design der
+  Seite* (Standard) oder *Dezenter Eigen-Stil* (theme-neutral, Karten-Ansicht mobil).
 * **Transient-Cache** (Standard 5 min) – ein Abruf pro Intervall, nicht pro
   Besucher.
 * **Stand-Erkennung**: liest `Stand: TT.MM.JJJJ HH:MM` und das Plandatum. Ist der
