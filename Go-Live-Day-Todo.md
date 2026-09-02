@@ -6,8 +6,15 @@ Ziel: Die **neue** Website läuft künftig unter der Hauptdomain **`steingymnasi
 
 | | vor dem Go-Live | nach dem Go-Live |
 | --- | --- | --- |
-| `steingymnasium.de` | alte Seite (`wordpress_01/app`) | **neue Seite (`wordpress_02/app`)** |
-| `freiherr-vom-stein-spandau.de` | neue Seite (`wordpress_02/app`) | alte Seite (`wordpress_01/app`) |
+| `steingymnasium.de` | alte Seite | **neue Seite** |
+| `freiherr-vom-stein-spandau.de` | neue Seite | alte Seite |
+
+> ℹ️ Bei `routingMode: rename` bleibt die Domain-Zuordnung, wie sie ist
+> (`steingymnasium.de` → Verzeichnis `wordpress_01/app`) – der Automat tauscht nur die
+> **Inhalte** der beiden `app/`-Verzeichnisse. Nach dem Go-Live liegt die neue Seite also
+> physisch in `wordpress_01/app`, die alte in `wordpress_02/app`. Pfad-basierte Zulieferungen
+> (z. B. der Untis-FTP-Upload nach `wordpress_01/app/wp-content/uploads/…`) folgen dadurch
+> automatisch der Live-Seite – siehe Schritt 6.
 
 > ⚙️ **Schritte 2, 3 und 5 macht der [[Go-Live-Automat]] auf einen Knopfdruck.**
 > Diese Liste ist die Vorbereitung + der manuelle Fallback.
@@ -46,9 +53,35 @@ Ziel: Die **neue** Website läuft künftig unter der Hauptdomain **`steingymnasi
 * [ ] **DNS-Auflösung prüfen:** löst `steingymnasium.de` extern **und** intern
   (Fritzbox/AdGuard, Hairpin-DNS) korrekt auf?
 
-## 6. Funktionstest (Smoke Tests) direkt nach dem Klick
+## 6. Vertretungsplan-Uploads in die neue Seite mitnehmen
+
+> **Warum:** Der `routingMode: rename` tauscht die *Inhalte* von `wordpress_01/app` ↔
+> `wordpress_02/app`. `steingymnasium.de` bleibt auf `wordpress_01/app` gemappt, dort liegt
+> nach dem Swap die **neue** Seite. Der Untis-FTP-Upload schreibt weiterhin nach
+> `…/wordpress_01/app/wp-content/uploads/vertretungsplan/` und landet damit automatisch in der
+> neuen (dann live) Seite. **Aber:** Die neue Seite (heute `wordpress_02/app`) hat den Ordner
+> `wp-content/uploads/vertretungsplan/` noch gar nicht – bis zum nächsten FTP-Lauf zeigt das
+> [[Vertretungsplan-Plugin|Plugin-Vertretungsplan]] sonst kurz sein „nicht aktuell"-Banner.
+
+* [ ] **Kurz vor dem Klick** den aktuellen Vertretungsplan-Ordner von der alten in die neue
+  Seite kopieren (per SSH, User `511016978.swh.strato-hosting.eu@ssh.strato.de`):
+
+  ```bash
+  SRC=~/STRATO-apps/wordpress_01/app/wp-content/uploads/vertretungsplan
+  DST=~/STRATO-apps/wordpress_02/app/wp-content/uploads
+  cp -a "$SRC" "$DST/"
+  ```
+
+  (Der veraltete Unterordner `…/vertretungsplan/drives/` wurde am 2026-09-02 gelöscht –
+  falls er wieder auftaucht, vor dem Kopieren erneut entfernen.)
+* [ ] Alternativ/zusätzlich: einmal manuell den FTP-/Power-Automate-Flow auslösen, sobald die
+  neue Seite live ist.
+
+## 7. Funktionstest (Smoke Tests) direkt nach dem Klick
 
 * [ ] `https://steingymnasium.de` über HTTPS – lädt alles ohne Mixed-Content-Warnung?
 * [ ] Microsoft-Login für Lehrkräfte und Schüler.
 * [ ] Footer-Links (Impressum, Datenschutzerklärung).
+* [ ] **Vertretungsplan-Seite**: zeigt den aktuellen Plan (kein „nicht aktuell"-Banner);
+  Lehrer-Plan nur für angemeldete Lehrkräfte sichtbar.
 * [ ] `https://freiherr-vom-stein-spandau.de` zeigt jetzt die alte Seite (kein Redirect-Loop).
