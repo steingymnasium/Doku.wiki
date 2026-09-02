@@ -25,6 +25,7 @@ Wir haben für das Stein-Gymnasium spezialisierte Plugins entwickelt bzw. angepa
 5. [[Schoolfest-Organisator|Plugin-Schoolfest]] — Bedarfs- und Standbesetzungsplaner für Schulfeste.
 6. [[URL Changer|Plugin-UrlChanger]] — Sichere URL-Umschreibung für die Datenbank bei Domain-Umzügen.
 7. [[Klartext|Plugin-Klartext]] — Lesbarkeits-Assistent im Block-Editor: deutscher Flesch-Wert live, schwer lesbare Sätze farbig, Verbesserungsvorschläge.
+8. [[Vertretungsplan|Plugin-Vertretungsplan]] — Untis-Vertretungsplan serverseitig eingebunden, mit Aktualitäts-Warnung und Rollenschutz.
 
 ---
 > 💡 *Dieses Wiki wird automatisch gepflegt. Änderungen können über das Git-Repository vorgenommen werden.*
