@@ -76,7 +76,7 @@ bzw. den Block ersetzen.
 | Methode | Route | Zweck |
 | :--- | :--- | :--- |
 | `GET` | `/wp-json/sg-vplan/v1/plan?target=schueler&day=heute` | gerendertes Plan-HTML + `stale`, `stand`, `plan_date` |
-| `POST` | `/wp-json/sg-vplan/v1/push?slot=schueler_heute` | externes System sendet `subst_001.htm` direkt an die Seite (Header `X-SG-VPlan-Token`; in den Einstellungen zu aktivieren) |
+| `POST` | `/wp-json/sg-vplan/v1/push?slot=schueler_heute` (oder `?path=<Ordner>`) | externes System sendet `subst_001.htm` direkt an die Seite. Header `X-SG-VPlan-Token`. `slot` ∈ {`schueler_heute`, `schueler_morgen`, `lehrer_heute`, `lehrer_morgen`}, Rumpf = reiner Dateiinhalt. Aktivieren in den Einstellungen **oder** – empfohlen vor dem Go-Live – `define( 'SG_VPLAN_PUSH_TOKEN', '…' )` in **beide** `wp-config.php` (ein gemeinsames Token, überlebt den Domain-Swap). Power-Automate-Rezept: siehe [Repo-Doku §6](https://github.com/steingymnasium/webiste/blob/main/Doku/steingymnasium-vertretungsplan-doku.md). |
 
 **Empfohlener Zielzustand:** Das Untis-/OneDrive-Upload-System schickt die Datei
 per authentifiziertem HTTP-`POST` direkt an die Website, statt sie per SFTP in ein
