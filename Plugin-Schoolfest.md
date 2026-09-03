@@ -15,5 +15,12 @@ Das Plugin arbeitet mit fünf Tabellen:
 
 * **Bedarfsermittlung:** Der Admin legt globale Bedarfe fest und ordnet sie Klassen zu.
 * **Schichtplanung:** Stände und Schichtzeiten werden erfasst und den Klassen zur Besetzung zugeteilt.
-* **Eltern-Eintragung:** Eltern können sich über Frontend-Seiten für bestimmte Aufgaben oder Sachspenden eintragen. Die Zuweisungen werden in `wp_sfo_assignments` als `confirmed` gespeichert.
+* **Eltern-Eintragung:** Eltern können sich über Frontend-Seiten für bestimmte Aufgaben oder Sachspenden eintragen. Die Zuweisungen werden in `wp_sfo_assignments` als `confirmed` gespeichert. Beim Absenden wird serverseitig geprüft, ob die Aufgabe noch frei ist und ob dieselbe E-Mail-Adresse nicht bereits eingetragen ist – so kann ein Bedarf nicht überzeichnet werden.
 * **Daten-Export/Import:** Das Plugin bietet Schnittstellen, um Klassenlisten und Elternkontakte in das *Stein-Gymnasium Elternschafts-Plugin* zu exportieren.
+
+## 📈 Fortschrittsanzeige im Dashboard
+
+Die Balken in „Klassenfortschritt", „Planungsmapping" und „Stände & Schichten" werden **je Bedarf getrennt** berechnet und je Bedarf auf den tatsächlichen Bedarf gedeckelt. Ein Balken ist erst dann **100 % / grün**, wenn *jeder* einzelne Bedarf gedeckt ist – inklusive jeder Standschicht. Überzähliche Rückmeldungen bei einem Bedarf können offene Standschichten nicht mehr „grün überdecken".
+
+* Der „Klassenfortschritt" hat eine eigene Spalte **„davon Standschichten"** (z. B. „3 offen").
+* Eine Standschicht gilt als besetzt, sobald mindestens eine Rückmeldung vorliegt (nicht Rückmeldungssumme ÷ Schichtenzahl).
