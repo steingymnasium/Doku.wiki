@@ -22,7 +22,7 @@ Das Plugin kann die Klassen und Elternsprecher-Konfiguration aus dem **Schoolfes
 ## 📋 Funktionsbereiche
 
 ### 1. Klassenlisten (Eltern erfassen)
-* **Klassen:** Jahrgangsstufe 5–12 **oder** Willkommensklasse (ohne Jahrgang, Kürzel `WK1`/`WK2`). Willkommensklassen erscheinen ohne Jahrgangszahl und werden vom Schuljahreswechsel nicht angefasst.
+* **Klassen:** Jahrgangsstufe 5–12 **oder** Willkommensklasse (Kürzel `WK1`/`WK2`). **Stufe 11 und 12** werden jahrgangsweise geführt – das Buchstabenfeld leer lassen, die Klasse heißt dann „11" bzw. „12" (gleiche Form wie das Ergebnis des Schuljahreswechsels). Willkommensklassen erscheinen ohne Jahrgangszahl und werden vom Schuljahreswechsel nicht angefasst.
 * **Schoolfest-Import:** bricht bei fehlerhaften Zeilen nicht ab, sondern meldet jede übersprungene Zeile mit Klassenname + Grund (und schreibt Details ins Error-Log); bestehende Klassen bekommen fehlende Adressen ergänzt.
 * **Quicklinks:** In der Klassen-Detailansicht sind die Elternsprecher*innen direkt verlinkt (Anker, `mailto:`/`tel:`); in der Übersicht führen die selbst gemeldeten Sprecher*innen zur Klassenliste.
 * **Benachrichtigen:** Der Gesamtelternvorstand verschickt an die Elternsprecher ausgewählter Klassen eine E-Mail mit den Links.
