@@ -18,6 +18,8 @@ Gleichzeitig synchronisiert das Plugin beim Login die wichtigsten Nutzerdaten, d
 
 1. Der Nutzer klickt auf der Login-Seite auf den blauen Button "Mit Microsoft 365 anmelden".
 2. Er wird zu Microsoft weitergeleitet, loggt sich dort ein und wird zurück zur Website geschickt.
+
+> **Seit 1.3.0 – Redirect & Parität zum klassischen Login:** Der SSO-Button übernimmt ein vorhandenes `redirect_to` (wer `/wp-admin/` aufruft und per M365 einloggt, landet danach dort). Nach dem Auth-Handshake wird nur auf **denselben Host** weitergeleitet (`wp_validate_redirect()`); Ziele, die auf `wp-login.php` zeigen, werden verworfen → **kein Redirect-Loop mehr**. Der Login nutzt den Standard-Flow (`wp_set_auth_cookie` + `wp_login`-Hook).
 3. **Sicherheitscheck:** Das Plugin prüft, ob die E-Mail-Adresse zur Schule gehört (Domain `steingymnasium.de` oder `freiherr-vom-stein-spandau.de`). Andere Adressen werden blockiert.
 4. **Account-Erstellung:** Falls der Nutzer noch keinen Account in WordPress hat, wird dieser vollautomatisch im Hintergrund erstellt.
 5. **Rollen-Zuweisung:** Das Plugin analysiert die E-Mail-Adresse, um automatisch zwischen Schülern und Lehrern zu unterscheiden:

@@ -48,6 +48,10 @@ mit sichtbar veraltetem Plan, ohne dass irgendetwas Alarm schlug.
   neue Website (*MetroStyle*) zeigen den Plan je im dortigen Design. Entfällt =
   durchgestrichen, geändert = halbfett. Einstellung *„Darstellung“*: *Im Design der
   Seite* (Standard) oder *Dezenter Eigen-Stil* (theme-neutral, Karten-Ansicht mobil).
+* **Sortierung nach Klasse** (seit 1.2.0): die Zeilen werden je Tag nach
+  Klasse/Jahrgangsstufe sortiert (`5a` … `10a`, `10b` … `12`), sekundär nach Stunde.
+  Sonderklassen ohne führende Jahrgangszahl (`WK1`, `WK2`, …) ans Ende; ohne
+  erkennbare Klassen-Spalte bleibt die Original-Reihenfolge.
 * **Transient-Cache** (Standard 5 min) – ein Abruf pro Intervall, nicht pro
   Besucher.
 * **Stand-Erkennung**: liest `Stand: TT.MM.JJJJ HH:MM` und das Plandatum. Ist der

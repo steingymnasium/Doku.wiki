@@ -7,7 +7,9 @@ Dieses WordPress-Plugin unterstützt den Gesamtelternvorstand bei der Organisati
 
 > 👉 Schritt-für-Schritt-Anleitung für den Vorstand: [[Anleitung für die Gesamtelternsprecher|Anleitung-Gesamtelternsprecher]]
 
-Das Plugin kann die Klassen und Elternsprecher-Konfiguration aus dem **Schoolfest-Plugin** übernehmen (Import-Funktion).
+Das Plugin kann die Klassen und Elternsprecher-Konfiguration aus dem **Schoolfest-Plugin** übernehmen (Import-Funktion mit Fehlerprotokoll).
+
+> **Neu in 1.2.0:** keine Stufe 13 mehr (5–12), Willkommensklassen WK1/WK2, Schuljahreswechsel führt Klasse 10 zum gemeinsamen Jahrgang 11 zusammen, Ein-Klick-Zu-/Absage per Link, Archiv-Tab, Datei-Anhänge in Mails, Papierstimmen-Erfassung, Multi-Amt-Kandidatur, Doku-Link-Banner. Details unten und in [`docs/`](https://github.com/steingymnasium/webiste/tree/main/steingymnasium-elternschaft/docs).
 
 ## 🛠 Installation & Aktivierung
 
@@ -20,7 +22,11 @@ Das Plugin kann die Klassen und Elternsprecher-Konfiguration aus dem **Schoolfes
 ## 📋 Funktionsbereiche
 
 ### 1. Klassenlisten (Eltern erfassen)
+* **Klassen:** Jahrgangsstufe 5–12 **oder** Willkommensklasse (ohne Jahrgang, Kürzel `WK1`/`WK2`). Willkommensklassen erscheinen ohne Jahrgangszahl und werden vom Schuljahreswechsel nicht angefasst.
+* **Schoolfest-Import:** bricht bei fehlerhaften Zeilen nicht ab, sondern meldet jede übersprungene Zeile mit Klassenname + Grund (und schreibt Details ins Error-Log); bestehende Klassen bekommen fehlende Adressen ergänzt.
+* **Quicklinks:** In der Klassen-Detailansicht sind die Elternsprecher*innen direkt verlinkt (Anker, `mailto:`/`tel:`); in der Übersicht führen die selbst gemeldeten Sprecher*innen zur Klassenliste.
 * **Benachrichtigen:** Der Gesamtelternvorstand verschickt an die Elternsprecher ausgewählter Klassen eine E-Mail mit den Links.
+* **Datei-Anhänge:** Die Mailformulare *Eltern anschreiben*, *Benachrichtigen* und *Einladungen* haben ein Upload-Feld (PDF/JPG/PNG/DOCX, ≤ 8 MB); die Dateien werden nach dem Versand gelöscht.
 * Die Elternsprecher leiten den **Eltern-Registrierungslink** weiter oder zeigen den **QR-Code** ihrer Klasse (auch in ihrer eigenen Frontend-Ansicht enthalten).
 * Eltern tragen sich über das Formular ein, geben dabei ihre **Funktion** an (Elternteil / Klassenelternsprecher*in / Stellvertretung) und erhalten einen persönlichen Bearbeitungs-Link – als Link und als QR-Code.
 * **Selbst gemeldete Elternsprecher** werden automatisch zu Gesamtelternversammlungen eingeladen; der Vorstand bekommt jede Meldung per E-Mail und kann die Funktion im Backend korrigieren.
@@ -36,19 +42,19 @@ Unter **Elternschaft → QR-Codes**:
 Die Codes werden vollständig serverseitig erzeugt (`includes/qr.php`, reines PHP, kein externer Dienst, kein GD/Imagick nötig) – die Magic-Links verlassen die Schulseite nicht. Sie zeigen auf die **bestehenden** Tokens, ein Schuljahreswechsel macht gedruckte Aushänge daher nicht ungültig.
 
 ### 2. Gesamtelternversammlung
-* **Versammlung anlegen:** Erfasse Titel, Ort, Beginn/Ende und die Tagesordnung (Agenda).
-* Status: *Geplant* -> *Findet statt* (am Versammlungstag) -> *Abgeschlossen*.
-* **Einladungen versenden:** Verschickt die Einladungen mit Tagesordnung und **persönlichem Magic-Link** an alle Elternsprecher. Ein `.ics` Kalendereintrag ist als Anhang dabei.
-* **Anwesenheit:** Elternsprecher bestätigen ihre Anwesenheit vorab oder digital am Tag der Versammlung. Eine Druckansicht für Unterschriften vor Ort ist integriert.
+* **Versammlung anlegen:** Titel, Ort, Beginn/Ende (Uhrzeit im **24-Stunden-Format**) und Tagesordnung. Checkbox **„Wahlen finden statt"** fügt über `{elections}` automatisch die Ämterliste + Kandidatur-Link in die Einladung ein.
+* Status: *Geplant* -> *Findet statt* (am Versammlungstag) -> *Abgeschlossen*. Vergangene Versammlungen wandern automatisch in den **Archiv-Tab**.
+* **Einladungen versenden:** Einladungen mit Tagesordnung, **persönlichem Magic-Link** und **Ein-Klick-Links zum Zu-/Absagen** (`{accept_link}`/`{decline_link}`, ohne Login, gleicher Link zum Umentscheiden) an alle Elternsprecher – dazu die in den Einstellungen hinterlegten **Zusatz-Gäste**. `.ics`-Kalendereintrag und optionale Datei-Anhänge inklusive.
+* **Anwesenheit:** Elternsprecher bestätigen ihre Anwesenheit vorab oder digital am Tag der Versammlung. Die druckfertige Anwesenheitsliste ist **primär nach Klasse/Jahrgang, sekundär nach Nachname** sortiert.
 * **Saal-Check-in per QR-Code:** Jede Versammlung hat einen öffentlichen Check-in-Code und eine sechsstellige **Saal-PIN**. Ablauf: Code scannen → PIN eingeben (wird im Saal genannt/eingeblendet) → mit der eingeladenen E-Mail-Adresse anmelden → anwesend gemeldet, Wahlzettel erscheint sofort auf demselben Bildschirm. Der Check-in funktioniert nur, solange die Versammlung auf *Findet statt* steht.
 * **Vertretungen:** Mit der Option *Selbst-Check-in im Saal erlauben* können sich auch nicht eingeladene Vertretungen anmelden; sie sind in der Anwesenheitsliste als *(Selbst-Check-in)* gekennzeichnet. Der Knopf *Neue PIN* entwertet alte Aushänge.
 
 ### 3. Wahlen
-* **Ämter & Mandate:** Erfasse Ämter (z.B. "Gesamtelternsprecher*in") mit Sitzen und Legislaturdauer. Das Plugin markiert automatisch Ämter, die neu besetzt werden müssen.
-* **Wahlen organisieren:** Wahl anlegen, zu besetzende Ämter wählen, Wahlphase steuern (*Einrichtung* -> *Kandidatur läuft* -> *Abstimmung läuft* -> *Abgeschlossen*).
-* **Kandidaturen:** Kandidaten können sich über einen speziellen Link oder den zugehörigen **QR-Code** (z.B. auf der Leinwand) selbst aufstellen und vorstellen.
-* **Stimmabgabe:** Am Wahltag geben bestätigte anwesende Elternvertreter ihre Stimmen digital ab (1 Stimme pro Amt/Sitz).
-* **Protokoll & Abschluss:** Ein druckfertiges Wahlprotokoll wird erzeugt. Beim Abschließen der Wahl werden Gewinner automatisch als aktive Mandate eingetragen.
+* **Ämter & Mandate:** Ämter mit Sitzen und Legislaturdauer. Standard-Amtszeitende = **31.07. am Schuljahresende** nach der Legislaturdauer. Das Plugin markiert Ämter, die neu besetzt werden müssen; die Sortierung ist deterministisch (`sort_order`, dann Titel, dann ID).
+* **Wahlen organisieren:** Wahl anlegen – auslaufende Ämter werden **automatisch vorbelegt**. Zu besetzende Ämter per Mehrfachauswahl hinzufügen. Phasen: *Vorbereitung* -> *Kandidatur läuft* -> *Stimmenerfassung läuft* -> *Abgeschlossen*. Ein **Admin-Bar-Quicklink** führt zur aktiven Wahl.
+* **Kandidaturen:** Kandidaten stellen sich über Link/**QR-Code** für **ein oder mehrere Ämter gleichzeitig** auf (Checkboxen).
+* **Stimmabgabe:** Am Wahltag geben bestätigte anwesende Elternvertreter ihre Stimmen digital ab (1 Stimme pro Amt/Sitz). Die Wahlleitung kann zusätzlich **Papierstimmen** (Ja/Nein/Enthaltung) je Kandidat*in erfassen; Ja-Stimmen zählen zum Ergebnis.
+* **Protokoll & Abschluss:** Druckfertiges Wahlprotokoll (mit Nein/Enthaltung, falls erfasst). Beim Abschließen werden Gewinner automatisch als aktive Mandate eingetragen.
 
 ## 🧪 Tests
 
@@ -58,7 +64,16 @@ Im CI laufen (`node --test`, siehe [[Plugin- & Theme-Updates|Plugin-Updates]]):
 
 ## 🗃 Datenbank-Schema
 
-Schema-Änderungen laufen über `ep_maybe_upgrade()` (Option `ep_db_version`), weil der Aktivierungs-Hook bei einem reinen Plugin-Update nicht feuert. Seit Version 1.1.0 zusätzlich: `ep_parents.role`, `ep_assemblies.checkin_token/checkin_pin/allow_walkin`, `ep_attendees.is_walkin`.
+Schema-Änderungen laufen über `ep_maybe_upgrade()` (Option `ep_db_version`), weil der Aktivierungs-Hook bei einem reinen Plugin-Update nicht feuert. Seit Version 1.1.0: `ep_parents.role`, `ep_assemblies.checkin_token/checkin_pin/allow_walkin`, `ep_attendees.is_walkin`. Seit **1.2.0** (`ep_db_version = 3`): `ep_assemblies.has_elections`, `ep_candidates.paper_yes/paper_no/paper_abstain`.
 
 ### 🔄 Schuljahreswechsel
-Unter **Elternschaft → Schuljahreswechsel** können am Ende des Schuljahres alle Klassenstufen um 1 erhöht werden. Die Abschlussklassen werden archiviert und die verbleibenden Klassen behalten ihre Magic-Links.
+Unter **Elternschaft → Schuljahreswechsel** (Abschlussjahrgang wählen, Standard 12):
+* Mittelstufe 5–9 rückt eine Stufe auf, der Buchstabe bleibt.
+* **Klasse 10 (10a–e) wird zum gemeinsamen Jahrgang 11 ohne Buchstaben zusammengeführt** – die Eltern wandern mit, die alten 10er-Klassen werden deaktiviert.
+* Oberstufe rückt jahrgangsweise auf (11 → 12); die Abschlussklassen werden archiviert.
+* **Willkommensklassen (WK1/WK2) bleiben unverändert.**
+* Die Magic-Links aller verbleibenden Klassen behalten ihre Gültigkeit.
+
+### 🛠 Entwickler-Doku
+* [`docs/Sortierung-und-Amtszeiten.md`](https://github.com/steingymnasium/webiste/blob/main/steingymnasium-elternschaft/docs/Sortierung-und-Amtszeiten.md) – `ORDER BY`-Regeln & 31.07.-Amtszeitlogik.
+* [`docs/Mail-In-Verteiler.md`](https://github.com/steingymnasium/webiste/blob/main/steingymnasium-elternschaft/docs/Mail-In-Verteiler.md) – Konzept dynamischer `klasse-x@`/`eltern-id@`-Verteiler (noch nicht umgesetzt).
