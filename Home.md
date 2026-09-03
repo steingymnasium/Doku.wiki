@@ -12,6 +12,7 @@ Dieses Wiki enthält alle Dokumentationen, Anleitungen und To-Do-Listen für den
 ### 📚 Anleitungen & Handbücher
 * [[Handbuch für Fachbereiche & Editoren|Anleitungen-Fachbereiche]] — Anleitung zur Bearbeitung der Fachbereichsseiten und Nutzung des Wikis.
 * [[Plugin- & Theme-Updates|Plugin-Updates]] — wie neue Versionen der eigenen Plugins/des Themes in WordPress ankommen (ein Klick) + Entwickler-Workflow.
+* [[Anleitung für die Gesamtelternsprecher|Anleitung-Gesamtelternsprecher]] — das Elternjahr von den Klassenlisten-QR-Codes über die Gesamtelternversammlung bis zur Wahl.
 
 ### ✍️ Redaktion
 
@@ -20,7 +21,7 @@ Dieses Wiki enthält alle Dokumentationen, Anleitungen und To-Do-Listen für den
 Wir haben für das Stein-Gymnasium spezialisierte Plugins entwickelt bzw. angepasst. Hier findest du die Dokumentation zu jedem Plugin:
 1. [[M365 Single Sign-On (SSO)|Plugin-SSO]] — Login für Lehrer und Schüler über Entra ID und Synchronisierung.
 2. [[Event Manager|Plugin-Events]] — Ausflugs- und Veranstaltungsplanung mit Schüler- und Begleitungszuweisung.
-3. [[Elternschafts-Organisator|Plugin-Elternschaft]] — Klassenlisten, GEV-Einladungen, Mandate und digitale Wahlen.
+3. [[Elternschafts-Organisator|Plugin-Elternschaft]] — Klassenlisten per QR-Code, Selbstpflege, GEV-Einladungen mit Saal-Check-in, Mandate und digitale Wahlen.
 4. [[Frontend-Wiki|Plugin-Wiki]] — Integrierte Knowledgebase direkt auf der Website.
 5. [[Schoolfest-Organisator|Plugin-Schoolfest]] — Bedarfs- und Standbesetzungsplaner für Schulfeste.
 6. [[URL Changer|Plugin-UrlChanger]] — Sichere URL-Umschreibung für die Datenbank bei Domain-Umzügen.
