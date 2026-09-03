@@ -16,6 +16,7 @@ Das Plugin arbeitet mit fünf Tabellen:
 * **Bedarfsermittlung:** Der Admin legt globale Bedarfe fest und ordnet sie Klassen zu.
 * **Schichtplanung:** Stände und Schichtzeiten werden erfasst und den Klassen zur Besetzung zugeteilt.
 * **Eltern-Eintragung:** Eltern können sich über Frontend-Seiten für bestimmte Aufgaben oder Sachspenden eintragen. Die Zuweisungen werden in `wp_sfo_assignments` als `confirmed` gespeichert. Beim Absenden wird serverseitig geprüft, ob die Aufgabe noch frei ist und ob dieselbe E-Mail-Adresse nicht bereits eingetragen ist – so kann ein Bedarf nicht überzeichnet werden.
+* **Klassen-Links domain-unabhängig (ab 2.1.0):** „Link senden" baut die URL mit `home_url()`; aus der Einstellung „URL der Frontend-Seite" zählt nur der Pfad. Ein `?token=<gültiger magic_token>` auf einer beliebigen Seite wird per 301 auf die `[sfo_eltern_ansicht]`-Seite umgeleitet. Bereits verschickte Links überleben dadurch den Domain-Wechsel (siehe [[Go-Live-Automat#magic-links--domain-wechsel]]).
 * **Daten-Export/Import:** Das Plugin bietet Schnittstellen, um Klassenlisten und Elternkontakte in das *Stein-Gymnasium Elternschafts-Plugin* zu exportieren.
 
 ## 📈 Fortschrittsanzeige im Dashboard

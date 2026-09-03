@@ -77,6 +77,17 @@ Ziel: Die **neue** Website läuft künftig unter der Hauptdomain **`steingymnasi
 * [ ] Alternativ/zusätzlich: einmal manuell den FTP-/Power-Automate-Flow auslösen, sobald die
   neue Seite live ist.
 
+## 6b. Magic-Links (Elternschaft & Schulfest)
+
+> **Erledigt der Automat.** Elternschaft ≥ 1.3.0 / Schulfest ≥ 2.1.0 bauen ihre
+> Links domain-unabhängig; zusätzlich kopiert der Automat vor dem Swap das
+> MU-Plugin `sg-legacy-magiclink-redirect.php` in die Archiv-Installation, das
+> die **schon verschickten** Links der Alt-Domain per 301 auf `steingymnasium.de`
+> umleitet. Details: [[Go-Live-Automat#magic-links--domain-wechsel]].
+
+* [ ] Beide Plugins **vor** dem Go-Live auf ≥ 1.3.0 / ≥ 2.1.0 aktualisieren.
+* [ ] Nach dem Klick prüfen (siehe Schritt 7).
+
 ## 7. Funktionstest (Smoke Tests) direkt nach dem Klick
 
 * [ ] `https://steingymnasium.de` über HTTPS – lädt alles ohne Mixed-Content-Warnung?
@@ -85,3 +96,8 @@ Ziel: Die **neue** Website läuft künftig unter der Hauptdomain **`steingymnasi
 * [ ] **Vertretungsplan-Seite**: zeigt den aktuellen Plan (kein „nicht aktuell"-Banner);
   Lehrer-Plan nur für angemeldete Lehrkräfte sichtbar.
 * [ ] `https://freiherr-vom-stein-spandau.de` zeigt jetzt die alte Seite (kein Redirect-Loop).
+* [ ] **Alt-Domain-Magic-Link:** `https://freiherr-vom-stein-spandau.de/elternschaft/?ep_token=test`
+  leitet per 301 auf `https://steingymnasium.de/elternschaft/?ep_token=test` um
+  (der Automat testet das selbst und meldet `legacy_redirect: true`).
+* [ ] Einen echten, bereits verschickten Eltern- **oder** Schulfest-Link im Inkognito öffnen
+  (alte Domain) → landet auf der neuen Seite mit funktionierendem Formular.

@@ -12,16 +12,22 @@ Launch-Moment mit Countdown auf dem Sommerfest.
 
 ## Was der Knopf macht
 
-1. **App-Verzeichnisse tauschen** – die Inhalte von `wordpress_01/app` und
+1. **Legacy-Redirect vorbereiten** – ein MU-Plugin
+   (`golive/mu-plugins/sg-legacy-magiclink-redirect.php`) wird **vor** dem Swap
+   in die künftige Archiv-Installation (`$APP_OLD/wp-content/mu-plugins/`)
+   kopiert. Es ist host-bedingt und bis zum Swap inert. Siehe
+   [Magic-Links & Domain-Wechsel](#magic-links--domain-wechsel).
+2. **App-Verzeichnisse tauschen** – die Inhalte von `wordpress_01/app` und
    `wordpress_02/app` werden per 3-fach-`mv` vertauscht (atomarer Rename im
    selben Dateisystem, Größe egal, Fenster < 1 s). Die Strato-Domains bleiben
    unverändert auf `STRATO-apps/wordpress_0X/app` gemappt – **keine
    Panel-Änderung nötig.**
-2. **DB-URLs umschreiben** – auf beiden WordPress-Installationen serialisierungssicher
+3. **DB-URLs umschreiben** – auf beiden WordPress-Installationen serialisierungssicher
    (`freiherr-vom-stein-spandau.de` ↔ `steingymnasium.de`), `tables=core`, inkl. `siteurl`/`home`.
-3. **Permalinks neu schreiben** (`flush_rewrite_rules`).
-4. **Caches leeren** (WP-Optimize, Object-Cache, Transients, OPcache).
-5. **Verifizieren** und den Browser nach 10 s auf die neue Seite weiterleiten.
+4. **Permalinks neu schreiben** (`flush_rewrite_rules`).
+5. **Caches leeren** (WP-Optimize, Object-Cache, Transients, OPcache).
+6. **Verifizieren** (u. a. Sonde gegen den Legacy-Redirect) und den Browser nach 10 s
+   auf die neue Seite weiterleiten.
 
 Backup entfällt bewusst – der Weg zurück ist `POST /rollback` (tauscht die
 Verzeichnisse und URLs wieder zurück).
@@ -37,7 +43,8 @@ Verzeichnisse und URLs wieder zurück).
 | --- | --- | --- |
 | Go-Live-Endpoint | `steingymnasium-url-changer` ≥ 1.1.2 (`includes/golive-rest.php`) | `POST /wp-json/sgc/v1/golive`, token-geschützt: Schritt 2–4 |
 | Webhook-Dienst | `golive/webhook/server.js` – Node, `systemd` auf `vscode`, öffentlich über `golive.kapeplus.de` | nimmt den Klick entgegen, ruft `golive.sh` |
-| Ablauf-Skript | `golive/webhook/golive.sh` / `rollback.sh` | Preflight → SSH-Symlink-Swap → beide Endpoints → Verifikation |
+| Ablauf-Skript | `golive/webhook/golive.sh` / `rollback.sh` | Preflight → MU-Plugin-Deploy → Verzeichnis-Swap → beide Endpoints → Verifikation |
+| Legacy-Redirect | `golive/mu-plugins/sg-legacy-magiclink-redirect.php` | 301 der Alt-Domain-Magic-Links auf die neue Domain (siehe unten) |
 | Button | `golive/button/button.html`, ausgeliefert unter `https://golive.kapeplus.de/` | die Launch-Seite |
 
 ---
@@ -162,6 +169,48 @@ journalctl -u golive-webhook -f
 curl -s localhost:18901/last      # Ergebnis des letzten Laufs
 sudo systemctl restart golive-webhook   # nach Änderung an config.json
 ```
+
+## Magic-Links & Domain-Wechsel
+
+Die Plugins **Elternschaft** (`?ep_token=…`) und **Schulfest** (`?token=…`)
+verschicken personalisierte Links per E-Mail. Diese wurden mit der Domain
+verschickt, unter der die neue Seite **heute** läuft
+(`freiherr-vom-stein-spandau.de`). Nach dem Swap liefert genau diese Domain die
+**Archiv-Seite** aus – die Links würden dort ins Leere laufen.
+
+Zwei Ebenen fangen das ab:
+
+**Ebene A – in den Plugins (ab Elternschaft 1.3.0 / Schulfest 2.1.0):**
+Die Links werden nicht mehr mit fester Domain gebaut, sondern immer mit
+`home_url()` (aktuell ausgelieferte Adresse). Aus der Einstellung
+„Frontend-Seiten-URL" zählt nur der Pfad. Zusätzlich gibt es einen
+pfad-unabhängigen Resolver: ein `?ep_token=` / `?token=` mit gültigem Token auf
+**irgendeiner** Seite der Live-Installation wird per 301 auf die richtige
+Frontend-Seite umgeleitet. → Alle **künftig** verschickten Links sind robust,
+und die DB-Umschreibung (`tables=core` fasst auch `wp_options` an) korrigiert die
+gespeicherte Einstellung ohnehin mit.
+
+**Ebene B – MU-Plugin auf der Archiv-Seite** (`sg-legacy-magiclink-redirect.php`):
+Fängt die **bereits verschickten** Alt-Domain-Links ab. 301 mit voll erhaltenem
+Pfad + Query auf `steingymnasium.de` für:
+`?ep_token=` · `?token=` · `/elternschaft/…` · `/schulfest/…`.
+Der Rest der Archiv-Seite bleibt normal erreichbar.
+
+* **Host-bedingt:** greift nur, wenn die Seite unter
+  `freiherr-vom-stein-spandau.de` (oder `www.`) aufgerufen wird – auf der
+  Live-Seite passiert nichts (Schleifenschutz).
+* Der Automat kopiert es **vor** dem Swap nach
+  `$APP_OLD/wp-content/mu-plugins/` (= die Inhalte, die nach dem Swap unter der
+  Alt-Domain liegen). `rollback.sh` entfernt es wieder.
+* Überschreibbar per `wp-config.php`:
+  `define( 'SG_LMR_TARGET', 'https://steingymnasium.de' );`,
+  `SG_LMR_LEGACY_HOSTS`, `SG_LMR_PATH_PREFIXES`, `SG_LMR_DISABLE`.
+* Config: `legacyRedirect.enabled` (Default `true`). Selbsttest:
+  `php golive/mu-plugins/sg-legacy-magiclink-redirect.php --selftest`.
+* Die Verifikation des Automaten sendet eine Sonde
+  (`…/elternschaft/?ep_token=__golive_probe__`) und erwartet 301 → neue Domain.
+
+---
 
 ## Sicherheits-Hinweise
 

@@ -10,6 +10,8 @@ Dieses WordPress-Plugin unterstützt den Gesamtelternvorstand bei der Organisati
 Das Plugin kann die Klassen und Elternsprecher-Konfiguration aus dem **Schoolfest-Plugin** übernehmen (Import-Funktion mit Fehlerprotokoll).
 
 > **Neu in 1.2.0:** keine Stufe 13 mehr (5–12), Willkommensklassen WK1/WK2, Schuljahreswechsel führt Klasse 10 zum gemeinsamen Jahrgang 11 zusammen, Ein-Klick-Zu-/Absage per Link, Archiv-Tab, Datei-Anhänge in Mails, Papierstimmen-Erfassung, Multi-Amt-Kandidatur, Doku-Link-Banner. Details unten und in [`docs/`](https://github.com/steingymnasium/webiste/tree/main/steingymnasium-elternschaft/docs).
+>
+> **Neu in 1.3.0:** Magic-Links sind domain-unabhängig – der Host folgt immer der ausgelieferten Adresse (`home_url()`), aus „Frontend-Seiten-URL" zählt nur der Pfad; `?ep_token=…` auf einer beliebigen Seite wird auf die `[ep_frontend]`-Seite umgeleitet. So funktionieren die Links auch nach dem Domain-Wechsel weiter (siehe [[Go-Live-Automat#magic-links--domain-wechsel]]).
 
 ## 🛠 Installation & Aktivierung
 
