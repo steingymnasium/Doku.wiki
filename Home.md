@@ -8,6 +8,7 @@ Dieses Wiki enthält alle Dokumentationen, Anleitungen und To-Do-Listen für den
 * [[Go-Live Day To-Do-Liste|Go-Live-Day-Todo]] — Die Schritt-für-Schritt-Anleitung für den Tag des Livegangs.
 * [[Go-Live-Automat|Go-Live-Automat]] — Domain-Wechsel auf einen Knopfdruck (Webhook + URL-Changer-Endpoint), inkl. Runbook.
 * [[Go-Live Walkthrough & Checkliste|Walkthrough-Documentation]] — Liste aller Aufgaben und inhaltlichen Korrekturen bis zum Livegang.
+* [[Fachbereichsseiten – alte Inhalte als Archiv-Seiten|Fachbereich-Archivseiten]] — Vorschlag: pro Fachbereich eine `…01`-Archivseite mit dem alten Inhalt, Menü darauf umstellen, neue Texte behalten.
 
 ### 📚 Anleitungen & Handbücher
 * [[Handbuch für Fachbereiche & Editoren|Anleitungen-Fachbereiche]] — Anleitung zur Bearbeitung der Fachbereichsseiten und Nutzung des Wikis.

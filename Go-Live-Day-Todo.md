@@ -19,6 +19,10 @@ Ziel: Die **neue** Website läuft künftig unter der Hauptdomain **`steingymnasi
 > ⚙️ **Schritte 2, 3 und 5 macht der [[Go-Live-Automat]] auf einen Knopfdruck.**
 > Diese Liste ist die Vorbereitung + der manuelle Fallback.
 
+> 🗂️ **Vorab (T‑3 bis T‑1):** Fachbereichsseiten-Archiv anlegen und das Menü
+> darauf umstellen – siehe [[Fachbereichsseiten – alte Inhalte als Archiv-Seiten|Fachbereich-Archivseiten]].
+> Läuft beim Domain-Swap unverändert mit.
+
 ## 1. Backups
 
 * [ ] Entfällt bewusst – die Website-Daten bleiben zunächst online im Webspace liegen,
