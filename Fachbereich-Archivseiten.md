@@ -1,11 +1,13 @@
 # 🗂️ Fachbereichsseiten: alte Inhalte als Archiv-Seiten übernehmen
 
-> **Status: UMGESETZT (2026-09-10).** Alle 19 Archiv-Seiten (`<fach>01`) sind auf
-> der neuen Seite angelegt, die 20 Hauptmenü-Einträge zeigen darauf, die neuen
-> „leicht lesbaren" Seiten sind per Direktlink erreichbar und auf `noindex`.
-> Entscheidungen D1–D9 wie in der Empfehlung. Werkzeug:
+> **Status: UMGESETZT (2026-09-10).** 19 Archiv-Seiten (`<fach>01`) angelegt, die
+> 20 Hauptmenü-Einträge zeigen darauf; **15 verlinkte Portfolio-Einträge** als
+> Unterseiten der jeweiligen `<fach>01`-Seite übernommen und die Links umgebogen;
+> die 20 neuen „leicht lesbaren" Seiten stehen jetzt auf **Entwurf**.
+> Entscheidungen D1–D9 wie in der Empfehlung (D6 nachträglich: Entwurf statt
+> `noindex`). Werkzeug:
 > [`content-archive/` im Website-Repo](https://github.com/steingymnasium/webiste/tree/main/content-archive).
-> Details unten unter **§12 Umsetzungs-Log**.
+> Details unter **§12 Umsetzungs-Log** und **§13 Portfolio-Unterseiten**.
 >
 > Gehört zum [[Go-Live Day To-Do-Liste|Go-Live-Day-Todo]] / [[Go-Live-Automat]].
 
@@ -117,7 +119,7 @@ Summe grob **~95 MB** referenzierte Dateien (mit allen Zwischengrößen ~150 MB)
 | **D3** | Seitentemplate der Archiv-Seiten. | `template-full-width.php` (wie die alten Seiten gebaut waren). | `default` (wie die aktuellen neuen Fachbereichsseiten). |
 | **D4** | Einordnung der Archiv-Seiten in der Seitenhierarchie. | **Geschwister** unter „Lehrkräfte" (222) → `/…/kollegium/biologie01/`. | Unterseite der jeweils neuen Seite → `/…/biologie/biologie01/`. |
 | **D5** | Interne Links in den Archiv-Inhalten (z. B. `steingymnasium.de/besondere-staerken/…`, `/portfolio/…`, verlinkte PDFs, Bild-Maps). | Auf `https://freiherr-vom-stein-spandau.de/…` (= eingefrorene alte Seite) umschreiben, damit sie dauerhaft funktionieren. Bild-/Datei-URLs dagegen **wurzel-relativ** (`/wp-content/uploads/…`). | So lassen → zeigen nach Go-Live auf die neue Seite und laufen bei `/portfolio/…` ins Leere. |
-| **D6** | Die neuen „leicht lesbaren" Seiten (267 usw.). | **Veröffentlicht lassen**, nur aus dem Menü nehmen; per Direktlink erreichbar. Zusätzlich `noindex` setzen (Duplicate-Content vermeiden). | Auf „privat"/Entwurf setzen (dann nur für eingeloggte Redakteure sichtbar). |
+| **D6** | Die neuen „leicht lesbaren" Seiten (267 usw.). | ~~Veröffentlicht lassen + `noindex`~~ → **auf Entwurf** (Entscheidung vom 2026-09-10). Öffentlich nicht erreichbar, Redakteure über WP-Vorschau; kein Duplicate-Content. | (ursprünglich: publish + `noindex`) |
 | **D7** | Beitragsbild (Featured Image) der alten Seiten mitnehmen? | **Ja**, wo vorhanden (13 von 20 haben eins) – schadet nicht. | Weglassen (full-width-Template zeigt es i. d. R. nicht). |
 | **D8** | Zeitpunkt der Umsetzung. | **2–3 Tage vor Go-Live** auf der neuen Seite, dort testen; läuft beim Domain-Swap unverändert mit. | Am Go-Live-Tag selbst (mehr Stress, kein Puffer). |
 | **D9** | Menü-Label nach der Umstellung. | Label **explizit** am Menü-Item setzen (aktueller Text, z. B. „Biologie") – unabhängig vom Seitentitel. | Label vom Seitentitel erben lassen (dann muss der Archiv-Seitentitel exakt stimmen). |
@@ -290,7 +292,7 @@ Seite (`wordpress_02`, noch unter `freiherr-vom-stein-spandau.de`).
 | 19 Archiv-Seiten `<fach>01` (publish, unter „Lehrkräfte" 222, Template `template-full-width.php`) | ✅ |
 | 20 Hauptmenü-Einträge → `<fach>01` (Label explizit gesetzt, Reihenfolge unverändert) | ✅ |
 | „Geschichte" **und** „Geschichte und Politik" → gemeinsame `geschichte01` (D1) | ✅ |
-| 20 neue „leicht lesbare" Seiten: publish, aus dem Menü genommen, `noindex` (mu-plugin `sg-archive-noindex.php` + Option `sg_archive_noindex_ids`) (D6) | ✅ |
+| 20 neue „leicht lesbare" Seiten: **auf Entwurf** (D6 nachträglich geändert – vorher publish + `noindex`). WP leitet Direktaufrufe per 301-Rateweiterleitung auf die `…01`-Seite; Redakteure sehen sie weiter über die WP-Vorschau. mu-plugin bleibt inert (Option leer). | ✅ |
 | Bilder/PDFs in isoliertem Ordner `wp-content/uploads/fachbereich-archiv/…` (keine Kollision mit echten Uploads), Bild-URLs wurzel­relativ (D5) | ✅ |
 | Block-IDs (`id` / `mediaId` / `ids[]` / `wp-image-` / `data-id`) auf die neuen Attachments umgeschrieben | ✅ |
 | interne Links / `/portfolio/`-Links / Bild-Map „Geschichte" → `freiherr-vom-stein-spandau.de` (D5) | ✅ |
@@ -317,7 +319,54 @@ Seite (`wordpress_02`, noch unter `freiherr-vom-stein-spandau.de`).
 
 ### Am Go-Live-Tag
 
-Nichts Zusätzliches – Archiv-Seiten, Menü und `noindex` reisen durch den
-Verzeichnis-Swap mit (Bild-URLs sind wurzelrelativ, mu-plugin + Option liegen in
-`wordpress_02`). Nach dem Go-Live: sobald ein Fachbereich seine neue Seite
-überarbeitet hat, dessen Menü-Eintrag wieder auf die neue Seite zurückstellen.
+Nichts Zusätzliches – Archiv-Seiten, Portfolio-Unterseiten und Menü reisen durch
+den Verzeichnis-Swap mit (Bild-URLs sind wurzelrelativ; grosse Videos verweisen
+bewusst auf `freiherr-vom-stein-spandau.de`, das nach dem Swap die alte Seite
+ausliefert). Nach dem Go-Live: sobald ein Fachbereich seine neue Seite
+überarbeitet hat, dessen Menü-Eintrag wieder auf die neue Seite zurückstellen und
+die neue Seite wieder auf „veröffentlicht" setzen.
+
+---
+
+## 13. Portfolio-Unterseiten (2026-09-10)
+
+Die neue Website unterstützt den alten **Portfolio**-Post-Typ nicht. Die aus den
+`<fach>01`-Seiten verlinkten Portfolio-Einträge wurden deshalb als **Unterseiten
+der jeweiligen `<fach>01`-Seite** übernommen (`portfolio-archiv.sh --all`,
+`lib/*-portfolio.php`, `portfolio-mapping.json`).
+
+| Fach (Elternseite) | Portfolio-Unterseiten |
+| --- | --- |
+| `mathematik01` | concept-map-zur-sprachbildung-im-mathematikunterricht, lotse-fuer-textaufgaben |
+| `informatik01` | it-ag |
+| `franzoesisch01` | sprachzertifikat-delf |
+| `geschichte01` | ausstellung-die-mauer-in-spandau, beitraege-zum-geschichtswettbewerb-des-bundespraesidenten, ich-bin-ein-denkmal-holt-mich-hier-raus, jahreschroniken-des-nationalsozialismus-auf-seite-1, lese-ag-klassische-texte-der-politischen-bildung, report-aus-der-steinzeit, schulinternes-curriculum-stufen-des-leseverstehens-im-geschichtsunterricht, teilnahme-europa-wettbewerb, wir-in-europa-wahlpflichtkurs-klassen-8-und-9, lebenswelten-im-mittelalter |
+| `bildende-kunst01` | wahlpflichtfach-kunst |
+
+**Umfang (Antwort auf die Rückfrage):** nur die **direkt** verlinkten (15). In den
+Portfolio-Seiten selbst weiterführende `/portfolio/…`-Links zeigen auf
+`freiherr-vom-stein-spandau.de` (nach Go-Live die alte Seite).
+
+**Wie übertragen:**
+* `[custom_gallery id="N"]` → gegen die `galleries`-CPT (Meta `om_gallery`) in einen
+  `wp:gallery`-Block mit den echten Bildern aufgelöst.
+* `[button href="…pdf"]Text[/button]` → einfacher Link; die PDFs sind mitkopiert.
+* `[video mp4="…"]` bleibt; **grosse Videos** (`/tobig/`, `> 20 MB`, `video/*`) werden
+  **nicht** kopiert, sondern auf `freiherr-vom-stein-spandau.de` verlinkt (die
+  `tobig/`-Videos der alten Seite sind bis 0,5 GB gross).
+* Bilder/PDFs in `wp-content/uploads/fachbereich-archiv/portfolio/…`; Bild-URLs
+  wurzelrelativ; Attachment-IDs im Markup umgeschrieben.
+* Der `/portfolio/<slug>/`-Link in der `<fach>01`-Seite wird auf die neue
+  Unterseite umgebogen – auch die kaputte Image-Map-Variante bei „Geschichte".
+
+**Ergebnis:** 15 Unterseiten, alle HTTP 200, Bilder laden, Galerien gerendert,
+Elternseiten-Links lokal.
+
+**Bekannte Kleinigkeiten:**
+* Grosse Videos + wenige `/portfolio/`-Weiterleitungen sind vor dem Go-Live 404,
+  danach korrekt.
+* `it-ag` existiert auch als reguläre Seite (ID 1038, anderer Ort) – die
+  Portfolio-Unterseite liegt unter `informatik01/it-ag/`, kein Konflikt.
+
+**Rückbau:** `content-archive/rollback.sh` entfernt erst die Portfolio-Unterseiten,
+dann das Fachbereichs-Archiv (Menü zuerst, dann Seiten).
