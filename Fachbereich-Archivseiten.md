@@ -1,6 +1,12 @@
 # 🗂️ Fachbereichsseiten: alte Inhalte als Archiv-Seiten übernehmen
 
-> **Status:** VORSCHLAG – wartet auf Freigabe durch Daniel. Erst nach „los" wird umgesetzt.
+> **Status: UMGESETZT (2026-09-10).** Alle 19 Archiv-Seiten (`<fach>01`) sind auf
+> der neuen Seite angelegt, die 20 Hauptmenü-Einträge zeigen darauf, die neuen
+> „leicht lesbaren" Seiten sind per Direktlink erreichbar und auf `noindex`.
+> Entscheidungen D1–D9 wie in der Empfehlung. Werkzeug:
+> [`content-archive/` im Website-Repo](https://github.com/steingymnasium/webiste/tree/main/content-archive).
+> Details unten unter **§12 Umsetzungs-Log**.
+>
 > Gehört zum [[Go-Live Day To-Do-Liste|Go-Live-Day-Todo]] / [[Go-Live-Automat]].
 
 ## 1. Kurzfassung
@@ -270,5 +276,48 @@ auf die alten `object_id` zurück, bei Bedarf `wp db import` des Snapshots.
 
 ---
 
-*Erstellt als Vorschlag. Nach Freigabe: Umsetzung + Eintrag in
-[[Go-Live-Day-Todo]] und Knowledge Graph.*
+---
+
+## 12. Umsetzungs-Log (2026-09-10)
+
+Ausgeführt mit `content-archive/archive-fachbereiche.sh --all` gegen die neue
+Seite (`wordpress_02`, noch unter `freiherr-vom-stein-spandau.de`).
+
+### Ergebnis
+
+| Punkt | Stand |
+| --- | --- |
+| 19 Archiv-Seiten `<fach>01` (publish, unter „Lehrkräfte" 222, Template `template-full-width.php`) | ✅ |
+| 20 Hauptmenü-Einträge → `<fach>01` (Label explizit gesetzt, Reihenfolge unverändert) | ✅ |
+| „Geschichte" **und** „Geschichte und Politik" → gemeinsame `geschichte01` (D1) | ✅ |
+| 20 neue „leicht lesbare" Seiten: publish, aus dem Menü genommen, `noindex` (mu-plugin `sg-archive-noindex.php` + Option `sg_archive_noindex_ids`) (D6) | ✅ |
+| Bilder/PDFs in isoliertem Ordner `wp-content/uploads/fachbereich-archiv/…` (keine Kollision mit echten Uploads), Bild-URLs wurzel­relativ (D5) | ✅ |
+| Block-IDs (`id` / `mediaId` / `ids[]` / `wp-image-` / `data-id`) auf die neuen Attachments umgeschrieben | ✅ |
+| interne Links / `/portfolio/`-Links / Bild-Map „Geschichte" → `freiherr-vom-stein-spandau.de` (D5) | ✅ |
+| `[recent_portfolios …]` → Link auf die alte Seite; leere `[recent_posts …]` entfernt | ✅ |
+| Alle 19 Seiten liefern HTTP 200, alle `fachbereich-archiv/`-Medien 200, Image-Map von „Geschichte" intakt | ✅ |
+| Snapshot vor dem Lauf: `wp db export` + Menü-Dump (`~/.sg-archive/` auf dem Server, `content-archive/state/` lokal) | ✅ |
+| Rückbau: `content-archive/rollback.sh` (Menü zuerst zurück, dann Seiten + Ordner) | ✅ getestet |
+
+### Bekannte Kleinigkeiten (unkritisch, spiegeln den Zustand der alten Seite)
+
+* **Physik / Spanisch / Wirtschaft / Religion**: die alten Seiten bestehen nur
+  aus einem „Aktuelle Beiträge"-Feed (`[recent_posts]`, auf der alten Seite meist
+  leer) → die Archiv-Seiten sind entsprechend dünn. Die Fachbereiche füllen sie
+  ohnehin neu.
+* `franzoesisch01`: ein Deko-Bild (`…/2019/09/Fb-Französisch-…jpg`) fehlt schon
+  auf der alten Seite → Platzhalter.
+* `englisch01`: ein PDF-Link (`…/2017/04/Plakat-2-Sprachverstärkung.pdf`) fehlt
+  schon auf der alten Seite.
+* `geschichte01`: das Skript `imageMapResizer.min.js` lädt aus dem alten Theme-
+  Ordner – greift erst nach dem Go-Live (dann liegt die Archiv-Seite im alten
+  Theme). Die Image-Map funktioniert auch ohne das Skript (feste Koordinaten).
+* `/faecher/…`- und `/portfolio/…`-Links zeigen auf `freiherr-vom-stein-spandau.de`
+  – **vor** dem Go-Live 404, **nach** dem Go-Live korrekt (D5).
+
+### Am Go-Live-Tag
+
+Nichts Zusätzliches – Archiv-Seiten, Menü und `noindex` reisen durch den
+Verzeichnis-Swap mit (Bild-URLs sind wurzelrelativ, mu-plugin + Option liegen in
+`wordpress_02`). Nach dem Go-Live: sobald ein Fachbereich seine neue Seite
+überarbeitet hat, dessen Menü-Eintrag wieder auf die neue Seite zurückstellen.
