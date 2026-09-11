@@ -72,7 +72,7 @@ Verzeichnisse und URLs wieder zurück).
 | `legacyRedirect` / `vertretungsplanSync` explizit in `config.json` | ✅ erledigt (2026-09-11, vorher fehlende Keys erzeugten harmlose aber unschöne Stacktraces im Log) |
 | **Button auf der alten Seite einbinden** | ✅ erledigt (2026-09-11, `steingymnasium.de/launch/` veröffentlicht) |
 | Dry-Run (Vorprüfungen) | ✅ mehrfach ok, zuletzt 2026-09-11 16:09 |
-| **Generalprobe – echter Swap + sofortiger Rollback** | ⏳ **heute Abend nach 22 Uhr, Daniel + Claude zusammen** – bisher nur Dry-Runs gelaufen, der echte `mv`/MU-Plugin-Deploy/301-Sonde-Pfad wurde noch nie live getestet |
+| **Generalprobe – echter Swap + sofortiger Rollback** | ✅ **erfolgreich, 2026-09-11 23:00** (Daniel hat selbst auf `steingymnasium.de/launch` geklickt) – siehe [Generalprobe-Ergebnis](#generalprobe-ergebnis-2026-09-11) unten. **Echter Go-Live geplant: 2026-09-12 ca. 14:00 Uhr** (`rewriteOldSite: true`), gleicher Ablauf. |
 
 Die Secrets (Webhook-Code + die zwei Tokens) stehen **nicht** hier, sondern in
 `golive/webhook/config.json` auf `vscode` (Modus 600, `.gitignore`).
@@ -155,6 +155,75 @@ auf `steingymnasium.de` hochkommt.
 
 Am echten Go-Live-Tag läuft dann `rewriteOldSite: true`, damit auch die alte
 Seite danach sauber unter `freiherr-vom-stein-spandau.de` steht.
+
+---
+
+## Generalprobe-Ergebnis (2026-09-11)
+
+Die Generalprobe lief in der Nacht vom 2026-09-11 auf 2026-09-12 über mehrere
+Stunden mit etlichen echten Swap/Rollback-Zyklen (Dry-Runs reichten nicht, um
+den eigentlichen Fehler zu finden – nur ein echter `mv` löst den Cache-Bug
+unten aus). Ende gut: Daniels **eigener** Klick auf
+`https://steingymnasium.de/launch/` um 23:00 Uhr lief fehlerfrei durch
+(Verifikation bestätigt, DB-Umschreibung ok, Legacy-Redirect-Sonde ok),
+danach sauberer Rollback. Für den echten Go-Live morgen (2026-09-12, ca.
+14 Uhr) muss nur noch `rewriteOldSite: true` gesetzt und der Dienst
+neugestartet werden – der Ablauf selbst ist unverändert.
+
+### Root Cause: Web-seitiger PHP-FPM-OPcache, nicht realpath_cache
+
+Der wiederkehrende Fehler ("Ungültiger oder fehlender Token" direkt nach dem
+Verzeichnis-Swap) wurde zunächst fälschlich auf PHPs `realpath_cache`
+zurückgeführt (Diagnose-Skript maß `realpath_cache_ttl=120s`). Das erwies
+sich live als falsch – 26 Versuche über 130s brachten keine Besserung.
+Per gezieltem Marker-Test (Wert per SSH direkt in die DB geschrieben, per
+HTTP über die Domain zurückgelesen) zweifelsfrei nachgewiesen: der
+**web-seitige PHP-FPM-OPcache** validiert Datei-Änderungen an einem Pfad auf
+diesem Strato-Host **nicht zuverlässig automatisch**. Ein `mv` tauscht nur
+Verzeichniseinträge, nicht Inodes/mtimes – ein Worker kann für denselben Pfad
+(z. B. `wp-config.php`) **unbegrenzt lange** (nicht nur Sekunden) die vor dem
+Swap kompilierte Version weiterverwenden, bis ein `opcache_reset()`
+tatsächlich greift. Zeit allein löst das nie.
+
+Wichtige Nebenbefunde aus derselben Nacht:
+- **CLI- und Web-SAPI haben getrennte OPcaches.** `wp eval "opcache_reset()"`
+  (WP-CLI, CLI-SAPI) hat null Effekt auf den echten, web-facing PHP-FPM-Cache.
+  Der einzige Weg, den Web-Cache von der Kommandozeile aus zu leeren, ist ein
+  echter HTTP-Request auf ein kleines PHP-Skript, das `opcache_reset()` von
+  innerhalb des Web-Kontexts aufruft.
+- **Ein echter, produktionswirksamer Fehler passierte während der Diagnose**:
+  ein manueller Ad-hoc-Fix-Versuch (Skript per SSH in einen Verzeichnispfad
+  gelegt, per Domain aufgerufen) traf durch genau diesen Cache-Effekt kurzzeitig
+  die **falsche** Installation und schrieb Alt-Site-Daten um. Wurde erkannt und
+  vollständig repariert, bevor reale Besucher betroffen waren – Lehre: Domain
+  ≠ Verzeichnispfad verlässlich, solange der Web-Cache nicht nachweislich
+  frisch ist.
+- **Ein Bugfix im URL-Changer-Plugin selbst war überfällig**: eine Freemius-
+  Option enthält ein serialisiertes `FS_Plugin`-Objekt; `unserialize()` liefert
+  dafür ohne geladene Klasse ein `__PHP_Incomplete_Class`-Objekt zurück – ein
+  Schreibzugriff darauf (wie es die rekursive Such-Ersetzen-Funktion tat) ist
+  ein fataler Fehler. Das hätte **jeden echten** (nicht dry-run) Lauf, sobald
+  die Auth durchkommt, mitten in der Tabellenschleife zum Absturz bringen
+  können. Gefixt (`sgc_replace_serialized_safe()` überspringt solche Objekte)
+  und auf beiden Installationen deployed.
+
+### Der Fix: aktiv verifizieren statt hoffen
+
+`golive.sh`/`rollback.sh` haben jetzt eine `verify_ready()`-Gate-Funktion:
+nach dem Verzeichnis-Swap wird per harmlosem Dry-Run-Aufruf aktiv geprüft,
+dass eine Domain wirklich schon ihre erwartete Vor-Rewrite-Identität meldet
+(mit Reset-Burst + bis zu 15 Wiederholungsrunden) – **erst danach** wird der
+schreibende Aufruf gewagt. Das läuft für **beide** Domains, unabhängig von
+`rewriteOldSite`, weil der Verzeichnis-Swap den Web-Cache für beide stale
+macht und echte Besucher auf beiden landen. Schlägt die Verifikation in
+`golive.sh` fehl, wird **automatisch zurückgerollt** statt die Seiten im
+halb getauschten Zustand hängen zu lassen.
+
+Ein handfester Bug in der ersten Fassung dieses Fixes (die innere
+Reset-Burst-Schleife nutzte dieselbe Zählvariable `i` wie die äußere
+Verify-Schleife, ohne `local` – das ließ die äußere Schleife immer nach nur
+einer statt 15 Runden abbrechen) wurde noch in derselben Nacht gefunden und
+behoben, nachdem er Daniels ersten echten Klick unnötig fehlschlagen ließ.
 
 ---
 
