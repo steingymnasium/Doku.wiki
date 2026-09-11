@@ -51,6 +51,16 @@ Sitzungen werden aus den einzelnen Seitenaufrufen rekonstruiert (5 Min.
 Lücke = Sitzungsende für „gerade da", 30 Min. für die Pfad-Auswertung,
 branchenüblich).
 
+## Dark-Mode-Kompatibilität (2026-09-11)
+
+Nach Installation von „Dark Mode for WP Dashboard" (setzt `body.dark-mode`,
+stylt nur WP-Kernelemente) bekamen KPI-Kacheln, SVG-Diagramm und
+Referrer-/Top-Seiten-Listen eigene `body.dark-mode`-Overrides (dessen
+`--dm-*`-CSS-Variablen wiederverwendet, optisch konsistent). Nebenbei
+gefixt: Dashboard-Widget und Editor-Detailansicht hatten gar keine eigenen
+Basis-Styles für Diagramm/Listen – rufen jetzt dieselbe gemeinsame
+Style-Funktion mit auf.
+
 ## Ziel-Tracking für andere Plugins
 
 ```php
