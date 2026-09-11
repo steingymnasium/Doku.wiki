@@ -29,6 +29,16 @@ externen Dienst je Seitenaufruf – siehe Doku im Repo) und
 Verweildauer/Session-Tracking (bräuchte Cookie/Heartbeat, würde die
 Cookielos-Eigenschaft aufweichen).
 
+## Weitere Einstiegspunkte (2026-09-11)
+
+- **Dashboard-Widget**: Echtzeit-Besucher, 7-Tage-Summe, 14-Tage-Verlauf,
+  Top-5-Beiträge der Woche – direkt auf der WP-Startseite.
+- **Spalte „Aufrufe"** in der Beitrags-/Seitenübersicht (Beiträge **und**
+  Seiten): Gesamt + letzte 30 Tage.
+- **Detailansicht im Editor**: eigene Box unterhalb des Inhalts mit
+  Gesamt-/7-/30-Tage-Zahlen, 30-Tage-Diagramm und Top-Referrern dieses
+  einen Beitrags.
+
 ## Ziel-Tracking für andere Plugins
 
 ```php
