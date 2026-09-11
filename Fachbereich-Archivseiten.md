@@ -7,7 +7,8 @@
 > Entscheidungen D1–D9 wie in der Empfehlung (D6 nachträglich: Entwurf statt
 > `noindex`). Werkzeug:
 > [`content-archive/` im Website-Repo](https://github.com/steingymnasium/webiste/tree/main/content-archive).
-> Details unter **§12 Umsetzungs-Log** und **§13 Portfolio-Unterseiten**.
+> Details unter **§12 Umsetzungs-Log**, **§13 Portfolio-Unterseiten** und
+> **§14 Nachkontrolle (2026-09-11, alles ok)**.
 >
 > Gehört zum [[Go-Live Day To-Do-Liste|Go-Live-Day-Todo]] / [[Go-Live-Automat]].
 
@@ -370,3 +371,26 @@ Elternseiten-Links lokal.
 
 **Rückbau:** `content-archive/rollback.sh` entfernt erst die Portfolio-Unterseiten,
 dann das Fachbereichs-Archiv (Menü zuerst, dann Seiten).
+
+---
+
+## 14. Nachkontrolle (2026-09-11)
+
+Einen Tag nach der Umsetzung erneut vollständig gegen die Live-Seite geprüft
+(WP-CLI-Abfrage aller Datensätze + HTTP-Stichproben) – alles unverändert und
+korrekt, nichts ist zwischenzeitlich zurückgesprungen (Cache, anderer Lauf o. Ä.):
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| 19 `<fach>01`-Seiten: publish, Parent 222, Template `template-full-width.php` | ✅ alle |
+| 20 Hauptmenü-Einträge → korrekte `<fach>01`-ID, Label wie vorgesehen (inkl. neu angelegtem Biologie-Eintrag) | ✅ alle, 0 Fehler |
+| Hauptmenü-Gesamtzahl (Sammelpunkte + Fächer + Rest) | 64 (unverändert zum Ausgangszustand) |
+| 20 „leicht lesbare" Seiten: Status Entwurf, `sg_archive_noindex_ids`-Option leer | ✅ alle |
+| 15 Portfolio-Unterseiten: publish, richtige Elternseite | ✅ alle |
+| HTTP-Stichprobe (4× `<fach>01`, 4× Portfolio-Unterseite) | alle 200 |
+| Direktaufruf einer „leicht lesbaren" Seite (z. B. `/…/biologie/`) | 301 → zugehörige `…01`-Seite (WPs Rate-Weiterleitung für Entwürfe) |
+| Live-Menü der Startseite: 19 unterschiedliche `…01`-Links | ✅ |
+
+Keine Nacharbeit nötig. `content-archive/README.md` zusätzlich aktualisiert, damit
+Benutzung + Ablauf dem tatsächlichen Stand entsprechen (Portfolio-Skript, isolierter
+Medien-Unterordner, Entwurf statt `noindex`).
