@@ -17,16 +17,22 @@ Launch-Moment mit Countdown auf dem Sommerfest.
    in die künftige Archiv-Installation (`$APP_OLD/wp-content/mu-plugins/`)
    kopiert. Es ist host-bedingt und bis zum Swap inert. Siehe
    [Magic-Links & Domain-Wechsel](#magic-links--domain-wechsel).
-2. **App-Verzeichnisse tauschen** – die Inhalte von `wordpress_01/app` und
+2. **Vertretungsplan-Uploads mitnehmen** – der Untis-FTP-Ordner
+   (`wp-content/uploads/vertretungsplan/`) wird additiv (`cp -a`) von `$APP_OLD`
+   nach `$APP_NEW` kopiert, damit die neue Seite sofort einen aktuellen Plan
+   zeigt (config: `vertretungsplanSync.enabled`, Default `true`; nicht
+   kritisch – Fehler hier bricht den Go-Live nicht ab, siehe
+   [[Go-Live-Day-Todo]] §6).
+3. **App-Verzeichnisse tauschen** – die Inhalte von `wordpress_01/app` und
    `wordpress_02/app` werden per 3-fach-`mv` vertauscht (atomarer Rename im
    selben Dateisystem, Größe egal, Fenster < 1 s). Die Strato-Domains bleiben
    unverändert auf `STRATO-apps/wordpress_0X/app` gemappt – **keine
    Panel-Änderung nötig.**
-3. **DB-URLs umschreiben** – auf beiden WordPress-Installationen serialisierungssicher
+4. **DB-URLs umschreiben** – auf beiden WordPress-Installationen serialisierungssicher
    (`freiherr-vom-stein-spandau.de` ↔ `steingymnasium.de`), `tables=core`, inkl. `siteurl`/`home`.
-4. **Permalinks neu schreiben** (`flush_rewrite_rules`).
-5. **Caches leeren** (WP-Optimize, Object-Cache, Transients, OPcache).
-6. **Verifizieren** (u. a. Sonde gegen den Legacy-Redirect) und den Browser nach 10 s
+5. **Permalinks neu schreiben** (`flush_rewrite_rules`).
+6. **Caches leeren** (WP-Optimize, Object-Cache, Transients, OPcache).
+7. **Verifizieren** (u. a. Sonde gegen den Legacy-Redirect) und den Browser nach 10 s
    auf die neue Seite weiterleiten.
 
 Backup entfällt bewusst – der Weg zurück ist `POST /rollback` (tauscht die
@@ -45,7 +51,8 @@ Verzeichnisse und URLs wieder zurück).
 | Webhook-Dienst | `golive/webhook/server.js` – Node, `systemd` auf `vscode`, öffentlich über `golive.kapeplus.de` | nimmt den Klick entgegen, ruft `golive.sh` |
 | Ablauf-Skript | `golive/webhook/golive.sh` / `rollback.sh` | Preflight → MU-Plugin-Deploy → Verzeichnis-Swap → beide Endpoints → Verifikation |
 | Legacy-Redirect | `golive/mu-plugins/sg-legacy-magiclink-redirect.php` | 301 der Alt-Domain-Magic-Links auf die neue Domain (siehe unten) |
-| Button | `golive/button/button.html`, ausgeliefert unter `https://golive.kapeplus.de/` | die Launch-Seite |
+| Vertretungsplan-Sync | `golive.sh` Schritt 1c (`vertretungsplanSync`) | kopiert die Untis-Uploads additiv auf die neue Seite mit |
+| Button | `golive/button/button.html`, ausgeliefert unter `https://golive.kapeplus.de/` **und** eingebettet unter `https://steingymnasium.de/launch/` | die Launch-Seite |
 
 ---
 
@@ -62,8 +69,10 @@ Verzeichnisse und URLs wieder zurück).
 | Endpoint-Dry-Run beide Seiten (alt 4 Tab./10,7k Zeilen/0,7 s · neu 3/648/0,1 s) | ✅ ok |
 | Voll-Dry-Run über `golive.kapeplus.de` (SSH + beide Endpoints) | ✅ ok |
 | **Strato-Panel** | ✅ **nichts zu tun** (Domains bleiben auf `wordpress_0X/app`) |
-| **Button auf der alten Seite einbinden** | ⏳ **du** (Anleitung unten) |
-| **Generalprobe** (Dry-Run-Button + echter Swap+Rollback) | ⏳ **du / Claude** |
+| `legacyRedirect` / `vertretungsplanSync` explizit in `config.json` | ✅ erledigt (2026-09-11, vorher fehlende Keys erzeugten harmlose aber unschöne Stacktraces im Log) |
+| **Button auf der alten Seite einbinden** | ✅ erledigt (2026-09-11, `steingymnasium.de/launch/` veröffentlicht) |
+| Dry-Run (Vorprüfungen) | ✅ mehrfach ok, zuletzt 2026-09-11 16:09 |
+| **Generalprobe – echter Swap + sofortiger Rollback** | ⏳ **heute Abend nach 22 Uhr, Daniel + Claude zusammen** – bisher nur Dry-Runs gelaufen, der echte `mv`/MU-Plugin-Deploy/301-Sonde-Pfad wurde noch nie live getestet |
 
 Die Secrets (Webhook-Code + die zwei Tokens) stehen **nicht** hier, sondern in
 `golive/webhook/config.json` auf `vscode` (Modus 600, `.gitignore`).
@@ -82,6 +91,8 @@ sie im Panel auf `STRATO-apps/wordpress_02/app` legen, um die neue Seite vorab
 unter einer echten Domain (SSL, Rendering) zu prüfen.
 
 ### B. Button auf der alten Seite
+
+> ✅ **Erledigt (2026-09-11):** `https://steingymnasium.de/launch/` ist veröffentlicht.
 
 Die Launch-Seite gibt es fertig unter **`https://golive.kapeplus.de/`** – du
 kannst sie am Sommerfest einfach am Handy öffnen. Wer den Knopf lieber *in* der

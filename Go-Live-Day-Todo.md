@@ -16,7 +16,7 @@ Ziel: Die **neue** Website läuft künftig unter der Hauptdomain **`steingymnasi
 > (z. B. der Untis-FTP-Upload nach `wordpress_01/app/wp-content/uploads/…`) folgen dadurch
 > automatisch der Live-Seite – siehe Schritt 6.
 
-> ⚙️ **Schritte 2, 3 und 5 macht der [[Go-Live-Automat]] auf einen Knopfdruck.**
+> ⚙️ **Schritte 2, 3, 5 und 6 macht der [[Go-Live-Automat]] auf einen Knopfdruck.**
 > Diese Liste ist die Vorbereitung + der manuelle Fallback.
 
 > 🗂️ **Vorab (T‑3 bis T‑1):** Fachbereichsseiten-Archiv anlegen und das Menü
@@ -67,8 +67,14 @@ Ziel: Die **neue** Website läuft künftig unter der Hauptdomain **`steingymnasi
 > `wp-content/uploads/vertretungsplan/` noch gar nicht – bis zum nächsten FTP-Lauf zeigt das
 > [[Vertretungsplan-Plugin|Plugin-Vertretungsplan]] sonst kurz sein „nicht aktuell"-Banner.
 
-* [ ] **Kurz vor dem Klick** den aktuellen Vertretungsplan-Ordner von der alten in die neue
-  Seite kopieren (per SSH, User `511016978.swh.strato-hosting.eu@ssh.strato.de`):
+* [x] **Erledigt der Automat** (seit 2026-09-11): `golive.sh` kopiert den Ordner additiv
+  (`cp -a`, keine Löschung) von `$APP_OLD` nach `$APP_NEW/wp-content/uploads/`, bevor die
+  App-Verzeichnisse getauscht werden – Schritt 1c, config-Schalter
+  `vertretungsplanSync.enabled` (Default `true`). Kein manueller SSH-Schritt mehr nötig.
+  Nicht kritisch für den Go-Live selbst: schlägt die Kopie fehl, bricht der Automat nicht ab,
+  sondern loggt eine Warnung – dann greift der alte manuelle Fallback unten.
+* [ ] Manueller Fallback, falls der Automat die Kopie meldet als fehlgeschlagen (per SSH,
+  User `511016978.swh.strato-hosting.eu@ssh.strato.de`):
 
   ```bash
   SRC=~/STRATO-apps/wordpress_01/app/wp-content/uploads/vertretungsplan
