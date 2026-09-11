@@ -394,3 +394,29 @@ korrekt, nichts ist zwischenzeitlich zurückgesprungen (Cache, anderer Lauf o. �
 Keine Nacharbeit nötig. `content-archive/README.md` zusätzlich aktualisiert, damit
 Benutzung + Ablauf dem tatsächlichen Stand entsprechen (Portfolio-Skript, isolierter
 Medien-Unterordner, Entwurf statt `noindex`).
+
+## 15. Admin-Vorschauseite "Fachbereichsübersicht" (2026-09-11)
+
+Die 20 „leicht lesbaren" Entwurfsseiten hingen strukturell als Kind-Seiten der
+echten **Lehrkräfte**-Seite (ID 222) – unschön vermischt mit deren echten
+Unterseiten (Sekretariat, Schulseelsorge, Schulleitung). Saubere Trennung:
+
+* Neue Seite **„Fachbereichsübersicht"** (ID 1653, Slug `fachbereichsuebersicht`,
+  unter „Über die Schule"), Template `template-fachbereiche.php` (dieselbe
+  Karten-Grid-Vorlage wie die Lehrkräfte-Seite selbst nutzt).
+* Zugriff auf **nur Administratoren** beschränkt (Meta `sg_allowed_roles`,
+  siehe `MetroStyle/functions/page-access.php`) – andere Besucher sehen einen
+  „geschützt"-Hinweis, keine Inhalte.
+* Alle 20 Entwurfsseiten von Parent 222 auf Parent 1653 umgehängt – die echte
+  Lehrkräfte-Seite hat jetzt wieder nur ihre echten Kinder.
+* `template-fachbereiche.php` zeigt Kind-Seiten jetzt auch im Entwurfsstatus,
+  wenn der Betrachter `edit_pages` darf (rotes „Entwurf"-Badge auf der Karte,
+  Link führt auf die Preview statt den Permalink) – für normale Besucher
+  unverändert nur veröffentlichte Kinder.
+* Hauptmenü-Eintrag „Fachbereichsübersicht (Entwurf)" unter „Über die Schule"
+  (db_id 1654), damit ein Administrator beim Durchklicken der Seite darauf
+  stößt, ohne die URL zu kennen.
+
+Verifiziert: anonym → 200 mit „Dieser Bereich ist geschützt", keine Karten.
+Als Administrator (per `wp eval --user=`) → alle 20 Karten + Entwurf-Badges
+korrekt gerendert.
