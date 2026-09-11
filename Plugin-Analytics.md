@@ -69,6 +69,24 @@ Bandbreite proportional zur Häufigkeit des Übergangs (Ribbons als
 Bezier-Kurven) – wie ein Energyflow-/Sankey-Diagramm. Keine externe
 Chart-Bibliothek, dieselbe Technik wie die anderen Diagramme im Plugin.
 
+## Mehrstufiges Pfad-Diagramm (2026-09-11)
+
+Das Sankey war zunächst zweispaltig und zeigte nur direkt aufeinander-
+folgende Seitenpaare zusammengefasst – echte Mehrfachsprünge (Home →
+Aktuelles → Schulfest als zusammenhängende Route) ließen sich daraus
+nicht ablesen. Jetzt zusätzlich ein mehrspaltiges "Schritt 1/2/3…"-
+Diagramm (wie Google Analytics' altes Behavior Flow): pro Spaltenpaar
+die Übergänge an genau dieser Position der Sitzung, "Ende" als eigene
+durchlaufende Spur für alle, die bis dahin schon ausgestiegen sind.
+Nur Sitzungen mit ≥2 Seitenaufrufen. Zusammenführen (mehrere Quellen →
+ein Ziel) und Auftrennen (eine Quelle → mehrere Ziele) funktionieren
+dabei auch über mehrere Schritte hinweg.
+
+Dabei nebenbei gefixt: ein Neuladen derselben Seite (z. B. bei den
+Token-URLs von Elternschaft/Schulfest) zählte bisher als eigener
+Schritt – blähte "Ø Seiten pro Besuch" auf und erzeugte bedeutungslose
+A→A-Übergänge im Diagramm.
+
 ## Ziel-Tracking für andere Plugins
 
 ```php
