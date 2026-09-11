@@ -61,6 +61,14 @@ gefixt: Dashboard-Widget und Editor-Detailansicht hatten gar keine eigenen
 Basis-Styles für Diagramm/Listen – rufen jetzt dieselbe gemeinsame
 Style-Funktion mit auf.
 
+## Sankey-Flussdiagramm ("Energyflow") der Seitenübergänge
+
+Unter „Nutzerpfade" auf der Übersicht: server-seitig gebautes SVG-
+Flussdiagramm, links die Ausgangsseiten, rechts die Zielseiten,
+Bandbreite proportional zur Häufigkeit des Übergangs (Ribbons als
+Bezier-Kurven) – wie ein Energyflow-/Sankey-Diagramm. Keine externe
+Chart-Bibliothek, dieselbe Technik wie die anderen Diagramme im Plugin.
+
 ## Ziel-Tracking für andere Plugins
 
 ```php
