@@ -39,6 +39,18 @@ Cookielos-Eigenschaft aufweichen).
   Gesamt-/7-/30-Tage-Zahlen, 30-Tage-Diagramm und Top-Referrern dieses
   einen Beitrags.
 
+## „Gerade da" → Detailansicht + Nutzerpfade (2026-09-11)
+
+Klick auf „● N gerade da" öffnet eine Detailansicht: pro aktivem Besucher
+aktuelle Seite, Herkunft (Referrer der ersten Seite der Sitzung), Gerät,
+Browser/OS, aktiv seit (Sitzungsstart) und Anzahl aufgerufener Seiten.
+
+Auf der Übersicht zusätzlich **Nutzerpfade**: häufigste Einstiegs-/
+Ausstiegsseiten, häufigste Seitenübergänge (A → B), Ø Seiten pro Besuch.
+Sitzungen werden aus den einzelnen Seitenaufrufen rekonstruiert (5 Min.
+Lücke = Sitzungsende für „gerade da", 30 Min. für die Pfad-Auswertung,
+branchenüblich).
+
 ## Ziel-Tracking für andere Plugins
 
 ```php
