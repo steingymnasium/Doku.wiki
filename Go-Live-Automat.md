@@ -270,11 +270,14 @@ Frontend-Seite umgeleitet. → Alle **künftig** verschickten Links sind robust,
 und die DB-Umschreibung (`tables=core` fasst auch `wp_options` an) korrigiert die
 gespeicherte Einstellung ohnehin mit.
 
-**Ebene B – MU-Plugin auf der Archiv-Seite** (`sg-legacy-magiclink-redirect.php`):
-Fängt die **bereits verschickten** Alt-Domain-Links ab. 301 mit voll erhaltenem
-Pfad + Query auf `steingymnasium.de` für:
-`?ep_token=` · `?token=` · `/elternschaft/…` · `/schulfest/…`.
-Der Rest der Archiv-Seite bleibt normal erreichbar.
+**Ebene B – MU-Plugin auf der Archiv-Seite** (`sg-legacy-magiclink-redirect.php`,
+seit v2.0.0 / 2026-09-12): fängt nicht mehr nur Magic-Links ab, sondern
+leitet standardmäßig **jeden** Aufruf der Alt-Domain per 301 mit voll
+erhaltenem Pfad + Query auf `steingymnasium.de` um. Hintergrund: bereits
+verteilte QR-Codes/Links zeigen auf `freiherr-vom-stein-spandau.de` (galt
+bis zum Go-Live als „die neue Seite") – nach dem Swap wird genau diese
+Domain zur Archiv-Domain der alten Seite, und diese Links/Codes sollen
+trotzdem auf der dann aktuellen Seite landen, nicht auf dem Archiv.
 
 * **Host-bedingt:** greift nur, wenn die Seite unter
   `freiherr-vom-stein-spandau.de` (oder `www.`) aufgerufen wird – auf der
@@ -282,10 +285,20 @@ Der Rest der Archiv-Seite bleibt normal erreichbar.
 * Der Automat kopiert es **vor** dem Swap nach
   `$APP_OLD/wp-content/mu-plugins/` (= die Inhalte, die nach dem Swap unter der
   Alt-Domain liegen). `rollback.sh` entfernt es wieder.
+* Ausnahmen, die auf der Archiv-Installation erreichbar bleiben (sonst
+  weder administrierbar noch für den Automaten selbst je wieder ansprechbar):
+  `wp-admin`, `wp-login.php`, `wp-cron.php`, `wp-json` **und** `?rest_route=`-
+  Aufrufe (so, nicht über den hübschen Pfad, ruft `golive.sh` den eigenen
+  Endpoint auf), sowie `_ocr.php` (der OPcache-Reset-Helfer, den
+  `golive.sh`/`rollback.sh` nach jedem Verzeichnis-Swap gegen beide Domains
+  feuert).
 * Überschreibbar per `wp-config.php`:
   `define( 'SG_LMR_TARGET', 'https://steingymnasium.de' );`,
-  `SG_LMR_LEGACY_HOSTS`, `SG_LMR_PATH_PREFIXES`, `SG_LMR_DISABLE`.
-* Config: `legacyRedirect.enabled` (Default `true`). Selbsttest:
+  `SG_LMR_LEGACY_HOSTS`, `SG_LMR_PATH_PREFIXES`, `SG_LMR_EXEMPT_PREFIXES`,
+  `SG_LMR_DISABLE`. `define( 'SG_LMR_REDIRECT_ALL', false );` schaltet
+  zurück auf die alte, enge Nur-Magic-Link-Logik.
+* Config: `legacyRedirect.enabled` (Default `true`). Selbsttest (17 Fälle,
+  beide Modi + alle Ausnahmen):
   `php golive/mu-plugins/sg-legacy-magiclink-redirect.php --selftest`.
 * Die Verifikation des Automaten sendet eine Sonde
   (`…/elternschaft/?ep_token=__golive_probe__`) und erwartet 301 → neue Domain.
