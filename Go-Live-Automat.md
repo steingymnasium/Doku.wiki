@@ -5,10 +5,24 @@
 Domain-Wechsel der Schulwebsite auf **einen Knopfdruck** – gebaut für den
 Launch-Moment mit Countdown auf dem Sommerfest.
 
-**Endzustand nach dem Klick:**
-`steingymnasium.de` zeigt die **neue** Seite (heute `wordpress_02/app`),
-`freiherr-vom-stein-spandau.de` wird die Adresse der **alten** Seite
-(heute `wordpress_01/app`).
+**Endzustand nach dem Klick (Stand 2026-09-12):**
+`steingymnasium.de` zeigt die **neue** Seite (heute `wordpress_02/app`).
+`freiherr-vom-stein-spandau.de` leitet komplett (301, Pfad+Query erhalten)
+auf `steingymnasium.de` weiter – damit bereits verteilte QR-Codes/Links auf
+diese Domain weiterhin auf der dann aktuellen Seite landen. Die eigentliche
+**Archiv-Seite** (heute `wordpress_01/app`) bekommt dafür eine eigene, neue
+Domain: **`old.steingymnasium.de`** (2026-09-12 im Strato-Panel angelegt,
+zeigt auf denselben Webspace-Pfad wie `freiherr-vom-stein-spandau.de` –
+das MU-Plugin unterscheidet rein nach angefragtem Hostnamen, siehe
+[Magic-Links & Domain-Wechsel](#magic-links--domain-wechsel)).
+
+> ⚠️ **Offen (Stand 2026-09-12 06:20):** `old.steingymnasium.de` hat noch
+> **kein gültiges SSL-Zertifikat** (TLS-Handshake schlägt fehl, DNS + Plain-HTTP
+> funktionieren bereits). Muss vor dem echten Go-Live um 14 Uhr im
+> Strato-Panel geprüft/angestoßen werden, sonst schlägt der Umschreib-Schritt
+> für die alte Seite fehl (der Automat würde das über `verify_ready()` +
+> `emergency_rollback_and_fail()` sicher abfangen, aber der Go-Live für die
+> Archiv-Seite käme dann nicht durch).
 
 ## Was der Knopf macht
 
@@ -278,6 +292,18 @@ verteilte QR-Codes/Links zeigen auf `freiherr-vom-stein-spandau.de` (galt
 bis zum Go-Live als „die neue Seite") – nach dem Swap wird genau diese
 Domain zur Archiv-Domain der alten Seite, und diese Links/Codes sollen
 trotzdem auf der dann aktuellen Seite landen, nicht auf dem Archiv.
+
+**Zwei Domains, eine Installation:** `freiherr-vom-stein-spandau.de` und
+`old.steingymnasium.de` zeigen im Strato-Panel auf **denselben**
+Webspace-Pfad (der nach dem Swap die Archiv-Installation enthält). Das
+MU-Plugin unterscheidet rein per `$_SERVER['HTTP_HOST']`:
+`freiherr-vom-stein-spandau.de`/`www.` stehen in `SG_LMR_LEGACY_HOSTS` →
+werden umgeleitet; `old.steingymnasium.de` steht **nicht** in dieser Liste
+→ die Archiv-Installation wird dort ganz normal (unumgeleitet) ausgeliefert.
+`config.json`s `oldsite.postSwapUrl`/`oldsite.to` zeigen entsprechend auf
+`https://old.steingymnasium.de` (nicht mehr auf `freiherr-vom-stein-spandau.de`)
+– dort läuft nach dem Go-Live die eigentliche URL-Umschreibung der alten
+Seite, entkoppelt von der reinen Weiterleitungs-Domain.
 
 * **Host-bedingt:** greift nur, wenn die Seite unter
   `freiherr-vom-stein-spandau.de` (oder `www.`) aufgerufen wird – auf der
