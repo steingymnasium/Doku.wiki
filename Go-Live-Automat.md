@@ -16,13 +16,14 @@ zeigt auf denselben Webspace-Pfad wie `freiherr-vom-stein-spandau.de` –
 das MU-Plugin unterscheidet rein nach angefragtem Hostnamen, siehe
 [Magic-Links & Domain-Wechsel](#magic-links--domain-wechsel)).
 
-> ⚠️ **Offen (Stand 2026-09-12 06:20):** `old.steingymnasium.de` hat noch
-> **kein gültiges SSL-Zertifikat** (TLS-Handshake schlägt fehl, DNS + Plain-HTTP
-> funktionieren bereits). Muss vor dem echten Go-Live um 14 Uhr im
-> Strato-Panel geprüft/angestoßen werden, sonst schlägt der Umschreib-Schritt
-> für die alte Seite fehl (der Automat würde das über `verify_ready()` +
-> `emergency_rollback_and_fail()` sicher abfangen, aber der Go-Live für die
-> Archiv-Seite käme dann nicht durch).
+> **Update 2026-09-12 06:26:** `old.steingymnasium.de` bekommt kein SSL-
+> Zertifikat (Daniels Entscheidung). Deshalb läuft die Archiv-Seite bewusst
+> über **`http://old.steingymnasium.de`** (nicht https) – `config.json`s
+> `oldsite.postSwapUrl`/`oldsite.to` entsprechend gesetzt. Per direktem
+> curl-Test verifiziert: der Go-Live-Endpoint ist über reines HTTP
+> vollständig erreichbar (kein TLS-Handshake nötig, kein Problem). Keine
+> Code-Änderung nötig – `esc_url_raw()` und die Skripte akzeptieren `http://`
+> genauso wie `https://`.
 
 ## Was der Knopf macht
 
