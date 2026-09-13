@@ -44,7 +44,7 @@ Ziel war: Die **neue** Website läuft künftig unter der Hauptdomain **`steingym
 ## 3. URL-Umschreibung in der Datenbank
 
 * [ ] **Erledigt der Automat** über den token-geschützten Endpoint des
-  **[[URL Changer|Plugin-UrlChanger]]** (`POST /wp-json/sgc/v1/golive`,
+  **URL Changer** (`POST /wp-json/sgc/v1/golive`,
   `tables=core`, serialisierungssicher, inkl. `siteurl`/`home`).
   * Neue Seite: `https://freiherr-vom-stein-spandau.de` → `https://steingymnasium.de`
   * Alte Seite: `https://steingymnasium.de` → `https://freiherr-vom-stein-spandau.de`
@@ -70,7 +70,7 @@ Ziel war: Die **neue** Website läuft künftig unter der Hauptdomain **`steingym
 > `…/wordpress_01/app/wp-content/uploads/vertretungsplan/` und landet damit automatisch in der
 > neuen (dann live) Seite. **Aber:** Die neue Seite (heute `wordpress_02/app`) hat den Ordner
 > `wp-content/uploads/vertretungsplan/` noch gar nicht – bis zum nächsten FTP-Lauf zeigt das
-> [[Vertretungsplan-Plugin|Plugin-Vertretungsplan]] sonst kurz sein „nicht aktuell"-Banner.
+> Vertretungsplan-Plugin sonst kurz sein „nicht aktuell"-Banner.
 
 * [x] **Erledigt der Automat** (seit 2026-09-11): `golive.sh` kopiert den Ordner additiv
   (`cp -a`, keine Löschung) von `$APP_OLD` nach `$APP_NEW/wp-content/uploads/`, bevor die

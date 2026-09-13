@@ -1,8 +1,8 @@
 # 📋 Go-Live Walkthrough & Checkliste
 
 > ✅ **Archiviert – erledigt.** Go-Live war am **12.09.2026**, alle Punkte
-> unten sind abgearbeitet. Bleibt als Referenz stehen (u.a. für
-> [[Plugin-Klartext]]), ist aber kein aktives To-Do mehr.
+> unten sind abgearbeitet. Bleibt als Referenz stehen (u.a. Ausgangspunkt
+> für das Klartext-Plugin, siehe unten), ist aber kein aktives To-Do mehr.
 
 Diese Checkliste listet alle inhaltlichen und strukturellen Mängel auf, die **vor** dem Livegang behoben werden mussten. Die Mängel wurden bei einem automatisierten HTTPS- und Datenbank-Scan ermittelt.
 
@@ -143,7 +143,7 @@ Folgende Seiten auf der neuen Website haben aktuell kein Beitragsbild. Sofern au
 
 ✅ **Abgeschlossen.** Alle Seiten mit relevantem Textinhalt wurden vor dem Go-Live nach der deutschen Anpassung des **Flesch-Reading-Ease-Index (FRE nach Amstad)** geprüft und sprachlich vereinfacht. Die frühere Fundliste samt Textvorschlags-Unterseiten wurde nach Abarbeitung entfernt.
 
-> 🛠️ **Für zukünftige Autorinnen und Autoren:** Das eigens entwickelte Plugin **[[Klartext|Plugin-Klartext]]** zeigt den deutschen Flesch-Wert und die Wiener Sachtextformel jetzt live im Editor an, markiert schwer lesbare Sätze farbig und macht Verbesserungsvorschläge – ohne externen Dienst. Damit prüft man Lesbarkeit künftig direkt beim Schreiben.
+> 🛠️ **Für zukünftige Autorinnen und Autoren:** Das eigens entwickelte Plugin **Klartext** zeigt den deutschen Flesch-Wert und die Wiener Sachtextformel jetzt live im Editor an, markiert schwer lesbare Sätze farbig und macht Verbesserungsvorschläge – ohne externen Dienst. Damit prüft man Lesbarkeit künftig direkt beim Schreiben. Doku dazu jetzt im schulinternen Wiki (`/schulinterne-knowledgebase/`, Login erforderlich).
 
 ### 7. Designaufgaben
 * [x] **FachbereisTemplate** bei den aggregationsseiten Lehrkräfte und AGs sind die Excerpts der Unterseiten unformatiert. Das ist schlecht lesbar

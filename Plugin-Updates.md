@@ -5,32 +5,10 @@ Alle **eigenen** Plugins und das Theme aus
 Versionen selbstständig an WordPress – genau wie Plugins aus dem offiziellen
 Verzeichnis. Kein SFTP, kein manuelles ZIP mehr.
 
-## Für Redaktion / Website-Betrieb
-
-**So spielst du ein Update ein:**
-
-1. WordPress-Backend → **Dashboard → Aktualisierungen** (oder *Plugins*).
-2. Bei den betroffenen Plugins auf **Aktualisieren** klicken. Fertig.
-
-Der Update-Hinweis erscheint automatisch spätestens ~12 Stunden nachdem eine
-neue Version gebaut wurde. Sofort sehen: auf der Aktualisierungen-Seite
-**„Erneut prüfen"** klicken.
-
-> Die Updates funktionieren nur auf der **neuen** Website, seit dem
-> Go-Live am 12.09.2026 unter `steingymnasium.de` erreichbar.
-
-### Einmalige Erstinstallation
-
-Damit ein Plugin sich künftig selbst aktualisieren kann, muss es **einmal** in
-der neuen (Update-fähigen) Fassung installiert werden. ZIPs liegen als Releases
-in **[steingymnasium/website-updates](https://github.com/steingymnasium/website-updates/releases)**:
-
-1. Passendes `<name>.zip` von der neuesten Release-Seite herunterladen.
-2. WordPress → *Plugins → Installieren → Plugin hochladen* → hochladen →
-   „Ersetzen / aktualisieren" bestätigen.
-3. Ab dann laufen alle weiteren Updates über einen Klick.
-
-Für das Theme genauso über *Design → Themes → Theme hinzufügen → Hochladen*.
+Diese Seite ist die **technische** Referenz für die Update-Pipeline selbst
+(Entwickler-Kontext). Die kurze Anleitung „So spielst du ein Update ein" für
+den laufenden Website-Betrieb steht jetzt im schulinternen Wiki
+(`/schulinterne-knowledgebase/`, Login als Lehrkraft erforderlich).
 
 ## Für Entwickler
 
@@ -68,7 +46,10 @@ WordPress fragt  raw.githubusercontent.com/…/metadata/<slug>.json  ab
    require_once __DIR__ . '/vendor/steingym-updates.php';
    steingym_enable_updates( __FILE__, '<verzeichnis-name>' );
    ```
-5. Commit + Push → das erste Release entsteht automatisch.
+5. Commit + Push → das erste Release entsteht automatisch. Ein **neues**
+   Plugin/Theme muss danach einmalig manuell als ZIP von der Release-Seite
+   in *Plugins → Installieren → Plugin hochladen* eingespielt werden – erst
+   ab diesem ersten Mal läuft es über die automatische Update-Erkennung.
 
 **Bibliothek (Plugin Update Checker):** eingebettet unter
 `<komponente>/vendor/plugin-update-checker/`, Version in `tools/PUC_VERSION`.
