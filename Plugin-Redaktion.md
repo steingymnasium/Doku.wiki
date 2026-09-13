@@ -41,7 +41,11 @@ Unter **Einstellungen → Redaktion** (nur für Administrator*innen sichtbar):
 
 1. **Betreuende Lehrkräfte** per Dropdown aus bestehenden Redakteur*in-/
    Administrator*in-Konten auswählen (oder per E-Mail-Adresse, falls jemand
-   in der Liste fehlt).
+   in der Liste fehlt). Bekommen damit automatisch zusätzlich die
+   Capability `edit_theme_options` – dürfen also auch die Website-Menüs
+   (Design → Menüs, sowie Customizer/Widgets) anpassen, ohne
+   Administrator*in zu werden (kein Zugriff auf Theme-Wechsel, den
+   Theme-Datei-Editor, Plugins, Benutzer oder Website-Einstellungen).
 2. **Redaktionsmitglieder (Schüler*innen)** ebenso per Dropdown – zeigt alle
    über M365-SSO importierten Accounts mit Abonnent*in-Rolle (siehe
    [[M365 Single Sign-On|Plugin-SSO]] – bei Bedarf hilft dort der Knopf „Jetzt
@@ -49,9 +53,11 @@ Unter **Einstellungen → Redaktion** (nur für Administrator*innen sichtbar):
    den ersten Login zu warten). Setzt die Rolle automatisch auf
    `sgr_schueler`. Ist die gesuchte Person noch nicht in der Liste, per
    E-Mail-Adresse eintragen.
+
 Jemanden aus der Redaktion entfernen: „Entfernen" neben dem Namen – die
 Person fällt zurück auf die Rolle „Abonnent*in" (Schüler*innen) bzw. verliert
-nur den Betreuer*innen-Status, ihre Redakteur*in-Rolle bleibt bestehen.
+nur den Betreuer*innen-Status inklusive der Menü-Capability, ihre
+Redakteur*in-Rolle bleibt bestehen.
 
 Diese Seite ist bewusst nur für die **Verwaltung** da (wer darf was). Die
 offenen Einreichungen selbst stehen an einer eigenen, leichter zu findenden
@@ -96,6 +102,7 @@ danach automatisch eine Mail mit dem Link zum veröffentlichten Beitrag.
 | Kategorie | „Schülerredaktion" (Slug `schuelerredaktion`), Term-ID in der Option `sgr_category_id` gespeichert – überlebt eine spätere Umbenennung |
 | Freigabe-Einschränkung | `map_meta_cap`-Filter auf `edit_post`/`publish_post`/`delete_post`, greift nur für Beiträge in der Redaktionskategorie und nur für andere als die eigenen; Administrator*innen sind immer ausgenommen |
 | Betreuer*innen-Liste | Option `sgr_betreuer_ids` (Array von User-IDs), verwaltet über *Einstellungen → Redaktion* |
+| Menü-Capability | `edit_theme_options` wird Betreuer*innen per `WP_User::add_cap()` individuell gegeben (nicht sitesweit auf die Editor-Rolle) und beim Entfernen per `remove_cap()` wieder entzogen |
 | Mail-Versand | `wp_mail()` bei Statuswechsel „pending" (an Betreuung) und „publish" (an Autor*in), via `transition_post_status` |
 
 ## Bekannte Grenze
