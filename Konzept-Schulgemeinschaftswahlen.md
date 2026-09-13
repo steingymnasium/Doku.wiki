@@ -218,4 +218,5 @@ Elternschaft bekommt **einen** neuen, optionalen Hook-Aufruf am Ende einer abges
 6. Fachkonferenz- und Schulkonferenz-Sitze als gremienübergreifendes Feature, sobald alle drei Gruppen-Plugins stehen.
 
 ---
-> ✅ Konzept ist inhaltlich vollständig für den Start der Umsetzung. Wartet auf Freigabe.
+> ✅ Freigegeben und umgesetzt (v1.0.0, 13.09.2026). Technische Referenz der vier gebauten Plugins:
+> [[Technik-Doku: Plugin-Suite Schulgemeinschaftswahlen|Plugin-Suite-Schulgemeinschaftswahlen]].

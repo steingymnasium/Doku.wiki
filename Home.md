@@ -21,8 +21,9 @@ Infrastruktur-Runbooks.
 
 ## 📌 Inhalt dieses Wikis
 
-### 🗳️ Konzepte & Planung
-* [[Konzept: Digitale Gremienwahlen für die Schulgemeinschaft|Konzept-Schulgemeinschaftswahlen]] — Elternschaft-Plugin als Vorbild auf Schüler- und Lehrerschaft ausweiten, zentrale Sekretariats-Schnittstelle für Fächer/Gremien/Fachgruppenleitungen, mit Berliner-Schulgesetz-Recherche (§ 77, 79, 80, 82, 85, 89, 90, 117 SchulG). Noch nicht umgesetzt.
+### 🗳️ Schulgemeinschaftswahlen
+* [[Technik-Doku: Plugin-Suite Schulgemeinschaftswahlen|Plugin-Suite-Schulgemeinschaftswahlen]] — die vier Plugins (`schulgemeinschaft`, `versammlungen-core`, `schuelerschaft`, `lehrerschaft`) im Detail: Datenbankschema, Wahlgeheimnis-Umsetzung, Hook-Verträge, Capability-Modell. v1.0.0, seit 13.09.2026 auf `main`.
+* [[Konzept: Digitale Gremienwahlen für die Schulgemeinschaft|Konzept-Schulgemeinschaftswahlen]] — Rechtsgrundlage (Berliner Schulgesetz + SchulGWahlO), Datenschutz-Analyse, Architektur-Entscheidungen. Grundlage der Umsetzung oben.
 
 ### 🔧 Entwickler & Betrieb
 * [[Plugin- & Theme-Updates|Plugin-Updates]] — wie die Update-Pipeline selbst funktioniert (CI, Releases, neues Plugin hinzufügen).
