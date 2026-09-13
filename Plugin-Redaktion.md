@@ -49,12 +49,28 @@ Unter **Einstellungen → Redaktion** (nur für Administrator*innen sichtbar):
    den ersten Login zu warten). Setzt die Rolle automatisch auf
    `sgr_schueler`. Ist die gesuchte Person noch nicht in der Liste, per
    E-Mail-Adresse eintragen.
-3. Darunter erscheint eine laufend aktualisierte **Übersicht offener
-   Einreichungen**.
-
 Jemanden aus der Redaktion entfernen: „Entfernen" neben dem Namen – die
 Person fällt zurück auf die Rolle „Abonnent*in" (Schüler*innen) bzw. verliert
 nur den Betreuer*innen-Status, ihre Redakteur*in-Rolle bleibt bestehen.
+
+Diese Seite ist bewusst nur für die **Verwaltung** da (wer darf was). Die
+offenen Einreichungen selbst stehen an einer eigenen, leichter zu findenden
+Stelle – siehe nächster Abschnitt.
+
+## Eigenes Dashboard: offene Einreichungen
+
+Eigener Menüpunkt **„Redaktion"** direkt unter „Beiträge" im Backend-Menü
+(mit Zähler-Badge, sobald etwas offen ist) – bewusst getrennt von
+*Einstellungen → Redaktion*: hier ist die eigentliche Arbeit der Gruppe, dort
+deren Konfiguration.
+
+- **Betreuer*innen/Administrator*innen** sehen dort alle offenen
+  Redaktionsbeiträge (mit Autor*in), Klick auf den Titel öffnet den Editor
+  zum Redigieren + Veröffentlichen.
+- **Redaktions-Schüler*innen** sehen dort nur die eigenen offenen
+  Einreichungen (rein informativ, kein Freigabe-Recht – siehe
+  „Bekannte Grenze" unten für das Gegenstück: was *andere* Redakteur*innen
+  von fremden Einreichungen sehen können).
 
 ## Für Redaktions-Schüler*innen: einen Beitrag schreiben
 
@@ -68,10 +84,9 @@ nur den Betreuer*innen-Status, ihre Redakteur*in-Rolle bleibt bestehen.
 
 ## Für Betreuer*innen: einen Beitrag freigeben
 
-Mail abwarten (oder direkt in *Beiträge → Ausstehende Freigabe* schauen),
-Beitrag öffnen, bei Bedarf redigieren, **Veröffentlichen**. Die Autor*in
-bekommt danach automatisch eine Mail mit dem Link zum veröffentlichten
-Beitrag.
+Mail abwarten (oder direkt im Menüpunkt „Redaktion" nachsehen), Beitrag
+öffnen, bei Bedarf redigieren, **Veröffentlichen**. Die Autor*in bekommt
+danach automatisch eine Mail mit dem Link zum veröffentlichten Beitrag.
 
 ## Technik
 
