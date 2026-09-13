@@ -22,6 +22,55 @@ anderen deaktiviert werden – die Kopplung läuft ausschließlich über
 WordPress-Hooks und `function_exists()`-Prüfungen, nie über direkte
 Tabellen-JOINs zwischen Plugins.
 
+## Zugriffsberechtigung (einheitliches Muster in allen vier Plugins)
+
+Jedes der vier Plugins hat eine eigene Capability, die **zusätzlich zur
+Administrator*in-Rolle** gezielt an einzelne Personen vergeben werden kann
+(Combobox-Personensuche unter „Einstellungen“, Kandidat*innenliste jeweils
+auf Redakteur*in/Administrator*in-Rolle vorgefiltert, da es sich um
+Lehrkräfte/Verwaltungspersonal handelt):
+
+| Plugin | Capability | Wer üblicherweise |
+| --- | --- | --- |
+| `steingymnasium-schulgemeinschaft` | `sgg_manage` | Sekretariat |
+| `steingymnasium-elternschaft` | `ep_manage` | von der Schulleitung benannte Lehrkräfte |
+| `steingymnasium-schuelerschaft` | `sgs_manage` | Ombudslehrkräfte **+ automatisch die amtierende Schulsprecher*in** |
+| `steingymnasium-lehrerschaft` | `sgl_manage` | Wahlausschuss |
+
+Vergabe/Entzug läuft über `<prefix>_grant_manage_caps()`/`<prefix>_revoke_manage_caps()`
+(`WP_User::add_cap()`/`remove_cap()`) auf eine in `<prefix>_manage_ids`
+gespeicherte User-ID-Liste, Administrator*innen bekommen die Capability
+einmalig bei Aktivierung auf die Rolle registriert
+(`<prefix>_register_manage_cap_on_administrator()`).
+
+**Elternschaft-Sonderfall (Commit-Nachtrag 2026-09-14):** Vor diesem
+Nachtrag lief die komplette Verwaltung über die pauschale Capability
+`edit_posts` (= jede Person mit Redakteur*in-Rolle). Neue Tabelle/Option
+`ep_manage_ids` + `includes/capabilities.php` bringen das Plugin auf
+dasselbe Muster wie die anderen drei; `EP_DB_VERSION` 5→6 sorgt dafür, dass
+Administrator*innen die Capability auch auf bereits aktiven Installationen
+automatisch bekommen (kein Neu-Aktivieren nötig). **Wer das Plugin vorher
+schon verwaltet hat, muss sich nach dem Update einmalig selbst unter
+Elternschaft → Einstellungen → Zugriffsberechtigung eintragen** (Admins
+ausgenommen) – die alte Blanko-Berechtigung lässt sich nicht automatisch in
+eine Personenliste übersetzen.
+
+**Schülerschaft-Sonderfall:** die amtierende Schulsprecher*in bekommt
+`sgs_manage` nicht als statischen Grant, sondern **dynamisch per
+`user_has_cap`-Filter** (`includes/capabilities.php`,
+`sgs_is_active_schulsprecher()`): geprüft wird bei jedem Capability-Check
+live, ob die Person aktuell ein aktives Mandat im als „Schulsprecher-Amt“
+konfigurierten Amt hält. Vorteil gegenüber einem statischen `add_cap()`:
+kein Nachsynchronisieren nötig, wenn ein neues Mandat beginnt oder das
+bestehende ausläuft – die Berechtigung folgt dem Wahlergebnis automatisch,
+auch rückwirkend korrekt nach Amtsende.
+
+Alle vier `doc_url`-Einstellungen zeigen inzwischen auf die jeweilige
+Anwender-Seite im **Website-Wiki** (`/schulinterne-knowledgebase/`) statt
+auf das GitHub-Konzept – letzteres bleibt die technische/rechtliche
+Hintergrund-Referenz, ist für den täglichen Betrieb aber die falsche
+Zielgruppe.
+
 ## `steingymnasium-schulgemeinschaft`
 
 Vom Sekretariat gepflegte zentrale Registry. Capability `sgg_manage`
@@ -59,6 +108,33 @@ do_action( 'sgg_mandat_melden', [
 
 Ist das Plugin nicht aktiv, existieren diese Funktionen schlicht nicht –
 jeder Aufrufer prüft `function_exists( 'sgg_get_gremien' )` zuerst.
+
+**Import/Sync aus Elternschaft** (`admin/import.php`,
+`sgg_import_from_elternschaft()`, Button auf der Gremien-Seite „Von
+Elternschaft übernehmen/synchronisieren“, capability `sgg_manage`): liest
+`ep_offices`/`ep_mandates` direkt (weiches Abhängigkeits-Muster über
+`sgg_elternschaft_tables_exist()`, kein `require` auf Elternschaft-Code
+nötig). Für jedes Elternschaft-Amt ohne `gremium_id` wird ein neues Gremium
+angelegt **und der Rückverweis in `ep_offices.gremium_id` gespeichert** –
+danach läuft die laufende Synchronisation neuer Mandate ohnehin automatisch
+über den bestehenden `sgg_mandat_melden`-Hook (Elternschaft
+`ep_maybe_report_mandat_zentral()`). Aktive Mandate bereits verknüpfter
+Ämter, die noch nicht im zentralen Register stehen, werden einmalig
+nachgetragen (Dedupe-Schlüssel: Gremium + Gruppe `eltern` + Name +
+Amtszeit-Beginn). Gefahrlos mehrfach ausführbar.
+
+**Bugfix 2026-09-14:** `sgg_sitzverteilung_decode()` erwartete ausschließlich
+einen rohen DB-String und wurde intern trotzdem mit einem bereits fertigen
+PHP-Array aufgerufen (`sgg_sitzverteilung_encode()` reicht sein
+Array-Argument direkt an `decode()` durch) – `(string) $array` ergibt
+`"Array"`, `json_decode()` scheitert daran lautlos, das Ergebnis war immer
+`{"eltern":0,"schueler":0,"lehrer":0}` unabhängig von der Eingabe. Betraf
+sowohl automatisch erzeugte Fachkonferenzen als auch manuell im Gremien-
+Formular angelegte Gremien. Fix: `decode()` erkennt jetzt `is_array($raw)`
+und überspringt `json_decode()` in dem Fall. **Vor dem Fix live bereits
+angelegte Gremien haben eine falsche (Null-)Sitzverteilung und müssen einmal
+manuell über „Bearbeiten“ neu eingetragen werden** – die ursprünglich
+gemeinten Zahlen waren nicht aus der DB rekonstruierbar.
 
 ## `steingymnasium-versammlungen-core`
 
@@ -169,18 +245,24 @@ Ergebnis. Klassen-Zuordnung aus dem M365-SSO-synchronisierten
   fälschlich als reguläre Klasse durchgeht. Gegen echte Live-Daten am
   13.09.2026 verifiziert.
 
-Zugriff auf die Erfassungsseite: `sgs_manage`-Capability **oder** die
-amtierende Person im als „Schulsprecher-Amt“ konfigurierten Amt
-(`sgs_user_can_manage_klassensprecher()`, Einstellungen-Seite).
+Zugriff auf die Erfassungsseite: `sgs_manage`-Capability – die amtierende
+Schulsprecher*in hat diese seit dem `user_has_cap`-Nachtrag (siehe
+„Zugriffsberechtigung“ oben) automatisch, ganz ohne Sonderfall auf dieser
+Seite.
 
-## `steingymnasium-elternschaft`: die eine Hook-Erweiterung
+## `steingymnasium-elternschaft`: die punktuellen Erweiterungen
 
-Einziger struktureller Eingriff (Commit `235d05f`): neue, nullable Spalte
-`ep_offices.gremium_id` (Schema 4→5) + `ep_maybe_report_mandat_zentral()`,
-aufgerufen an beiden bestehenden `ep_mandates`-Insert-Stellen (manuelle
-Eintragung, `ep_close_election()`). Ohne aktives
-`steingymnasium-schulgemeinschaft` ist weder das Formularfeld sichtbar noch
-feuert der Hook – das Plugin verhält sich exakt wie vor dieser Änderung.
+Bewusst **keine** strukturellen Änderungen an Datenmodell/Wahllogik – zwei
+gezielte, additive Ergänzungen:
+
+1. **Hook-Erweiterung** (Commit `235d05f`): neue, nullable Spalte
+   `ep_offices.gremium_id` (Schema 4→5) + `ep_maybe_report_mandat_zentral()`,
+   aufgerufen an beiden bestehenden `ep_mandates`-Insert-Stellen (manuelle
+   Eintragung, `ep_close_election()`). Ohne aktives
+   `steingymnasium-schulgemeinschaft` ist weder das Formularfeld sichtbar
+   noch feuert der Hook.
+2. **Zugriffsberechtigung** (Schema 5→6, siehe „Zugriffsberechtigung“ oben):
+   `ep_manage`-Capability ersetzt die vorherige pauschale `edit_posts`-Prüfung.
 
 ## Fachkonferenz-/Schulkonferenz-Sitze (gremienübergreifend)
 
@@ -193,6 +275,39 @@ Braucht **keinen weiteren Code** – reine Konfiguration:
    verknüpfen (`office.gremium_id`).
 3. Jede Wahl/manuelle Eintragung dieses Amtes meldet sich automatisch ans
    zentrale Register.
+
+## Frontend-Shortcodes
+
+Drei eigenständige Shortcodes, je einer pro Personengruppe (kein
+gemeinsamer Frontend-Code – Eltern sind account-los/Magic-Link-basiert, die
+anderen beiden login-basiert über die geteilte Engine, siehe
+`versammlungen-core`). Alle drei laufen auf einer eigenen, **bewusst aus
+keinem Navigationsmenü verlinkten** Seite (nur über QR-Code/direkten Link
+erreichbar) und werden über eine URL-Einstellung im jeweiligen Plugin
+konfiguriert:
+
+| Shortcode | Plugin | Seite (live) | Einstellung |
+| --- | --- | --- | --- |
+| `[ep_frontend]` | Elternschaft | `/elternschaft/` | Elternschaft → Einstellungen → Frontend-Seiten-URL |
+| `[sgs_frontend]` | Schülerschaft | `/schuelerschaft/` | Schülerschaft → Einstellungen → Frontend-Seite |
+| `[sgl_frontend]` | Lehrerschaft | `/lehrerschaft/` | Lehrerschaft → Einstellungen → Frontend-Seite |
+
+**`[ep_frontend]`** (`frontend/shortcodes.php`): ein einziger Shortcode
+bedient alle Magic-Link-Rollen anhand des mitgegebenen `?ep_token=`
+(Eltern-Registrierung, Elternsprecher-Ansicht, Datenpflege/Abmeldung,
+Versammlungs-Anwesenheit/Stimmabgabe, Saal-Check-in, Kandidatur) sowie den
+öffentlichen Gremium-Überblick (separater Shortcode, siehe
+Plugin-eigene Shortcode-Anleitung unten auf der Einstellungen-Seite).
+
+**`[sgs_frontend]` / `[sgl_frontend]`** (`frontend/shortcode.php`,
+strukturell identisch): unterscheiden per GET-Parameter statt Token-Typ,
+da die Person bereits eingeloggt ist (M365-SSO):
+- `?sgs_checkin=TOKEN&sgs_pin=PIN` — QR-Check-in (PIN nur beim ersten
+  Scan nötig, danach reicht `?sgs_checkin=TOKEN`), zeigt im selben Aufruf
+  offene Stimmabgaben laufender Wahlen der Versammlung.
+- `?sgs_nominate=TOKEN` — Kandidatur-Formular für alle Ämter der Wahl, die
+  gerade in der `nomination`-Phase steht.
+- Kein Login → Hinweis + `wp_login_url()`-Link zurück auf dieselbe URL.
 
 ## Sicherheit
 
