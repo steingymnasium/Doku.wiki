@@ -39,14 +39,16 @@ ersetzen:
 
 Unter **Einstellungen → Redaktion** (nur für Administrator*innen sichtbar):
 
-1. **Betreuende Lehrkräfte** per E-Mail-Adresse eintragen. Die Person muss
-   sich vorher mindestens einmal über den Schul-Login angemeldet haben und
-   dadurch bereits die Redakteur*in-Rolle besitzen (siehe
-   [[M365 Single Sign-On|Plugin-SSO]] – bei Bedarf hilft dort der Knopf „Jetzt Nutzer
-   aus M365 synchronisieren", um Accounts vorab anzulegen, statt auf den
-   ersten Login zu warten).
-2. **Redaktionsmitglieder (Schüler*innen)** ebenso per E-Mail-Adresse
-   eintragen – setzt die Rolle automatisch auf `sgr_schueler`.
+1. **Betreuende Lehrkräfte** per Dropdown aus bestehenden Redakteur*in-/
+   Administrator*in-Konten auswählen (oder per E-Mail-Adresse, falls jemand
+   in der Liste fehlt).
+2. **Redaktionsmitglieder (Schüler*innen)** ebenso per Dropdown – zeigt alle
+   über M365-SSO importierten Accounts mit Abonnent*in-Rolle (siehe
+   [[M365 Single Sign-On|Plugin-SSO]] – bei Bedarf hilft dort der Knopf „Jetzt
+   Nutzer aus M365 synchronisieren", um Accounts vorab anzulegen, statt auf
+   den ersten Login zu warten). Setzt die Rolle automatisch auf
+   `sgr_schueler`. Ist die gesuchte Person noch nicht in der Liste, per
+   E-Mail-Adresse eintragen.
 3. Darunter erscheint eine laufend aktualisierte **Übersicht offener
    Einreichungen**.
 
