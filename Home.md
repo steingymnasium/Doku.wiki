@@ -21,6 +21,9 @@ Infrastruktur-Runbooks.
 
 ## 📌 Inhalt dieses Wikis
 
+### 🗳️ Konzepte & Planung
+* [[Konzept: Digitale Gremienwahlen für die Schulgemeinschaft|Konzept-Schulgemeinschaftswahlen]] — Elternschaft-Plugin als Vorbild auf Schüler- und Lehrerschaft ausweiten, zentrale Sekretariats-Schnittstelle für Fächer/Gremien/Fachgruppenleitungen, mit Berliner-Schulgesetz-Recherche (§ 77, 79, 80, 82, 85, 89, 90, 117 SchulG). Noch nicht umgesetzt.
+
 ### 🔧 Entwickler & Betrieb
 * [[Plugin- & Theme-Updates|Plugin-Updates]] — wie die Update-Pipeline selbst funktioniert (CI, Releases, neues Plugin hinzufügen).
 * [[Go-Live-Automat|Go-Live-Automat]] — Domain-Wechsel auf einen Knopfdruck (Webhook + URL-Changer-Endpoint), inkl. Runbook. Wurde für den Livegang am 12.09.2026 erfolgreich genutzt; bleibt für einen künftigen Domain-Wechsel erhalten.
