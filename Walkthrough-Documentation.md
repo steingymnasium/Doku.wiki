@@ -1,6 +1,10 @@
 # 📋 Go-Live Walkthrough & Checkliste
 
-Diese Checkliste listet alle inhaltlichen und strukturellen Mängel auf, die **vor** dem Livegang behoben werden müssen. Die Mängel wurden bei einem automatisierten HTTPS- und Datenbank-Scan ermittelt.
+> ✅ **Archiviert – erledigt.** Go-Live war am **12.09.2026**, alle Punkte
+> unten sind abgearbeitet. Bleibt als Referenz stehen (u.a. für
+> [[Plugin-Klartext]]), ist aber kein aktives To-Do mehr.
+
+Diese Checkliste listet alle inhaltlichen und strukturellen Mängel auf, die **vor** dem Livegang behoben werden mussten. Die Mängel wurden bei einem automatisierten HTTPS- und Datenbank-Scan ermittelt.
 
 ## 🔍 Offene inhaltliche Aufgaben
 

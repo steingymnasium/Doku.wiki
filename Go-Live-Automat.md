@@ -5,6 +5,10 @@
 Domain-Wechsel der Schulwebsite auf **einen Knopfdruck** – gebaut für den
 Launch-Moment mit Countdown auf dem Sommerfest.
 
+> ✅ **Erfolgreich eingesetzt am 12.09.2026.** Der Code bleibt im Repo
+> (`golive/`) und dieses Runbook gültig für einen künftigen Domain-Wechsel
+> oder eine Rückabwicklung – ist aber kein offener To-Do-Punkt mehr.
+
 **Endzustand nach dem Klick (Stand 2026-09-12):**
 `steingymnasium.de` zeigt die **neue** Seite (heute `wordpress_02/app`).
 `freiherr-vom-stein-spandau.de` leitet komplett (301, Pfad+Query erhalten)

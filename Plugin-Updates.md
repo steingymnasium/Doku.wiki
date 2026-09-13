@@ -16,8 +16,8 @@ Der Update-Hinweis erscheint automatisch spätestens ~12 Stunden nachdem eine
 neue Version gebaut wurde. Sofort sehen: auf der Aktualisierungen-Seite
 **„Erneut prüfen"** klicken.
 
-> Die Updates funktionieren nur auf der **neuen** Website
-> (heute `wordpress_02`, nach dem Go-Live `steingymnasium.de`).
+> Die Updates funktionieren nur auf der **neuen** Website, seit dem
+> Go-Live am 12.09.2026 unter `steingymnasium.de` erreichbar.
 
 ### Einmalige Erstinstallation
 

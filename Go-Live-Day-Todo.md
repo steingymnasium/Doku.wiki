@@ -1,6 +1,11 @@
 # 🚀 Go-Live Day To-Do-Liste
 
-Ziel: Die **neue** Website läuft künftig unter der Hauptdomain **`steingymnasium.de`**.
+> ✅ **Archiviert – erledigt.** Der Go-Live fand am **12.09.2026** statt, diese
+> Liste ist vollständig abgearbeitet. Bleibt als Referenz stehen (u.a. für
+> [[Fachbereich-Archivseiten]]), ist aber kein aktives To-Do mehr. Für einen
+> künftigen Domain-Wechsel siehe [[Go-Live-Automat]].
+
+Ziel war: Die **neue** Website läuft künftig unter der Hauptdomain **`steingymnasium.de`**.
 `freiherr-vom-stein-spandau.de` wird danach die (nicht mehr gepflegte) Adresse der
 **alten** Seite.
 

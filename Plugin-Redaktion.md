@@ -1,0 +1,91 @@
+# ✍️ Plugin: Steingymnasium Redaktion
+
+Erlaubt einer Gruppe von Schüler*innen, gemeinsam mit 1-2 begleitenden
+Lehrkräften Beiträge für die Website zu erstellen und zu pflegen.
+Schüler*innen schreiben Beiträge (inkl. eigener Bilder) und reichen sie zur
+Freigabe ein, veröffentlichen dürfen sie sie nicht selbst.
+
+Repo: [`steingymnasium-redaktion/` im Website-Repo](https://github.com/steingymnasium/webiste/tree/main/steingymnasium-redaktion)
+
+## Warum kein Aufsatz auf einer fremden Lösung, sondern ein eigenes Plugin?
+
+WordPress bringt den Grund-Workflow (Entwurf einreichen → Redakteur*in gibt
+frei) über die Rolle **„Mitwirkende*r" (Contributor)** bereits nativ mit.
+Drei praktische Lücken hat das Plugin geschlossen, ohne den nativen Ablauf zu
+ersetzen:
+
+1. **Bild-Upload:** Die Standardrolle „Mitwirkende*r" darf keine
+   Mediendateien hochladen. Die eigene Rolle **`sgr_schueler`** (Kopie von
+   Contributor) bekommt zusätzlich `upload_files` – nur für
+   Redaktionsmitglieder, nicht für jeden künftigen Contributor sitesweit.
+2. **Keine Benachrichtigung:** WordPress-Core verschickt anders als bei
+   Kommentaren **keine Mail**, wenn ein Beitrag zur Prüfung eingereicht wird.
+   Das Plugin schickt den Betreuer*innen bei Einreichung eine Mail mit
+   direktem Bearbeiten-Link, und der Autor*in eine Mail, sobald ihr Beitrag
+   veröffentlicht wurde.
+3. **Freigabe-Kreis:** Ohne Einschränkung dürfte *jede* Lehrkraft mit der
+   (sitesweiten) Redakteur*in-Rolle jeden Redaktionsbeitrag freigeben – laut
+   [[M365 Single Sign-On|Plugin-SSO]]s Rollen-Logik bekommt praktisch jede Lehrkraft
+   beim ersten Login automatisch diese Rolle. Redaktionsbeiträge (erkannt an
+   der eigenen Kategorie **„Schülerredaktion"**) dürfen deshalb nur von den
+   unter *Einstellungen → Redaktion* eingetragenen Betreuer*innen (oder
+   Administrator*innen) bearbeitet/veröffentlicht werden. Andere
+   Redakteur*innen sehen die Beiträge weiterhin in der Beitragsliste
+   (lesbar), können sie aber nicht bearbeiten oder freigeben. Alles
+   außerhalb dieser Kategorie ist von der Einschränkung komplett unberührt –
+   die sonstigen Rechte aller Lehrkräfte bleiben unverändert.
+
+## Für Administrator*innen: Redaktion einrichten
+
+Unter **Einstellungen → Redaktion** (nur für Administrator*innen sichtbar):
+
+1. **Betreuende Lehrkräfte** per E-Mail-Adresse eintragen. Die Person muss
+   sich vorher mindestens einmal über den Schul-Login angemeldet haben und
+   dadurch bereits die Redakteur*in-Rolle besitzen (siehe
+   [[M365 Single Sign-On|Plugin-SSO]] – bei Bedarf hilft dort der Knopf „Jetzt Nutzer
+   aus M365 synchronisieren", um Accounts vorab anzulegen, statt auf den
+   ersten Login zu warten).
+2. **Redaktionsmitglieder (Schüler*innen)** ebenso per E-Mail-Adresse
+   eintragen – setzt die Rolle automatisch auf `sgr_schueler`.
+3. Darunter erscheint eine laufend aktualisierte **Übersicht offener
+   Einreichungen**.
+
+Jemanden aus der Redaktion entfernen: „Entfernen" neben dem Namen – die
+Person fällt zurück auf die Rolle „Abonnent*in" (Schüler*innen) bzw. verliert
+nur den Betreuer*innen-Status, ihre Redakteur*in-Rolle bleibt bestehen.
+
+## Für Redaktions-Schüler*innen: einen Beitrag schreiben
+
+1. Neuer Beitrag wie gewohnt im Backend anlegen (Bilder können normal
+   eingebunden werden).
+2. Beim ersten Speichern wird automatisch die Kategorie „Schülerredaktion"
+   gesetzt – solange noch keine andere Kategorie gewählt wurde. Wird später
+   bewusst eine andere Kategorie eingestellt, bleibt das unangetastet.
+3. Statt „Veröffentlichen" steht nur „Zur Revision einreichen" zur
+   Verfügung. Die Betreuung bekommt dann automatisch eine Mail.
+
+## Für Betreuer*innen: einen Beitrag freigeben
+
+Mail abwarten (oder direkt in *Beiträge → Ausstehende Freigabe* schauen),
+Beitrag öffnen, bei Bedarf redigieren, **Veröffentlichen**. Die Autor*in
+bekommt danach automatisch eine Mail mit dem Link zum veröffentlichten
+Beitrag.
+
+## Technik
+
+| | |
+| --- | --- |
+| Rolle | `sgr_schueler` – Kopie von `contributor` + `upload_files` |
+| Kategorie | „Schülerredaktion" (Slug `schuelerredaktion`), Term-ID in der Option `sgr_category_id` gespeichert – überlebt eine spätere Umbenennung |
+| Freigabe-Einschränkung | `map_meta_cap`-Filter auf `edit_post`/`publish_post`/`delete_post`, greift nur für Beiträge in der Redaktionskategorie und nur für andere als die eigenen; Administrator*innen sind immer ausgenommen |
+| Betreuer*innen-Liste | Option `sgr_betreuer_ids` (Array von User-IDs), verwaltet über *Einstellungen → Redaktion* |
+| Mail-Versand | `wp_mail()` bei Statuswechsel „pending" (an Betreuung) und „publish" (an Autor*in), via `transition_post_status` |
+
+## Bekannte Grenze
+
+Die Zugriffs-Einschränkung gilt fürs **Bearbeiten/Freigeben/Löschen**, nicht
+fürs Lesen: Andere Lehrkräfte mit Redakteur*in-Rolle können einen
+eingereichten (noch nicht veröffentlichten) Redaktionsbeitrag in der
+Beitragsliste weiterhin sehen und als Vorschau öffnen – sie können ihn nur
+nicht bearbeiten oder veröffentlichen. War für den ursprünglichen Bedarf
+(Freigabe auf 1-2 Personen begrenzen) nicht relevant, aber gut zu wissen.

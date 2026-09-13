@@ -4,6 +4,9 @@ Dieses WordPress-Plugin ermöglicht es Schülern und Lehrern, sich mit ihren bes
 
 Gleichzeitig synchronisiert das Plugin beim Login die wichtigsten Nutzerdaten, damit andere Plugins (wie der *Stein-Gymnasium Event Manager*) auf diese zugreifen können.
 
+Baut auch [[Plugin-Redaktion]] auf der hier automatisch vergebenen
+Redakteur*in/Abonnent*in-Rolle auf.
+
 ## 🛠 Einrichtung im Backend
 
 1. Nach Aktivierung des Plugins navigiere im WordPress-Backend zu **Einstellungen -> M365 SSO**.
