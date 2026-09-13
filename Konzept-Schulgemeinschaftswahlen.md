@@ -1,23 +1,24 @@
 # 🗳️ Konzept: Digitale Gremienwahlen für die gesamte Schulgemeinschaft
 
-> **Status:** Konzept / Diskussionsgrundlage, noch nicht umgesetzt.
+> **Status:** Konzept – ausgearbeitet und bereit zur Freigabe. **Noch nicht umgesetzt.**
 > Baut auf dem Elternschafts-Organisator (technische Doku im [Website-Wiki](https://steingymnasium.de/schulinterne-knowledgebase/), Login als Lehrkraft erforderlich) und dessen bewährter Versammlungs-/Wahl-Logik auf.
+> **Änderungshistorie:** 13.09.2026 Erstfassung · 13.09.2026 (2) erweitert um SchulGWahlO-Fristen, Datenschutz-Kapitel, geteilte Wahl-Engine, Offline-Stimmen, Klassensprecher*innen-Erfassung.
 
 ## 1. Ausgangslage
 
 Das bestehende `steingymnasium-elternschaft`-Plugin digitalisiert die Wahlen der **Elternvertretung** (Magic-Links, QR-Codes, digitale Stimmabgabe bei der Gesamtelternversammlung). Das Berliner Schulgesetz schreibt Wahlen aber nicht nur für die Elternschaft vor, sondern in vergleichbarer Form auch für die **Schülerschaft** und die **Lehrkräfte/pädagogischen Mitarbeiter*innen** (Gesamtkonferenz) – und für gemeinsame Gremien wie die Schulkonferenz und die Fachkonferenzen, in denen alle drei Gruppen zusammenwirken.
 
-**Ziel:** Alle drei Wahlbereiche digitalisieren und über eine zentrale, vom Sekretariat gepflegte Schnittstelle zusammenführen – ohne das bewährte, extern (magic-link-basiert) funktionierende Elternschaft-Plugin anzufassen.
+**Ziel:** Alle drei Wahlbereiche digitalisieren und über eine zentrale, vom Sekretariat gepflegte Schnittstelle zusammenführen – ohne das bewährte, extern (magic-link-basiert) funktionierende Elternschaft-Plugin strukturell anzufassen.
 
-## 2. Rechtliche Grundlage (Schulgesetz für Berlin – SchulG)
+## 2. Rechtliche Grundlage
 
-Recherchiert gegen den Gesetzestext auf [schulgesetz-berlin.de](https://www.schulgesetz-berlin.de/) (inoffizielle, aber vollständige Fassung des SchulG). Vor der Umsetzung unbedingt gegen die Amtliche Fassung ([gesetze.berlin.de](https://gesetze.berlin.de/)) sowie die untergesetzlichen Regelungen (siehe 2.4) gegenprüfen – Stand dieser Recherche: 13.09.2026.
+Recherchiert gegen den Gesetzestext (SchulG) auf [schulgesetz-berlin.de](https://www.schulgesetz-berlin.de/) sowie den **vollständigen Verordnungstext der SchulGWahlO** (vom Nutzer bereitgestellt, GVBl. Nr. 38/2024, in Kraft seit 01.01.2025 – siehe [[Verordnung über die Wahlen schulischer und überschulischer Gremien und Versammlungen nach dem Schulgesetz 2024]]). Vor der Umsetzung unbedingt gegen die Amtliche Fassung ([gesetze.berlin.de](https://gesetze.berlin.de/)) gegenprüfen – Stand dieser Recherche: 13.09.2026.
 
 ### 2.1 Die drei Teil-Gremien
 
 | Gremium | Paragraph | Zusammensetzung | Wahl/Bestimmung | Amtszeit |
 | --- | --- | --- | --- | --- |
-| **Gesamtelternvertretung** | § 90 SchulG | Elternsprecher*in jeder Klasse/Jahrgangsstufe (aus § 89-Elternversammlungen) | Elternversammlung je Klasse wählt Elternsprecher*in + Vertretung | 1 Schuljahr (§ 117 Abs. 1), sofern Amt nicht anders geregelt |
+| **Gesamtelternvertretung** | § 90 SchulG | Elternsprecher*in jeder Klasse/Jahrgangsstufe (aus § 89-Elternversammlungen) | Elternversammlung je Klasse wählt Elternsprecher*in + Vertretung | 1 Schuljahr (§ 117 Abs. 1 SchulG), sofern Amt nicht anders geregelt |
 | **Gesamtschülervertretung** | § 85 SchulG | Alle gewählten Klassen-/Jahrgangssprecher*innen + Schulsprecher*in + Stellvertretung | Klassen/Jahrgänge wählen ihre Sprecher*innen; Schülerschaft insgesamt wählt Schulsprecher*in (+ bis zu 3 Stellvertretungen) | 1 Schuljahr |
 | **Gesamtkonferenz** | § 79 SchulG | Alle Lehrkräfte + pädagogischen Mitarbeiter*innen der Schule | Kraft Amtes (kein Wahlgremium, alle sind automatisch Mitglied) | laufend |
 
@@ -25,45 +26,86 @@ Jedes der drei Gremien **wählt aus seiner Mitte** Vertreter*innen in die gemein
 
 | Gemeinsames Gremium | Rechtsgrundlage | Sitze je Gruppe |
 | --- | --- | --- |
-| **Schulkonferenz** | § 77 SchulG | 1 Schulleitung + 4 Lehrkräfte (von der Gesamtkonferenz gewählt) + 4 Schüler*innen (von der GSV gewählt) + 4 Eltern (von der GEV gewählt) + 1 externe Person (von den Mitgliedern gewählt) = **14 Mitglieder**. Wahl innerhalb von 2 Monaten nach Schuljahresbeginn, **Amtszeit 2 Jahre**. |
-| **Fachkonferenz** (je Fach/Fachbereich, Pflicht laut § 80) | § 82 SchulG | **Stimmberechtigt:** Fachbereichs-/Fachleitung (Vorsitz) + alle Lehrkräfte mit Lehrbefähigung/Unterricht im Fach + weiteres pädagogisches Personal des Fachs. **Beratend:** je **2 Schüler*innen** + **2 Erziehungsberechtigte**, von GSV bzw. GEV gewählt. |
+| **Schulkonferenz** | § 77 SchulG | 1 Schulleitung + 4 Lehrkräfte + 4 Schüler*innen + 4 Eltern + 1 externe Person = **14 Mitglieder**. Wahl innerhalb von 2 Monaten nach Schuljahresbeginn, **Amtszeit 2 Jahre**. |
+| **Fachkonferenz** (je Fach/Fachbereich, Pflicht laut § 80) | § 82 SchulG | **Stimmberechtigt:** Fachbereichs-/Fachleitung (Vorsitz, **zugewiesen, nicht gewählt** – siehe unten) + Lehrkräfte des Fachs. **Beratend:** je **2 Schüler*innen** + **2 Erziehungsberechtigte**. |
 | **Erweiterte Schulleitung** | § 79 Abs. 2 SchulG | Bis zu 4 von der Gesamtkonferenz gewählte Mitglieder |
-| Beratende Vertretung in der Gesamtkonferenz | § 79 Abs. 2 SchulG | Je 2 Vertreter*innen der Schüler- und der Elternvertretung |
 
-**Wichtiger Unterschied zur Fachkonferenz-Leitung:** Wer eine Fachkonferenz leitet (Fachbereichs-/Fachleitung), regelt § 80/§ 82 SchulG **nicht** über eine Wahl – das ist eine schulorganisatorische Funktionsstelle, die die Schulleitung besetzt (i. d. R. im Geschäftsverteilungsplan, teils mit Funktionszulage). Das passt genau zum gewünschten Ablauf: **Fachgruppenleitungen werden vom Sekretariat/der Schulleitung zugewiesen, nicht gewählt** – nur die beiden beratenden Schüler*innen- und Elternsitze je Fachkonferenz sind Wahlämter.
+**Fachleitung wird zugewiesen, nicht gewählt:** § 80/§ 82 SchulG regeln die Bestellung der Fachbereichs-/Fachleitung nicht als Wahl – schulorganisatorische Funktionsstelle, die die Schulleitung/das Sekretariat besetzt. Passt exakt zum gewünschten Ablauf: **Fachgruppenleitungen werden vom Sekretariat zugewiesen**, nur die je 2 beratenden Schüler*innen- und Elternsitze je Fachkonferenz sind Wahlämter.
 
-### 2.2 Allgemeine Wahlgrundsätze – § 117 SchulG
+### 2.2 SchulGWahlO – die Fristen im Detail
 
-Gilt für **alle** schulischen Wahlen gleichermaßen, ist also die gemeinsame technische Grundlage aller vier Plugins:
+Die Verordnung regelt das **Wahlverfahren einheitlich für alle drei Gruppen** – das ist die gemeinsame technische Grundlage aller vier Plugins. Wichtigste Fristen und Vorgaben:
 
-- **Geheime Wahl** ist der Grundsatz; offen nur, wenn alle anwesenden Wahlberechtigten zustimmen.
-- **„Briefwahl ist nicht zulässig"** (Abs. 1) – siehe Abschnitt 8 für die daraus folgende technische Konsequenz.
-- Amtszeit beginnt mit Annahme der Wahl, endet mit Neuwahl (oder Abwahl/Niederlegung/Austritt).
-- Für jedes Amt sind **Stellvertretungen** zu wählen (max. 2 je Sitz), in **getrennten Wahlgängen**.
-- Gewählt ist, wer die meisten Stimmen erhält; bei Gleichstand **Stichwahl**, danach **Los**.
-- Abwesende Kandidat*innen sind wählbar bei **schriftlicher oder elektronischer** Zustimmung – elektronische Kandidatur-Zustimmung ist also ausdrücklich vorgesehen (das bestehende Magic-Link-Verfahren der Elternschaft nutzt das bereits).
-- Ausgewogene Repräsentation der Geschlechter ist anzustreben (Landesgleichstellungsgesetz).
-- Details regelt die Senatsverwaltung per Rechtsverordnung (→ 2.4).
+| Regelung | Frist/Vorgabe | Fundstelle |
+| --- | --- | --- |
+| Wahltermin bekanntgeben | **spätestens 7 Tage vor der Wahl** | § 3 Abs. 2 SchulGWahlO |
+| Schul-Wahlen generell durchführen | **sollen innerhalb von 6 Wochen** nach Unterrichtsbeginn im neuen Schuljahr (OSZ/berufl. Schulen: ab 1. September) | § 9 SchulGWahlO |
+| Wahltermin spätestens festsetzen | wenn nicht selbst festgelegt: **Schulleitung setzt Termin, spätestens 6 Wochen** nach Schuljahresbeginn | § 3 Abs. 1 SchulGWahlO |
+| Schulkonferenz-Mitglieder wählen | **innerhalb 2 Monate** nach Schuljahresbeginn | § 77 SchulG |
+| Nachfolgerwahl-Funktion endet spätestens | **2 Monate** nach Unterrichtsbeginn im neuen Schuljahr | § 8 Abs. 3 SchulGWahlO |
+| Wahlunterlagen (Stimmzettel) aufbewahren | bis Ablauf der **Einspruchsfrist** (Länge selbst noch zu klären, siehe 6.4) | § 7 SchulGWahlO |
+| Wahl-Niederschriften (Protokolle) aufbewahren | **1 Jahr** (an Schulen) | § 7 SchulGWahlO |
+| Quorum (gültige Wahl) | **≥ ⅓ der Wahlberechtigten** (nach Stimmberechtigungen, nicht Kopfzahl); bei Wiederholung nach erneuter Einladung reicht **⅕** | § 2 Abs. 2 SchulGWahlO – **gilt nicht für Elternversammlungen** (Abs. 3) |
+| Abwahl Schulsprecher*in | Neukandidatur durch **⅕ der Schülerschaft**, gewählt mit **≥ 50 % aller Schüler*innenstimmen** | § 8 Abs. 2 SchulGWahlO |
 
-### 2.3 Was **nicht** gesetzlich vorgeschrieben ist
+### 2.3 Wahlleitung – explizit vorgeschrieben (§ 4 SchulGWahlO)
 
-Ein schulübergreifender Beirat wie der vom Nutzer als Beispiel genannte **„Beirat für Nachhaltigkeit"**, der Mitglieder aus allen drei Gruppen gemeinsam wählt, findet sich **nicht** als eigenes Gremium im SchulG. Rechtliche Anknüpfungspunkte sind lediglich die generischen Ausschuss-Öffnungsklauseln:
+Eine der wichtigsten technischen Konsequenzen der Recherche: **jede Wahl braucht eine Wahlleitung**, und diese unterliegt strikten Regeln, die das System aktiv durchsetzen muss:
 
-- § 79 Abs. 4: „Die Gesamtkonferenz kann Ausschüsse bilden…"
-- § 85: Die GSV kann Ausschüsse bilden
-- § 90: Die GEV kann Ausschüsse bilden
+- Wahlleitung ist **weder Kandidat*in noch Mitglied** des wählenden Gremiums/der Versammlung (§ 4 Abs. 1) – eine neutrale, außenstehende Person.
+- Wird von den Wahlberechtigten **in offener Abstimmung gewählt**, durchgeführt von der Person/Stelle, die den Wahltermin bekanntgegeben hat (§ 4 Abs. 2). Kommt dabei keine Wahlleitung zustande, übernimmt die Schulleitung oder eine beauftragte Lehrkraft. Bei Grundschul-Wahlen der Schüler*innen soll eine Lehrkraft unterstützen.
+- Aufgaben (§ 4 Abs. 3): Wahlvorschläge entgegennehmen, passive Wahlberechtigung prüfen, Kandidatur-/Amtsannahme-Bereitschaft klären, Vorschläge bekanntmachen + Aussprache ermöglichen, geheim/offen abfragen, Stimmzettel verteilen/einsammeln/auszählen bzw. bei offener Wahl zählen.
+- Darf **Helfer*innen** heranziehen (§ 4 Abs. 4) – dürfen selbst nicht im jeweiligen Wahlgang kandidieren.
 
-Ein **gemeinsamer, gruppenübergreifender** Beirat ist also eine **schulautonome Selbstorganisation** in Analogie zur Schulkonferenz-Logik (proportionale Beteiligung aller drei Gruppen), kein Pflichtgremium. Das Konzept muss diesen Unterschied technisch abbilden: „Pflichtgremium nach SchulG" vs. „freiwilliges Gremium der Schule" – rechtlich unproblematisch, aber wichtig für die Kommunikation nach außen (kein falscher Anschein einer gesetzlichen Legitimation).
+**Konsequenz fürs Datenmodell:** Jede digitale Wahl braucht ein Feld „Wahlleitung" (Person, die die Wahl anlegt/verwaltet) **plus eine technische Prüfung**, dass diese Person nicht gleichzeitig als Kandidat*in in derselben Wahl geführt wird. Für die Schülerschaft passt hier eine **Ombudslehrkraft** (siehe 5.4) als typische Wahlleitung; für die Lehrerschaft eine schulfremde oder zumindest nicht-kandidierende Person.
 
-### 2.4 Noch zu prüfende Feinregelungen
+### 2.4 Stimmzettel & Wahlprotokoll – exakte Pflichtangaben (§§ 5 f. SchulGWahlO)
 
-- **SchulGWahlO** („Verordnung über die Wahlen schulischer und überschulischer Gremien", [PDF bei berlin.de](https://www.berlin.de/sen/bildung/schule/rechtsvorschriften/schulgwahlo.pdf)) – regelt Wahlvorschläge, Fristen, Wahlleitung und Nachwahl-Verfahren im Detail. Das abgerufene PDF ließ sich automatisiert nicht sauber auswerten (Kodierungsproblem) – **vor der Umsetzung von Hand nachlesen**, insbesondere zu Fristen und Wahlleitungs-Rollen.
-- **Handreichung für Wahlen in schulischen und überschulischen Gremien** (SenBJF, PDF ebenfalls bei berlin.de) – Praxisleitfaden, könnte konkrete Hinweise zur Zulässigkeit digitaler Stimmabgabe enthalten.
-- **§ 19 SchuldatenV** (Verordnung über die Verarbeitung personenbezogener Daten im Schulwesen) regelt eigens die Datenverarbeitung zu Eltern-/Schülervertretung – vor Umsetzung gegenprüfen, welche Daten das neue Schulgemeinschafts-Plugin verarbeiten darf.
+Direkt relevant für Ballot-UI und Protokoll-Export in allen vier Plugins:
 
-## 3. Zielgruppen & Authentifizierung
+- **Stimmzettel:** einheitlich je Wahlgang; höchstens so viele Namen wie zu besetzende Sitze, oder „Enthaltung"; stehen **nicht mehr Kandidat*innen als Sitze** zur Wahl, muss der Stimmzettel je Kandidat*in „Ja/Nein/Enthaltung" abfragen (nicht Namen ankreuzen) – **das bildet exakt ab, wozu `ep_candidates.paper_yes/paper_no/paper_abstain` im Elternschaft-Plugin bereits da ist.**
+- **Wahl-Niederschrift muss enthalten** (§ 6 Abs. 3, 8 Pflichtangaben): Ort/Zeit · Namen der **anwesenden** Wahlberechtigten · Anzahl Wahlberechtigte · Anzahl verteilter Stimmzettel · gültige Stimmen je Kandidat*in · Anzahl ungültiger Stimmen · Anzahl Enthaltungen · Reihenfolge der Stellvertretungen. **Zu prüfen:** ob der bestehende Protokoll-Export der Elternschaft (`ep_election_protocol_view`) alle 8 Punkte abdeckt – als Vorlage für die neuen Plugins 1:1 übernehmen, sonst dort nachbessern.
 
-Der entscheidende technische Unterschied zwischen den drei Gruppen, den der Nutzer richtig erkannt hat:
+### 2.5 Was **nicht** gesetzlich vorgeschrieben ist
+
+Ein schulübergreifender Beirat wie der vom Nutzer genannte **„Beirat für Nachhaltigkeit"** findet sich **nicht** als eigenes Gremium im SchulG – rechtliche Anknüpfungspunkte sind nur die generischen Ausschuss-Öffnungsklauseln (§ 79 Abs. 4, § 85, § 90 SchulG: jede Gruppe kann für sich Ausschüsse bilden). Ein **gemeinsamer, gruppenübergreifender** Beirat ist **schulautonome Selbstorganisation**, kein Pflichtgremium – die Sitzverteilung legt laut Nutzer-Entscheidung das Sekretariat manuell fest (siehe 5.5). Wichtig für die Kommunikation: kein falscher Anschein einer gesetzlichen Legitimation.
+
+## 3. Datenschutz
+
+### 3.1 Rechtsgrundlage der Datenverarbeitung
+
+- **§ 64 SchulG** erlaubt Schulen die Verarbeitung personenbezogener Daten von Schüler*innen und Erziehungsberechtigten, soweit das zur Erfüllung der ihnen gesetzlich zugewiesenen Aufgaben erforderlich ist – Wahlen nach SchulG sind eine solche Aufgabe. Das entspricht DSGVO **Art. 6 Abs. 1 lit. c/e** (rechtliche Verpflichtung/öffentliche Aufgabe), nicht einer Einwilligung – Wahlteilnahme braucht also **kein** gesondertes Opt-in.
+- **§ 12 Abs. 4 SchulGWahlO** stellt für die Wählerliste explizit klar: „Die Verarbeitung von Daten nach Absatz 1 ist zur Erfüllung der schulgesetzlichen Aufgaben im Sinne des § 64 Absatz 1 Satz 1 des Schulgesetzes zulässig." – eine direkte, spezialgesetzliche Rechtsgrundlage für genau diesen Anwendungsfall.
+- **§ 64 SchulG** schränkt zusätzlich ein: Verarbeitung grundsätzlich nur auf schulisch kontrollierten Geräten/Systemen, nicht auf privaten Endgeräten der Datenverarbeiter – erfüllt, da die Website auf der schulisch verantworteten Infrastruktur läuft.
+- **§ 19 SchuldatenV:** Kontaktdaten gewählter Vertreter*innen (Name, Telefon, E-Mail) dürfen an die jeweils relevanten Gremienmitglieder weitergegeben werden, Verarbeitung durch gewählte Vertreter*innen nur soweit für die Gremienarbeit erforderlich. **Harte Löschregel: Daten dürfen grundsätzlich nur für die Dauer der Amtszeit verarbeitet werden und sind bei Amtsende zu löschen.**
+
+### 3.2 Besondere Kategorien (Art. 9 DSGVO)
+
+Eine Wahlentscheidung könnte man als meinungsoffenbarend lesen – Art. 9 DSGVO erfasst aber ausdrücklich „politische Meinungen" im Sinne der Parteipolitik, nicht schulische Gremienwahlen. Nach herrschender Auslegung fällt eine Stimme für ein Schulgremium **nicht** unter Art. 9. Trotzdem sinnvoll, das Design so zu wählen, dass es unabhängig von dieser Einordnung sauber bleibt (siehe 3.3).
+
+### 3.3 Wahlgeheimnis technisch umsetzen: Trennung von Wähleridentität und Stimme
+
+Der etablierte Maßstab für elektronische geheime Wahlen ist die **technische Trennung von Wählerverzeichnis und Stimmabgabe** – nachvollziehbar sein darf nur, *dass* jemand gewählt hat, nicht *was*. **Das bestehende `ep_votes`-Schema der Elternschaft verknüpft `attendee_id` direkt mit `candidate_id`** – in der Datenbank ist die Verbindung also technisch (nicht nur organisatorisch/vertrauensbasiert) rekonstruierbar.
+
+**Empfehlung für die neue, geteilte Wahl-Engine (5.2):** zweiphasiges Modell —
+1. Beim Stimmabgeben wird zunächst nur geprüft/vermerkt, *dass* die anwesende Person ihre Stimme(n) für diesen Wahlgang bereits abgegeben hat (verhindert Doppelabstimmung).
+2. Die eigentliche Stimme wird **ohne Rückverweis auf die Person** gespeichert (z. B. in derselben Transaktion, aber ohne `attendee_id`-Fremdschlüssel in der Stimmen-Tabelle selbst).
+
+Für das bestehende Elternschaft-Plugin **keine rückwirkende Pflichtänderung** (läuft seit Monaten produktiv, nicht ohne Not anfassen) – aber als spätere Verbesserungsoption festgehalten.
+
+### 3.4 Weitere Datenschutz-Prinzipien (DSGVO Art. 5/25/32)
+
+- **Datenminimierung:** nur die für Wahl/Gremienarbeit nötigen Felder erheben (Name, ggf. Kontakt für die Amtszeit) – kein Grund, mehr zu speichern als das Elternschaft-Plugin heute schon vorführt.
+- **Speicherbegrenzung:** Löschroutine für Kandidat*innen-/Mandats-Kontaktdaten nach Amtsende (§ 19 SchuldatenV, siehe 3.1), Wahl-Niederschriften 1 Jahr (§ 7 SchulGWahlO), Stimmzettel bis Einspruchsfrist-Ablauf.
+- **Datenschutz durch Technikgestaltung (Art. 25):** Wahlgeheimnis-Trennung (3.3), keine IP-Adressen-Protokollierung im Wahlkontext über das für Missbrauchsschutz nötige Maß hinaus (Vorbild: sowohl Elternschaft als auch das Feedback-Plugin nutzen bereits gesalzene Hashes statt Klartext-IPs, Doku dazu im [Website-Wiki](https://steingymnasium.de/schulinterne-knowledgebase/)).
+- **Sicherheit der Verarbeitung (Art. 32):** dieselben Standards wie bei den bestehenden Plugins – Nonce-Schutz, serverseitige Validierung, keine Klartext-Token in Log-Dateien.
+
+### 3.5 Offene datenschutzrechtliche Fragen
+
+- Genaue Länge der **Einspruchsfrist** für Wahlanfechtungen (SchulGWahlO nennt sie, definiert die Dauer aber nicht explizit an dieser Stelle) – vor Umsetzung der Löschroutine klären, ggf. bei der Schulaufsicht/im Verwaltungsverfahrensrecht nachschlagen.
+- Rückversicherung der digitalen Umsetzung insgesamt mit der/dem schulischen Datenschutzbeauftragten vor Rollout (formale Prüfung, keine reine Rechtsfrage mehr).
+
+## 4. Zielgruppen & Authentifizierung
 
 | Gruppe | Hat WordPress-Account? | Bisheriger Zugang |
 | --- | --- | --- |
@@ -71,42 +113,53 @@ Der entscheidende technische Unterschied zwischen den drei Gruppen, den der Nutz
 | **Schüler*innen** | Ja (Rolle `subscriber`, via M365-SSO) | Login, ebenfalls für den Vertretungsplan |
 | **Eltern** | **Nein** – bewusst account-los | Magic-Link + QR-Code (Elternschaft-Plugin) |
 
-→ **Schüler- und Lehrerschaft-Plugin** können auf echtem WordPress-Login aufsetzen (`is_user_logged_in()`, Rollen-Check) – deutlich einfacher als das Magic-Link-Verfahren. **Elternschaft bleibt beim Magic-Link/QR-Ansatz**, da sich daran nichts ändert.
+Wichtig nach der Nutzer-Vorgabe: **alle drei Gruppen checken per QR-Code ein**, auch Schüler-/Lehrerschaft trotz vorhandenem Login. Login identifiziert die Person, das QR-Check-in bestätigt die **physische Anwesenheit** in der laufenden Versammlung – genau das trägt die „digitale Präsenzwahl, keine Briefwahl"-Argumentation (§ 2 Abs. 1 SchulGWahlO: „Wahlberechtigte können ihr aktives Wahlrecht nur persönlich ausüben").
 
-## 4. Architektur: vier Plugins
+## 5. Architektur: vier Plugins + eine geteilte Wahl-Engine
 
 ```
-steingymnasium-elternschaft        (bestehend, unverändert)
-steingymnasium-schuelerschaft      (neu)
-steingymnasium-lehrerschaft        (neu)
+steingymnasium-elternschaft        (bestehend, strukturell unverändert)
+steingymnasium-schuelerschaft      (neu, nutzt die geteilte Engine)
+steingymnasium-lehrerschaft        (neu, nutzt die geteilte Engine)
 steingymnasium-schulgemeinschaft   (neu, zentrale Schnittstelle)
 ```
 
-### 4.1 `steingymnasium-schulgemeinschaft` – die zentrale Schnittstelle
+### 5.1 `steingymnasium-schulgemeinschaft` – die zentrale Schnittstelle
 
-Vom **Sekretariat** gepflegt (eigene Capability, kein `manage_options` nötig – siehe 9). Verantwortlich für alles, was **gruppenübergreifend** ist:
+Vom **Sekretariat** gepflegt (eigene Capability `sgg_manage`, kein `manage_options` nötig – gleiches Prinzip wie die `edit_theme_options`-Vergabe an Redaktions-Betreuer*innen).
 
-- **Fächer-Verwaltung:** Anlegen/Pflegen der Fächer/Fachbereiche der Schule.
-- **Fachgruppenleitungen:** Zuweisung einer Lehrkraft (aus den per SSO vorhandenen Accounts) zu einem Fach – **Zuweisung, keine Wahl** (siehe 2.1).
-- **Gremien-Register:** zentrale Liste aller Gremien (Pflichtgremien nach SchulG + freiwillige Beiräte), mit klarer Kennzeichnung, welche Gruppen wie viele Sitze stellen.
-- **Besetzungs-Übersicht:** wer sitzt aktuell in welchem Gremium, mit Amtszeit – gespeist aus den drei Gruppen-Plugins (siehe 4.2).
-- **Schulkonferenz** und **Fachkonferenzen** als Gremien mit den in 2.1 festgelegten Sitzzahlen je Gruppe.
-- **Freiwillige, gruppenübergreifende Beiräte** (z. B. „Beirat für Nachhaltigkeit"): Sekretariat legt das Gremium mit einer Sitzverteilung an (z. B. 2 Eltern, 2 Schüler*innen, 2 Lehrkräfte), jede Gruppe füllt ihre Sitze über ihre eigene Wahl.
+- **Fächer-Verwaltung:** Anlegen/Pflegen der Fächer/Fachbereiche.
+- **Fachgruppenleitungen:** Zuweisung einer Lehrkraft (aus per SSO vorhandenen Accounts) zu einem Fach – Zuweisung, keine Wahl.
+- **Gremien-Register:** zentrale Liste aller Gremien (Pflichtgremien nach SchulG + freiwillige Beiräte), inkl. Kennzeichnung „gesetzlich" vs. „schulautonom" (2.5).
+- **Besetzungs-Übersicht:** wer sitzt aktuell in welchem Gremium, mit Amtszeit – gespeist aus den drei Gruppen-Plugins.
+- **Freiwillige, gruppenübergreifende Beiräte:** Sekretariat legt Gremium **und Sitzverteilung je Gruppe manuell** an (Nutzer-Entscheidung: kein automatischer Verteilungsschlüssel, sondern direkt vom Sekretariat vorgegeben, z. B. „2 Eltern, 2 Schüler*innen, 2 Lehrkräfte" beim Nachhaltigkeitsbeirat).
+- **Manuelle Bestandspflege:** Ämter, Mandate und Legislaturperioden lassen sich **jederzeit direkt eintragen** (nicht nur über eine digitale Wahl) – für die Übergangsphase beim Rollout (bestehende Elternschaft-Ämter mit laufender Amtszeit übernehmen) ebenso wie für alle künftigen Sonderfälle. Genau das bewährte Muster des Elternschaft-Plugins (`ep_mandates` direkt beschreibbar), auf alle vier Plugins verallgemeinert.
 
-### 4.2 Integrations-Prinzip: Gremien zentral, Wahlmechanik lokal
+### 5.2 Geteilte Wahl-Engine (neu, zentraler Baustein dieser Überarbeitung)
 
-Das bestehende Elternschaft-Plugin hat bereits eine **ausgereifte, getestete Wahl-Engine** (`ep_elections`, `ep_election_offices`, `ep_candidates`, `ep_votes`, `ep_mandates`). Diese komplett zu ersetzen wäre unnötig riskant. Stattdessen:
+Der Nutzer hat präzisiert: Schüler-, Lehrer- und (perspektivisch) Elternschaft sollen **dieselbe Logik** für Versammlungsverwaltung/Einladungen, QR-Check-in, Kandidatensammlung und Stimmabgabe nutzen – nicht nur dieselben Gremien-Stammdaten. Gleichzeitig soll das bestehende Elternschaft-Plugin **strukturell unangetastet** bleiben.
 
-- Jedes Gruppen-Plugin (Elternschaft bestehend, Schüler-/Lehrerschaft neu) behält **seine eigene** Wahl-Logik, Datenbanktabellen und Benutzerführung – zugeschnitten auf die jeweilige Authentifizierung.
-- `steingymnasium-schulgemeinschaft` ist die **einzige Quelle** für „welche Gremien/Sitze/Fächer gibt es". Gruppen-Plugins fragen das per Hook ab, statt es doppelt zu pflegen.
-- Nach einer abgeschlossenen Wahl **meldet** das Gruppen-Plugin das Ergebnis (Person + Sitz + Amtszeit) an die zentrale Besetzungs-Übersicht – über einen einzigen, klar definierten Integrationspunkt, nicht über gemeinsame Datenbanktabellen.
+**Auflösung:** Eine gemeinsame, eigenständige **Wahl-Engine-Bibliothek** (`steingymnasium-versammlungen-core`, technisch ein eigenständiges „Utility"-Plugin ohne eigenes Frontend) implementiert das komplette, aus der Elternschaft bekannte und jetzt SchulGWahlO-konform geschärfte Muster:
+
+- Versammlung/Konferenz anlegen, Tagesordnung, Einladungsversand
+- **QR-Code-Check-in + PIN** (für Eltern wie bisher magic-link-basiert; für Schüler-/Lehrerschaft zusätzlich an den bestehenden Login gekoppelt)
+- **Online-Kandidatensammlung** über einen Kandidatur-Link/QR-Code (wie bisher bei Elternschaft)
+- Digitale Stimmabgabe nach dem in 3.3 beschriebenen, Wahlgeheimnis-wahrenden Muster
+- **Offline-/Papierstimmen-Nacherfassung** durch die Wahlleitung – verallgemeinert aus `ep_candidates.paper_yes/paper_no/paper_abstain`: nicht nur Ja/Nein/Enthaltung bei Einzelkandidaturen, sondern auch **eine oder mehrere Papier-Stimmen je Kandidat*in bei Mehrfachwahlen** nachtragbar (Erweiterung ggü. dem heutigen Elternschaft-Stand)
+- **Wahlleitungs-Rolle je Wahl** mit der in 2.3 beschriebenen Prüfung (nicht Kandidat*in/Mitglied)
+- Wahlprotokoll-Export nach dem in 2.4 genannten 8-Punkte-Schema
+- Quorum-Prüfung (§ 2 Abs. 2 SchulGWahlO) inkl. Wiederholungs-Modus mit gesenktem Quorum
+
+`steingymnasium-schuelerschaft` und `steingymnasium-lehrerschaft` **binden diese Engine ein** (Composer-Abhängigkeit oder als aktivierungspflichtiges Utility-Plugin). `steingymnasium-elternschaft` bleibt **wie es ist** – kein Zwang zur Migration. Eine spätere, risikoarme Migration der Elternschaft auf dieselbe Engine bleibt eine Option, ist aber nicht Teil dieses Rollouts.
+
+### 5.3 Integrations-Prinzip: Gremien zentral, Ergebnis-Meldung per Hook
 
 ```php
 // Schulgemeinschaft-Plugin stellt bereit (von allen 3 Gruppen-Plugins lesbar):
 sgg_get_gremien( $gruppe = 'eltern' );      // Gremien mit offenen Sitzen für diese Gruppe
 sgg_get_faecher();                          // Fächer inkl. zugewiesener Fachleitung
 
-// Gruppen-Plugin meldet nach Wahlabschluss zurück:
+// Gruppen-Plugin meldet nach Wahlabschluss (digital oder manuell erfasst):
 do_action( 'sgg_mandat_melden', [
     'gremium_id'  => 42,                    // Sitz in der Fachkonferenz Mathematik
     'gruppe'      => 'schueler',
@@ -116,62 +169,53 @@ do_action( 'sgg_mandat_melden', [
 ] );
 ```
 
-So bleibt Elternschaft **strukturell unverändert** – es kommt nur ein neuer, optionaler Hook-Aufruf am Ende einer abgeschlossenen Wahl hinzu, der (falls `steingymnasium-schulgemeinschaft` aktiv ist) das Ergebnis zentral meldet. Ist das Plugin nicht aktiv, läuft Elternschaft exakt wie heute weiter.
+Elternschaft bekommt **einen** neuen, optionalen Hook-Aufruf am Ende einer abgeschlossenen Wahl – ist `steingymnasium-schulgemeinschaft` nicht aktiv, läuft Elternschaft exakt wie heute weiter.
 
-### 4.3 `steingymnasium-schuelerschaft` (neu)
+### 5.4 `steingymnasium-schuelerschaft` (neu)
 
-- Login-basiert (bestehender WP-Account), keine Magic-Links nötig.
-- Klassen-/Jahrgangssprecher*innen-Wahl je Klasse (§ 85).
-- Schulsprecher*in-Wahl durch die gesamte Schülerschaft.
+- Login-basiert + QR-Check-in (4).
+- **Schulsprecher*in-Wahl** durch die gesamte Schülerschaft, über die geteilte Engine (5.2).
+- **Klassen-/Jahrgangssprecher*innen werden nicht digital gewählt**, sondern klassenintern auf klassischem Weg bestimmt (Nutzer-Vorgabe). Das Plugin bildet dafür eine **Erfassungsseite**: berechtigt sind die amtierende Schulsprecher*in sowie eigens benannte **Ombudslehrkräfte** (neue, gezielt vergebene Capability, analog zum Betreuer*innen-Muster des Redaktions-Plugins, Doku im [Website-Wiki](https://steingymnasium.de/schulinterne-knowledgebase/)). Dort lässt sich je Klasse die gewählte Person aus einer **vorselektierten Liste der Schüler*innen dieser Klasse** eintragen – die Klassen-Zuordnung soll aus den M365-SSO-synchronisierten Nutzerdaten kommen (`position`-Meta, siehe die SSO-Doku im Website-Wiki). **Offene Frage (6.1):** ob dieses Feld tatsächlich die volle Klasse inkl. Buchstabe (z. B. „10a") liefert oder nur die Jahrgangsstufe – vor dem Bau an echten Syncdaten verifizieren.
 - Meldet gewählte Vertreter*innen für Fachkonferenz-Beiratssitze und Schulkonferenz an `schulgemeinschaft`.
-- Wieder verwendbar: dieselbe Versammlungs-/Check-in-/Digitalwahl-Logik wie Elternschaft (siehe 8), nur eben mit Login statt Magic-Link als Identitätsnachweis.
 
-### 4.4 `steingymnasium-lehrerschaft` (neu)
+### 5.5 `steingymnasium-lehrerschaft` (neu)
 
-- Login-basiert, Zielgruppe = alle Konten mit Redakteur*in-Rolle (= Lehrkräfte/pädagogisches Personal – dieselbe Rollen-Logik, die auch das Redaktions-Plugin für seine Betreuer*innen nutzt, Doku dazu im [Website-Wiki](https://steingymnasium.de/schulinterne-knowledgebase/)).
+- Login-basiert + QR-Check-in, Zielgruppe = alle Konten mit Redakteur*in-Rolle.
 - Gesamtkonferenz-Wahlen: Vertretung für Schulkonferenz, erweiterte Schulleitung, Bezirksausschüsse.
-- Meldet Ergebnisse ebenso an `schulgemeinschaft`.
+- Meldet Ergebnisse an `schulgemeinschaft`.
 
-## 5. Fachkonferenzen im Detail (Kernstück des Nutzer-Wunsches)
+## 6. Fachkonferenzen im Detail
 
 1. Sekretariat legt im Schulgemeinschafts-Plugin ein Fach an (z. B. „Mathematik") und weist eine Lehrkraft als Fachleitung zu.
-2. Damit entsteht automatisch ein Gremium „Fachkonferenz Mathematik" mit 2 reservierten Sitzen für die Schülerschaft und 2 für die Elternschaft (§ 82 SchulG).
-3. Diese vier Sitze erscheinen in den jeweiligen Gruppen-Pluginen als offene Wahlämter – die Schülerschaft wählt ihre 2 Sitze über `steingymnasium-schuelerschaft`, die Elternschaft ihre 2 über das bestehende `steingymnasium-elternschaft` (dort als neue, zusätzliche „Ämter"-Kategorie, analog zu den bestehenden GEV-Ämtern).
+2. Automatisch entsteht ein Gremium „Fachkonferenz Mathematik" mit 2 reservierten Sitzen für die Schülerschaft und 2 für die Elternschaft (§ 82 SchulG).
+3. Diese vier Sitze erscheinen als offene Wahlämter in den jeweiligen Gruppen-Pluginen – Schülerschaft über `steingymnasium-schuelerschaft`, Elternschaft über das bestehende `steingymnasium-elternschaft` (dort als zusätzliche „Ämter"-Kategorie, analog zu den bestehenden GEV-Ämtern).
 4. Die gewählten Personen erscheinen zentral in der Fachkonferenz-Übersicht des Schulgemeinschafts-Plugins.
 
-## 6. Wahlmechanik: digitale Stimmabgabe und das Briefwahl-Verbot
-
-§ 117 Abs. 1 SchulG verbietet **Briefwahl**, nicht ausdrücklich jede Form elektronischer Stimmabgabe. Das bestehende Elternschaft-Plugin löst das bereits so, dass es rechtlich sauber bleibt, und dieses Muster sollte für Schüler- und Lehrerschaft **identisch übernommen** werden:
-
-- Stimmabgabe ist **kein offenes Zeitfenster** (das wäre faktisch Briefwahl), sondern nur **während einer aktiv laufenden, einberufenen Versammlung/Konferenz** möglich.
-- Teilnehmende müssen sich zunächst **einchecken** (Präsenznachweis – bei Eltern per Saal-QR-Code+PIN, bei Schüler-/Lehrerschaft könnte das analog über den Login + einen im Raum gezeigten Session-Code laufen).
-- Erst nach dem Check-in erscheint der Wahlzettel, auf demselben Gerät, in derselben Sitzung.
-- Das ist inhaltlich eine digitale Präsenzwahl, keine Briefwahl – dieselbe Argumentation, die für Elternschaft bereits gilt, überträgt sich unverändert auf Schüler- und Lehrerschaft.
-
-**Zu klären vor dem Bau:** ob die Schulleitung/das Sekretariat diese Auslegung für alle drei Gremien mitträgt, und ob ggf. die Schulaufsicht einzubinden ist – siehe SchulGWahlO (2.4).
-
-## 7. Rollen & Rechte im Schulgemeinschafts-Plugin
-
-Analog zum bereits etablierten Muster des Redaktions-Plugins (Doku im [Website-Wiki](https://steingymnasium.de/schulinterne-knowledgebase/)):
+## 7. Rollen & Rechte
 
 | Aufgabe | Capability |
 | --- | --- |
-| Fächer anlegen/pflegen, Fachleitungen zuweisen, Gremien anlegen | Eigene, gezielt vergebene Capability (`sgg_manage`) – **Sekretariat**, ohne dass diese Accounts Administrator*in werden müssen (gleiches Prinzip wie die `edit_theme_options`-Vergabe für Redaktions-Betreuer*innen) |
-| Besetzungsübersicht einsehen | Alle mit `edit_posts` (jede Lehrkraft, jede*r Redaktions-Schüler*in) – rein lesend |
-| Wahlergebnisse melden | Nur die jeweiligen Gruppen-Plugins selbst (interner Hook, keine manuelle Nutzeroberfläche nötig) |
+| Fächer/Fachleitungen/Gremien pflegen | `sgg_manage` – **Sekretariat**, keine Admin-Rechte nötig |
+| Klassensprecher*innen eintragen | `sgg_ombudslehrkraft` bzw. Schulsprecher*in-Account |
+| Besetzungsübersicht einsehen | Alle mit `edit_posts` – rein lesend |
+| Wahl anlegen/leiten | Beliebige berechtigte Person je Gruppe, mit Wahlleitungs-Prüfung (2.3) |
+| Wahlergebnisse melden | Nur die jeweiligen Gruppen-Plugins selbst (interner Hook) |
 
-## 8. Offene Fragen
+## 8. Verbleibende offene Fragen
 
-1. **SchulGWahlO im Detail lesen** (2.4) – insbesondere Fristen und ob eine Wahlleitungs-Rolle explizit vorgeschrieben ist.
-2. Rechtliche Rückversicherung der „digitale Präsenzwahl ≠ Briefwahl"-Auslegung, ggf. mit Schulleitung/Schulaufsicht.
-3. Wie werden **Klassen-/Jahrgangssprecher*innen-Wahlen** (Vorstufe zur GSV, on Klassenebene) technisch abgebildet – braucht vermutlich eine eigene, einfache Abstimmung innerhalb der Klasse, nicht nur auf Schulebene.
-4. Übergangsphase: Wie werden bereits laufende Mandate (aktuelle Elternschaft-Ämter) beim Rollout mit übernommen, ohne bestehende Amtszeiten zu kappen?
-5. Genaue Sitzverteilung für freiwillige, gruppenübergreifende Beiräte (z. B. Nachhaltigkeit) – Schulkonferenz-Beschluss nötig, da schulautonom (siehe 2.3)?
+1. **M365-Sync-Granularität** (5.4): liefert `position` wirklich Klasse+Buchstabe oder nur Jahrgangsstufe? Vor Bau der Klassensprecher*innen-Erfassung mit echten Testdaten verifizieren.
+2. **Einspruchsfrist-Länge** für die Aufbewahrung der Stimmzettel (3.5) – noch nicht gefunden, ggf. bei der Schulaufsicht erfragen.
+3. Formale Rückversicherung der digitalen Präsenzwahl-Auslegung und der technischen Wahlgeheimnis-Trennung (3.3) mit Schulleitung/Datenschutzbeauftragter vor Rollout.
+4. Wie die geteilte Wahl-Engine technisch eingebunden wird – eigenständiges Utility-Plugin (Composer-artige Abhängigkeit über PUC) vs. Code-Duplikation mit strikt synchron gehaltenen Versionen. Tendenz: eigenständiges Plugin, siehe 5.2.
 
 ## 9. Vorschlag für die Umsetzungsreihenfolge
 
-1. `steingymnasium-schulgemeinschaft`: Fächer- und Gremien-Verwaltung fürs Sekretariat (ohne Wahlmechanik) – schafft die Datenbasis.
-2. Elternschaft-Plugin um den einen Melde-Hook (4.2) erweitern, bestehende Ämter/Mandate rückwirkend ins zentrale Register spiegeln.
-3. `steingymnasium-schuelerschaft` (Login-basiert, dadurch technisch einfacher als Elternschaft) – guter erster Baustein, um die geteilte Versammlungs-/Check-in-Logik als wiederverwendbare Grundlage zu etablieren.
-4. `steingymnasium-lehrerschaft` nach demselben Muster.
-5. Fachkonferenz- und Schulkonferenz-Sitze als gremienübergreifendes Feature, sobald alle drei Gruppen-Plugins stehen.
+1. `steingymnasium-schulgemeinschaft`: Fächer- und Gremien-Verwaltung fürs Sekretariat (ohne Wahlmechanik) – schafft die Datenbasis, inkl. manueller Mandats-Eintragung für die Übergangsphase.
+2. `steingymnasium-versammlungen-core`: die geteilte Wahl-Engine (Versammlung, QR-Check-in, Kandidatur, Stimmabgabe inkl. Wahlgeheimnis-Trennung, Papierstimmen-Nacherfassung, Wahlleitungs-Prüfung, Protokoll-Export nach § 6 Abs. 3 SchulGWahlO).
+3. Elternschaft-Plugin um den einen Melde-Hook (5.3) erweitern, bestehende Ämter/Mandate rückwirkend ins zentrale Register spiegeln.
+4. `steingymnasium-schuelerschaft` auf Basis der Engine – inkl. Klassensprecher*innen-Erfassungsseite.
+5. `steingymnasium-lehrerschaft` nach demselben Muster.
+6. Fachkonferenz- und Schulkonferenz-Sitze als gremienübergreifendes Feature, sobald alle drei Gruppen-Plugins stehen.
+
+---
+> ✅ Konzept ist inhaltlich vollständig für den Start der Umsetzung. Wartet auf Freigabe.
