@@ -79,8 +79,11 @@ Vom Sekretariat gepflegte zentrale Registry. Capability `sgg_manage`
 
 **Tabellen** (`wp_sgg_*`):
 - `sgg_faecher` — Fächer + `fachleitung_user_id` (Zuweisung, keine Wahl).
-- `sgg_gremien` — Register aller Gremien. `typ` ∈ `fachkonferenz|pflicht|autonom`,
-  `gesetzlich` (Flag für die Kommunikation, siehe Konzept 2.5), `sitzverteilung`
+- `sgg_gremien` — Register aller Gremien. `typ` ∈
+  `fachkonferenz|pflicht|autonom|vertretung|spitze` (Schema 3, 2026-09-15),
+  `heimgruppe` (Schema 3, nullable) markiert bei `vertretung`/`spitze`-Typen,
+  wessen Gremium/Amt es ist (siehe eigener Abschnitt unten), `gesetzlich`
+  (Flag für die Kommunikation, siehe Konzept 2.5), `sitzverteilung`
   (JSON je Gruppe, z. B. `{"eltern":2,"schueler":2,"lehrer":0}`), `fach_id` bei
   automatisch erzeugten Fachkonferenzen.
 - `sgg_mandate` — Besetzungen (manuell eintragbar **und** per Hook gemeldet).
@@ -135,6 +138,76 @@ und überspringt `json_decode()` in dem Fall. **Vor dem Fix live bereits
 angelegte Gremien haben eine falsche (Null-)Sitzverteilung und müssen einmal
 manuell über „Bearbeiten“ neu eingetragen werden** – die ursprünglich
 gemeinten Zahlen waren nicht aus der DB rekonstruierbar.
+
+## Zentrale Vertretungsgremien (GK/GSV/GEV) + Spitzenämter je Gruppe (2026-09-15)
+
+Bis dahin bildete das System nur den **einseitigen** Weg ab (z. B. „Elternvertretung
+in der Gesamtkonferenz"). Tatsächlich entsenden sich Gesamtkonferenz (GK),
+Gesamtschülervertretung (GSV) und Gesamtelternvertretung (GEV) laut SchulG
+**gegenseitig** je zwei beratende Mitglieder:
+
+| Gremium | heimgruppe | bekommt beratende Sitze von | Rechtsgrundlage |
+| --- | --- | --- | --- |
+| Gesamtkonferenz (GK) | `lehrer` (automatisch, keine Sitzzahl) | 2× Schüler (aus GSV) + 2× Eltern (aus GEV) | § 79 SchulG |
+| Gesamtschülervertretung (GSV) | `schueler` | 2× Eltern (aus GEV) + 2× Lehrkräfte (aus GK gewählt) | § 85 SchulG |
+| Gesamtelternvertretung (GEV) | `eltern` | 2× Schüler (aus GSV) + 2× Lehrkräfte (aus GK gewählt) | § 90 SchulG |
+
+Diese drei Gremien haben `typ='vertretung'`. `sgg_enforce_sitzverteilung()`
+(`includes/helpers.php`) erzwingt serverseitig, dass die **eigene**
+`heimgruppe` dort nie einen Sitz bekommt (das ist ja ihr eigenes Gremium) –
+unabhängig davon, was ein Formular übergibt. `sgg_upsert_gremium_from_gruppe()`
+ignoriert zusätzlich einen Push aus genau der `heimgruppe` (No-Op statt
+fälschlicher Sitzanlage).
+
+**Spitzenämter je Gruppe** (`typ='spitze'`): Elternschaft (Vorsitz der GEV +
+GEV-Vertretung, § 90 Abs. 2 Nr. 1) und seit Schema 3 auch Schülerschaft
+(Vorsitz der GSV + Stellvertretende, § 85) haben eigene, rein
+gruppen-interne Leitungsämter – hier gilt die umgekehrte Regel: nur die
+`heimgruppe` darf dort Sitze halten, die anderen beiden werden auf 0
+gezwungen. Lehrerschaft hat kein Pendant (keine gewählte „Lehrersprecher"-
+Funktion in diesem System).
+
+**Migration:** `sgg_maybe_upgrade()` Schema 3 legt die bis dahin fehlende
+GEV sowie Vorsitz/Stellv. der GSV **namensbasiert und idempotent** neu an
+und ergänzt GK/GSV um die jeweils fehlenden Sitze, ohne bereits vergebene
+Mandate anzufassen (gleiche `gremium_id`, nur `typ`/`sitzverteilung`
+ergänzt).
+
+**Gremien-Register-Ansicht** (`admin/gremien.php`, `sgg_gremien_sektionen()`)
+gruppiert seitdem in vier feste Abschnitte statt einer flachen Liste:
+Zentrale Vertretungsgremien / Fachkonferenzen / Spitzenämter je Gruppe /
+Sonstige Pflichtgremien & Beiräte.
+
+**Nicht modelliert (bewusst offen):** § 85 erlaubt der GSV zusätzlich, bis
+zu drei eigene Vertrauenslehrkräfte mit beratender Stimme zu wählen – das
+ist eine eigene, dritte Kategorie (schülerseitig gewählt, nicht von der
+Gesamtkonferenz entsandt) und aktuell nicht abgebildet.
+
+### Automatische Gast-Einladung (`sgg_get_gastvertreter()`)
+
+```php
+sgg_get_gastvertreter( $ziel_gruppe );  // 'eltern'|'schueler'|'lehrer'
+// → [ ['name'=>…, 'email'=>…, 'herkunft_gruppe'=>…, 'gremium_name'=>…], … ]
+```
+
+Liefert alle Personen mit aktivem Mandat in einem `typ='vertretung'`-Gremium
+der `heimgruppe = $ziel_gruppe`, deren eigene Mandats-Gruppe **nicht**
+`$ziel_gruppe` ist – also genau die gewählten Gesandten der jeweils anderen
+beiden Gruppen. E-Mail-Auflösung: `person_email`, sonst
+`get_userdata(person_user_id)->user_email` (deckt Schüler-/Lehrer-Mandate
+ohne separat gepflegte E-Mail ab), sonst leerer String (wird von den
+Aufrufern übersprungen, nie geraten).
+
+- **Elternschaft** (`admin/assemblies.php`, Einladungsversand): volle
+  Integration – diese Personen bekommen normale Magic-Link-Einladungen wie
+  jeder andere Attendee, da Elternschaft ohnehin beliebige Gast-E-Mails
+  unterstützt.
+- **Schülerschaft** (`admin/versammlungen.php`, v1): nur Anzeige +
+  optionale einfache `wp_mail()`-Ankündigung ohne Check-in-Link, bewusst
+  **kein** Eingriff in das login-basierte `vc_attendees`-Schema von
+  `versammlungen-core` (Rolle ist ohnehin nur beratend, § 85).
+- **Lehrerschaft:** keine Integration – die Gesamtkonferenz wird nicht
+  digital „versammelt", kein eingehender Gast-Bedarf dort.
 
 ## `steingymnasium-versammlungen-core`
 
