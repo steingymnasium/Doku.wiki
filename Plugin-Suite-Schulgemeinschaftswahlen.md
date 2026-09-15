@@ -337,6 +337,55 @@ gezielte, additive Ergänzungen:
 2. **Zugriffsberechtigung** (Schema 5→6, siehe „Zugriffsberechtigung“ oben):
    `ep_manage`-Capability ersetzt die vorherige pauschale `edit_posts`-Prüfung.
 
+## Versetzte Amtszeiten bei mehrjährigen Ämtern (2026-09-15)
+
+Mehrjährige Ämter (z. B. Elternvertretung in der Schulkonferenz, 4 Sitze,
+2 Jahre Amtszeit) werden in der Praxis oft **versetzt** besetzt – nicht alle
+Sitze laufen im selben Jahr aus, sondern z. B. 2 von 4 pro Jahr (reale
+Vorbild-Daten: `Gremienbesetzung_EV-SV-LV.xlsx`, Zeile „SK 2jährig
+UNGERADE"). Zwei zusammenhängende Bugs dazu gefunden und behoben:
+
+1. **`ep_office_term_info()` (Elternschaft) lieferte nur ein Boolean**
+   `expiring`, nicht die tatsächliche Zahl auslaufender Sitze – die
+   automatische Vorbelegung (`ep_autofill_expiring`) und das manuelle
+   „Amt zur Wahl hinzufügen"-Formular boten deshalb immer die **volle**
+   Amtsgröße zur Wahl an, selbst wenn nur ein Teil der Mandate wirklich
+   ausläuft. Fix: neue `expiring_count`-Berechnung (Mandate mit `term_end`
+   innerhalb 6 Monaten + unbesetzte Sitze), Sitzfeld jetzt **je Amt einzeln**
+   (`seats[office_id]`) statt eines globalen Werts für alle angehakten Ämter.
+2. **Kritischer Bug in `ep_close_election()`:** beim Abschließen einer Wahl
+   wurden **alle** aktiven Mandate des Amtes auf `expired` gesetzt,
+   unabhängig von der Sitzzahl der Wahl. Bei einer Nachwahl für 2 von 4
+   Schulkonferenz-Sitzen hätte das auch die 2 noch laufenden Mandate der
+   nicht zur Wahl stehenden Sitze fälschlich beendet. Fix: es werden nur die
+   `$eo->seats` am längsten laufenden aktiven Mandate beendet (früheste
+   `term_end` zuerst), der Rest bleibt unangetastet.
+
+**`vc_office_term_info()`** (neu, `versammlungen-core/includes/mandates.php`)
+überträgt dieselbe Logik auf Schüler-/Lehrerschaft – dort gab es zuvor
+**gar keine** Vorauswahl/Hinweis beim Hinzufügen eines Amtes zu einer Wahl.
+Kein Auto-Expire-Bug dort (`vc_finalize_election_office()` beendet nie
+automatisch bestehende Mandate – wer ein Amt niederlegt, wird bewusst
+separat über `vc_vacate_mandate()` erledigt), aber als Sicherheitsnetz gegen
+versehentliches Übererfüllen deckelt `vc_finalize_election_office()` jetzt
+die Zahl neuer Mandate auf `$eo->seats` (`capped`-Flag im Rückgabewert, von
+den Admin-Handlern in `admin/wahlen.php` als Fehlermeldung angezeigt).
+
+## Vertrauenslehrkräfte der GSV (§ 85 SchulG, 2026-09-15)
+
+Die GSV kann zusätzlich zu den 2 von der Gesamtkonferenz entsandten
+Lehrervertreter*innen (siehe „Zentrale Vertretungsgremien" oben) **bis zu 3
+eigene Vertrauenslehrkräfte** mit beratender Stimme wählen – eine dritte,
+eigenständige Kategorie (von der Schülerschaft selbst gewählt, nicht von der
+Gesamtkonferenz entsandt). Als neues Amt „Vertrauenslehrkräfte der GSV"
+(Schülerschaft, 3 Sitze, 1 Jahr Amtszeit) angelegt – strukturell ein
+gewöhnliches Amt, keine Sonderlogik nötig: die bestehende Kandidatur-/
+Stimmabgabe-Infrastruktur prüft bei der Selbst-Kandidatur nur
+`is_user_logged_in()`, keine Rollen-Einschränkung auf Schüler*innen – eine
+Lehrkraft kann sich über denselben Kandidatur-Link genauso aufstellen lassen.
+Bewusst **kein** eigenes zentrales Gremium in der Schulgemeinschaft (rein
+GSV-interne Besetzung, kein Meldebedarf an andere Gruppen).
+
 ## Fachkonferenz-/Schulkonferenz-Sitze (gremienübergreifend)
 
 Braucht **keinen weiteren Code** – reine Konfiguration:
