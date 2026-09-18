@@ -323,6 +323,134 @@ Schulsprecher*in hat diese seit dem `user_has_cap`-Nachtrag (siehe
 „Zugriffsberechtigung“ oben) automatisch, ganz ohne Sonderfall auf dieser
 Seite.
 
+### Team-Kandidatur zum Schülerschaftsvorsitz (seit v1.5.0, 2026-09-18)
+
+Der Schulsprecher*in-Vorsitz + bis zu 3 Stellvertretende (§ 85 SchulG, siehe
+[[Konzept-Schulgemeinschaftswahlen]] 2.1) traten bisher als **4 unabhängige
+Einzelkandidaturen/-wahlgänge** über dieselbe Engine an (ein Amt „Vorsitz",
+1 Sitz + ein Amt „Stellvertretung", 3 Sitze – wie jedes andere Amt auch).
+Neu: die 4 Personen können stattdessen als **ein gemeinsames Ticket**
+kandidieren, mit einer frei gestaltbaren Kandidaturseite und **einer**
+Stimme pro Wähler*in fürs ganze Team. Reine Zusatzschicht in
+`steingymnasium-schuelerschaft` – die Engine selbst kennt weiterhin nur
+einzelne `vc_candidates`.
+
+**Kernidee:** ein Team **ist** technisch die `vc_candidates`-Zeile der
+Vorsitz-Person am Vorsitz-Amt (`office_id` = Einstellung
+„Schulsprecher-Amt"). `sgs_teams.candidate_id` verweist genau darauf – alle
+bestehenden Engine-Mechanismen (Kandidatur-Validierung, `vc_cast_ballot()`,
+Wahlgeheimnis-Trennung, `vc_election_results()`, `vc_finalize_election_office()`)
+laufen dadurch **unverändert weiter**, ohne dass die Engine je von „Teams"
+weiß.
+
+**Neue Tabellen** (`wp_sgs_*`, `steingymnasium-schuelerschaft`):
+- `sgs_teams` — `candidate_id` (FK auf `vc_candidates`), `team_name`,
+  `page_html` (Kandidaturseiten-Text), `status` (`draft`/`submitted`).
+- `sgs_team_members` — die 4 Personen (`role` ∈
+  `vorsitz|stellv1|stellv2|stellv3`), je mit eigenem `edit_token`.
+- `sgs_team_media` — Bilder/Videos der Kandidaturseite (`type` ∈
+  `image|video_upload|video_embed`).
+- `sgs_klassenlehrer` — Zuordnung Klassenlehrkraft → Klasse (Grundlage der
+  stellvertretenden Stimmabgabe, siehe unten).
+
+**Magic-Link statt Login** (`includes/teams.php`, `frontend/team-kandidatur.php`):
+anders als die reguläre Schülerschaft-Kandidatur (Login-basiert, siehe oben)
+läuft die Team-Kandidatur **komplett ohne WP-Account** – exakt das
+Vertrauensmodell der Elternschaft (kryptographisches 64-Zeichen-Hex-Token,
+`vc_generate_token()`). Jede der 4 Personen bekommt einen **eigenen**
+`edit_token` zur selben gemeinsamen Seite (nicht ein geteilter Team-Link),
+damit ein verlorener/kompromittierter Link nicht die anderen 3 betrifft.
+Einstiegspunkte am bestehenden `[sgs_frontend]`-Shortcode, über die neuen
+Filter `sgs_frontend_route` (login-frei) und `sgs_frontend_logged_in_route`
+(login-pflichtig) in `frontend/shortcode.php`:
+
+| Parameter | Login nötig? | Zweck |
+| --- | --- | --- |
+| `?sgs_team_apply=WAHL-TOKEN` | Nein | Team registrieren (4× Name/E-Mail) |
+| `?sgs_team_edit=PERSÖNLICHER-TOKEN` | Nein | Seite bearbeiten, Medien, „Einreichen" |
+| `?sgs_wahlkampf=WAHL-TOKEN` | **Ja** (M365) | Übersicht aller eingereichten Teams |
+| `?sgs_wahlkampf=…&sgs_team_view=ID` | **Ja** (M365) | Einzelne Kandidaturseite |
+| `?sgs_online=VERSAMMLUNGS-TOKEN` | **Ja** (M365) | Online-Stimmabgabe, kein QR/PIN |
+| `?sgs_proxy=1` | **Ja** (M365) + Klassenlehrkraft/`sgs_manage` | Stellvertretende Stimmabgabe |
+
+**Neuer Wahl-Status `campaign`** (Schema 1→2 in `versammlungen-core`,
+`vc_elections.status`): eingefügt zwischen `nomination` und `voting` –
+Kandidatur ist geschlossen, Kandidaturseiten sind einsehbar, es kann aber
+noch nicht abgestimmt werden. Generischer Engine-Zustand, nicht
+schuelerschaft-spezifisch (steht auch `steingymnasium-lehrerschaft` offen,
+wird dort aber aktuell nicht genutzt).
+
+**Text/Medien statt HTML-Kenntnisse:** `sgs_team_markdown_to_html()`/
+`sgs_team_html_to_markdown()` (`frontend/team-kandidatur.php`) – bewusst
+**kein** volles WYSIWYG (zusätzliche JS-Abhängigkeit + eigene
+XSS-Angriffsfläche), sondern ein kleines eigenes Format
+(leerzeilengetrennte Absätze, `**fett**`, `*kursiv*`, `- Liste`), serverseitig
+nach `wp_kses_post()`-gefiltertem HTML konvertiert. Bild-/Video-Upload über
+`sgs_team_handle_upload()` mit engem Limit (Default: 8 Bilder × 8 MB, 1 Video
+× 60 MB via `wp_handle_upload()` + `wp_check_filetype_and_ext()`-Allowlist –
+Filter `sgs_team_media_limits` zum Anpassen) **oder** eingebetteter Link
+(YouTube/Vimeo/Nextcloud, max. 3) über `sgs_team_add_embed()` – auf dem
+gemeinsam mit anderen Plugins genutzten Strato-Webspace bewusst kein
+unbegrenzter Upload.
+
+**Online-Stimmabgabe ohne QR/PIN:** `sgs_render_online_voting()` ruft
+direkt `vc_checkin_user()` auf, sobald `is_user_logged_in()` wahr ist – kein
+`vc_verify_checkin_credentials()`-Schritt wie beim bisherigen
+Präsenz-Check-in. Rechtlich bewusst als eigener Modus behandelt (siehe
+[[Konzept-Schulgemeinschaftswahlen]] 8, offene Frage zur „persönlichen"
+Stimmabgabe nach § 2 Abs. 1 SchulGWahlO): der Wahl-Login **ist** hier der
+Anwesenheitsnachweis, es gibt keine zusätzliche physische Komponente. Nutzt
+ansonsten exakt dieselbe `vc_attendees`/`vc_ballots_cast`/`vc_votes`-Kette
+wie das bestehende QR-Verfahren – Wahlgeheimnis-Trennung unverändert.
+
+**Stellvertretende Stimmabgabe** (`includes/proxy-voting.php`,
+`includes/klassenlehrer.php`): für Schüler*innen ohne eigenständigen
+Online-Zugang (v. a. jüngere Klassen). Zwei berechtigte Rollen:
+1. **Klassenlehrkraft**, vom Wahlvorstand pro Klasse zugewiesen (neue
+   Admin-Seite „Klassenlehrkräfte", Tabelle `sgs_klassenlehrer`).
+2. **Wahlvorstand** (= bestehende `sgs_manage`-Ombudslehrkräfte) – darf jede
+   Klasse vertreten, unabhängig von einer Klassenlehrkraft-Zuweisung.
+
+`sgs_proxy_cast_vote()` ruft **dieselbe** `vc_checkin_user()` +
+`vc_cast_ballot()`-Kette wie die reguläre Online-Stimmabgabe auf – der
+einzige Unterschied ist, wer den Klick auslöst. Die Wahlgeheimnis-Trennung
+(`vc_votes` ohne Personenbezug, siehe „Wahlgeheimnis" oben) gilt dadurch
+**identisch auch gegenüber der eintragenden Lehrkraft**: nach dem Speichern
+zeigt die Oberfläche bewusst nur „Stimme gespeichert", nie eine
+Zusammenfassung „Stimme X für Team Y" im selben Vorgang.
+
+> ⚠️ **Rechtlich noch offen, vor echtem Einsatz zu klären:** § 2 Abs. 1
+> SchulGWahlO verlangt, dass Wahlberechtigte ihr Wahlrecht **„nur persönlich"**
+> ausüben. Die bisherige Argumentation der Engine für digitale Wahlen
+> stützt sich auf den physischen QR/PIN-Check-in bei einer Versammlung
+> („digitale Präsenzwahl", s. Konzept 4). Sowohl die neue Online-Stimmabgabe
+> ohne Check-in als auch – stärker noch – die stellvertretende Stimmabgabe
+> durch Klassenlehrkraft/Wahlvorstand sind **rechtlich nicht in gleicher
+> Weise abgesichert** wie das bisherige Verfahren und sollten vor dem
+> ersten echten Einsatz mit Schulleitung/Datenschutzbeauftragter geklärt
+> werden (ergänzt die offenen Fragen in
+> [[Konzept-Schulgemeinschaftswahlen]] 3.5/8). Technisch ist die
+> stellvertretende Erfassung so gebaut, dass sie **im Beisein** der/des
+> Schüler*in gedacht ist (Erfassung nach Rücksprache, nicht autonome
+> Fremdentscheidung) – das ersetzt aber keine rechtliche Prüfung.
+
+**Automatische Mandats-Vergabe:** gewinnt ein Team, legt
+`sgs_on_election_office_finalized()` (Hook nach
+`vc_finalize_election_office()` in `admin/wahlen.php`) automatisch auch die
+3 Stellvertretungs-Mandate im dafür konfigurierten Amt an (Einstellung
+„Stellvertretung-Amt") – ohne dass die Wahlleitung jede Person einzeln
+nacherfassen muss.
+
+**Bugfix, gefunden beim ersten echten End-zu-Ende-Test dieser Engine**
+(`vc_cast_ballot()`, `includes/elections.php`): `$wpdb` liefert Spaltenwerte
+als Strings, der Kandidat*innen-Abgleich verglich aber mit striktem
+`in_array(..., true)` gegen `(int)`-Werte – **jede** digitale Stimmabgabe
+wurde dadurch als „ungültige Kandidat*in" abgelehnt. Betraf alle drei
+Gruppen (Schüler-/Lehrerschaft), nicht nur die Team-Kandidatur, war aber nie
+zuvor produktiv durchlaufen (bis dahin fand keine einzige digitale Wahl über
+diese Engine statt). Fix: `array_map('intval', …)` auf die
+Kandidat*innen-ID-Liste.
+
 ## `steingymnasium-elternschaft`: die punktuellen Erweiterungen
 
 Bewusst **keine** strukturellen Änderungen an Datenmodell/Wahllogik – zwei

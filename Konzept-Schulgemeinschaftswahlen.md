@@ -207,6 +207,7 @@ Elternschaft bekommt **einen** neuen, optionalen Hook-Aufruf am Ende einer abges
 2. **Einspruchsfrist-Länge** für die Aufbewahrung der Stimmzettel (3.5) – noch nicht gefunden, ggf. bei der Schulaufsicht erfragen.
 3. Formale Rückversicherung der digitalen Präsenzwahl-Auslegung und der technischen Wahlgeheimnis-Trennung (3.3) mit Schulleitung/Datenschutzbeauftragter vor Rollout.
 4. Wie die geteilte Wahl-Engine technisch eingebunden wird – eigenständiges Utility-Plugin (Composer-artige Abhängigkeit über PUC) vs. Code-Duplikation mit strikt synchron gehaltenen Versionen. Tendenz: eigenständiges Plugin, siehe 5.2.
+5. **(Ergänzt 2026-09-18, Team-Kandidatur Schülerschaftsvorsitz)** § 2 Abs. 1 SchulGWahlO verlangt „persönliche" Ausübung des Wahlrechts. Die bisherige Argumentation stützt sich auf den physischen QR/PIN-Check-in bei einer Versammlung. Die neue **Online-Stimmabgabe ohne Check-in** (Login allein als Anwesenheitsnachweis) und insbesondere die **stellvertretende Stimmabgabe durch Klassenlehrkraft/Wahlvorstand** (für Schüler*innen ohne eigenständigen Online-Zugang) sind dadurch nicht in gleicher Weise rechtlich abgesichert wie das bisherige Verfahren – vor dem ersten echten Einsatz mit Schulleitung/Datenschutzbeauftragter klären. Technische Doku: [[Plugin-Suite-Schulgemeinschaftswahlen]], Abschnitt „Team-Kandidatur zum Schülerschaftsvorsitz".
 
 ## 9. Vorschlag für die Umsetzungsreihenfolge
 
