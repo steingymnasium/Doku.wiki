@@ -29,6 +29,7 @@ Infrastruktur-Runbooks.
 * [[Plugin- & Theme-Updates|Plugin-Updates]] — wie die Update-Pipeline selbst funktioniert (CI, Releases, neues Plugin hinzufügen).
 * [[Go-Live-Automat|Go-Live-Automat]] — Domain-Wechsel auf einen Knopfdruck (Webhook + URL-Changer-Endpoint), inkl. Runbook. Wurde für den Livegang am 12.09.2026 erfolgreich genutzt; bleibt für einen künftigen Domain-Wechsel erhalten.
 * [[Fachbereichsseiten – alte Inhalte als Archiv-Seiten|Fachbereich-Archivseiten]] — alte Fachbereichs-Inhalte als `…01`-Archivseiten, weiter erreichbar unter `old.steingymnasium.de`.
+* [[Fachbereichs-Beiträge auf Fach- und Unterseiten|Fachbereichs-Beitraege]] — Fachseiten zeigen die neuesten Beiträge ihres Fachs, je Fach eine Kategorie.
 * [[Security-Scan-Pipeline]] — automatischer Sicherheits-Check eigener Plugin-/Theme-PRs.
 
 ### 🗄️ Archiv (abgeschlossen, nur noch als Referenz)
